@@ -335,6 +335,8 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 #arena.abc{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:24px 14px 26px;background:center/cover no-repeat var(--bgi);touch-action:manipulation}
 #arena.abc>*{position:relative;z-index:1}
 #arena .st>svg,#arena .pad>svg{overflow:visible}
+/* pond letters: big paper letters laid straight on the leaf */
+#arena .pad b{font-size:1.5em;color:#2c1440;transform:translate(-.03em,-.06em);--e:#fffbea;text-shadow:.055em 0 var(--e),-.055em 0 var(--e),0 .055em var(--e),0 -.055em var(--e),.04em .04em var(--e),-.04em .04em var(--e),.04em -.04em var(--e),-.04em -.04em var(--e),0 .1em .09em #16331a90}
 .pcard{--c:#fff8ea;width:min(46%,250px);aspect-ratio:1;padding:14px;flex:0 1 auto;min-height:0}.pcard img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 #arena.abc #ans button{font-size:42px;min-width:84px;height:88px;padding:2px 18px 8px;--c:#fff3e4;color:#3d2352}
 #arena.abc #ans button:nth-child(3n+2){--c:#ffe0ea}#arena.abc #ans button:nth-child(3n){--c:#d9f0e6}
@@ -783,7 +785,8 @@ const read1=()=>recorded(cur.w)?playClip(cur.w,sayWord):sayWord();
 const sayWord=()=>speak(cur.c?`${cur.w}. ${cur.c.replace('*',cur.w)} ${cur.w}.`:`${cur.w}. ${cur.w}.`);
 const say=t=>$('say').textContent=t;
 const NEAR={a:'e',e:'a',i:'e',o:'u',u:'o',c:'k',k:'c',s:'c',f:'v',g:'j',j:'g',t:'d',d:'t',b:'d',p:'b',m:'n',n:'m',w:'u',y:'i',l:'r',r:'l',h:'n',q:'k',v:'f',z:'s',x:'s'};
-const decoys=n=>mix([...new Set([...cur.w].map(l=>NEAR[l]))].filter(l=>!cur.w.includes(l))).slice(0,n);
+/* wrong letters to choose from: the closest look-alikes first, then other similar letters, then common ones, so there are always enough */
+const decoys=n=>{const w=[...cur.w.toLowerCase()];return[...new Set([...mix(w.map(l=>NEAR[l])),...mix(w.flatMap(l=>[...(LOOK[l]||'')])),...mix([...'aeioustnrlmd'])])].filter(l=>l&&!w.includes(l)).slice(0,n)};
 const ROWS=['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>'<span>'+[...r].map(l=>`<button data-l="${l}">${l}</button>`).join('')+'</span>').join('');
 function deal(){
   const keys=S.mode==='keys';$('mode').textContent=keys?'Fewer letters':'All letters';$('tiles').className=keys?'keys':'';
@@ -841,6 +844,7 @@ const picker=items=>{const bag=[...cur.w,...decoys(3)];return not=>items.some(o=
 const each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const sc=(n,pos='50% 50%')=>()=>`<img class="scene" src="${A_('bg_'+n)}" alt="" draggable="false" style="object-position:${pos}">`;
 const SCENE={pond:sc('pond'),soup:sc('kitchen','50% 62%'),parade:sc('parade','50% 78%'),vault:sc('vault','50% 45%'),boss:sc('roof','50% 100%'),storm:sc('sky')};
+const leaf=()=>`<svg viewBox="0 0 68 68">${im('pad',-18,-5,104,80)}</svg>`;
 const disc='<circle cx="34" cy="34" r="22.500" fill="#fff8ea" stroke="#ffffff" stroke-width="2"/>', tile=(n,x=0,y=0,w=68,h=68,d=disc)=>`<svg viewBox="0 0 68 68">${im(n,x,y,w,h)}${d}</svg>`;
 const SPLAT=img('splat');
 const PLAY={
@@ -866,7 +870,7 @@ const PLAY={
  pond(A){
   A.innerHTML=`${SCENE.pond(A)}`;
   const W=A.clientWidth,H=A.clientHeight,ls=mix([...cur.w,...decoys(cur.w.length>5?2:3)]),rows=Math.ceil(ls.length/3),top=H*.19,h=(H*.8-top)/rows;let prev=null;
-  const pads=ls.map((l,i)=>{const row=Math.floor(i/3),n=Math.min(3,ls.length-row*3),x=W*(i%3+.5+(3-n)/2)/3+(row%2?9:-9),y=top+h*(row+.5),b=make(A,l,tile('pad',-8,4,84,64),'pad');go(b,x,y);press(b,()=>jump(o));const o={b,l,x,y,used:false};return o});
+  const pads=ls.map((l,i)=>{const row=Math.floor(i/3),n=Math.min(3,ls.length-row*3),x=W*(i%3+.5+(3-n)/2)/3+(row%2?9:-9),y=top+h*(row+.5),b=make(A,l,leaf(),'pad');go(b,x,y);press(b,()=>jump(o));const o={b,l,x,y,used:false};return o});
   const d=me(A);go(d,W/2,H*.92);
   const jump=o=>{if(o.used)return;const ok=hit(o.l);if(ok){o.used=true;prev?.b.classList.add('gone');prev=o;o.b.lastElementChild.textContent='';go(d,o.x,o.y-12)}else if(ok===false)shake(o.b)};
   return{key(k){const o=pads.find(o=>o.l===k&&!o.used);if(o)jump(o)},end(){go(d,W/2,H*.07+14)}};
@@ -1155,7 +1159,7 @@ const yes=()=>one(['p_yes','p_found','p_great']);
 const askQ=()=>seq(Q.v,Q.s);
 const wins=()=>{seq([...(rand(2)?[yes()]:[]),...(Q.av||[])]);mwin()};
 const sent=x=>{const m=x.slice(-1);return{w:x.slice(0,-1).split(' '),m}};
-const SKIN={pad:['pond','pad',()=>tile('pad',-8,4,84,64)],star:['sky','st',()=>tile('star',-6,-7,80,80)],bubble:['kitchen','bub',()=>tile('bubble',0,0,68,68,'<circle cx="34" cy="34" r="25" fill="#fff8ea" opacity=".94"/>')]};
+const SKIN={pad:['pond','pad',()=>leaf()],star:['sky','st',()=>tile('star',-6,-7,80,80)],bubble:['kitchen','bub',()=>tile('bubble',0,0,68,68,'<circle cx="34" cy="34" r="25" fill="#fff8ea" opacity=".94"/>')]};
 Object.assign(SHOW,{
  /* listen, then hop to the letter */
  hunt(A){
@@ -1596,16 +1600,20 @@ const figure=([s,k,h,e])=>im('lb'+s+k,0,0,428,760)+im('le'+e,0,0,428,760)+im('lh
 /* the picker, used when adding a child and in the dressing room */
 function maker(box,l,change){
   const row=(t,i,n,f)=>`<div class="mrow" role="group" aria-label="${t}"><b>${t}</b><div>${Array.from({length:n},(_,v)=>f(v)).join('')}</div></div>`,sw=(i,v,c,n)=>`<button class="sw" data-i="${i}" data-v="${v}" aria-pressed="${l[i]===v}" aria-label="${n}" style="--w:${c}"></button>`;
-  box.innerHTML=row('Hair',0,4,v=>`<button class="hs" data-i="0" data-v="${v}" aria-pressed="${l[0]===v}" aria-label="${STYLES[v]}"><svg viewBox="0 0 428 420">${figure([v,l[1],l[2],l[3]])}</svg></button>`)+row('Colour',2,12,v=>sw(2,v,HAIRC[v][1],HAIRC[v][0]+' hair'))+row('Eyes',3,6,v=>sw(3,v,EYEC[v][1],EYEC[v][0]+' eyes'))+row('Skin',1,6,v=>sw(1,v,SKINC[v],'Skin tone '+(v+1)));
+  box.innerHTML=row('Hair',0,4,v=>`<button class="hs" data-i="0" data-v="${v}" aria-pressed="${l[0]===v}" aria-label="${STYLES[v]}"><svg viewBox="0 0 428 420">${inDress([v,l[1],l[2],l[3]],farm().gown)}</svg></button>`)+row('Colour',2,12,v=>sw(2,v,HAIRC[v][1],HAIRC[v][0]+' hair'))+row('Eyes',3,6,v=>sw(3,v,EYEC[v][1],EYEC[v][0]+' eyes'))+row('Skin',1,6,v=>sw(1,v,SKINC[v],'Skin tone '+(v+1)));
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{l=[...l];l[+b.dataset.i]=+b.dataset.v;tone(520,.08,680,0,'sine',.08);change(l);maker(box,l,change)})}
 const GOWNS=[['Rose',0],['Starlight',0],['Snowflake',180],['Daisy',120],['Rainbow',350],['Mermaid',450],['Midnight',600],['Forest',260],['Swan',1200],['Butterfly',800],['Peacock',1600],['Sunshine',950],['Galaxy',1400],['Unicorn',2000]];
 /* [name, x, y, width, height, turn, price] on the doll */
 const HEADS=[['Gold crown',118,-86,176,126,0,0],['Flower crown',52,-34,306,232,0,0],['Star tiara',100,-58,210,125,0,250],['Big bow',214,-52,170,124,14,60],['Party hat',96,-196,216,223,0,120],['Kitty ears',66,-84,280,197,0,90],['Shell crown',84,-66,242,142,0,350],['Unicorn band',72,-170,266,252,0,500]];
 /* [name, kind, x, y, width, height, price]: wings go behind her, the rest in front */
-const EXTRA=[['Butterfly wings','w',-125,150,660,541,600],['Fairy wings','w',-125,145,660,554,400],['Angel wings','w',-130,165,670,489,1000],['Crystal wings','w',-125,140,660,568,1500],['Pink pearls','n',146,246,118,92,80],['Heart locket','n',150,246,110,124,150],['Flower chain','n',142,244,126,106,120],['Blue diamonds','n',137,240,136,118,900],['Star wand','h',350,300,120,150,200],['Rose bouquet','h',312,362,132,138,100],['Lace parasol','h',345,240,206,198,300],['Star lantern','h',338,432,74,138,400]];
-const GW=[420,386,396,420,418,374,366,414,415,420,421,416,425,420],GN=[212,196,198,210,210,187,182,206,206,209,210,208,212,208];
+const EXTRA=[['Butterfly wings','w',-116,156,660,541,600],['Fairy wings','w',-116,151,660,554,400],['Angel wings','w',-121,171,670,489,1000],['Crystal wings','w',-116,146,660,568,1500],['Pink pearls','n',155,254,118,92,80],['Heart locket','n',159,254,110,124,150],['Flower chain','n',151,252,126,106,120],['Blue diamonds','n',146,248,136,118,900],['Star wand','h',350,300,120,150,200],['Rose bouquet','h',312,362,132,138,100],['Lace parasol','h',345,240,206,198,300],['Star lantern','h',338,432,74,138,400]];
+/* where each dress sits on her: x, y, width, height */
+const GB=[[-30.7,258.1,465.2,489.7],[-1.3,258.1,429.2,489.7],[-2.9,258.1,439.8,489.7],[-2.6,258.1,465.2,489.7],[-23.6,258.1,463.1,489.7],[8.8,258.1,416.4,489.7],[9.6,258.1,408.0,489.7],[-6.9,258.1,458.8,489.7],[-14.9,258.1,459.9,489.7],[-18.0,258.1,465.2,489.7],[-19.1,258.1,466.3,489.7],[-17.0,258.1,461.0,489.7],[-20.7,258.1,470.5,489.7],[-18.0,258.1,465.2,489.7]];
 const extra=(i)=>{const e=EXTRA[i];return e?im('a'+i,e[2],e[3],e[4],e[5]):''};
-function doll(o={}){const f=farm(),l=o.look||lookOf(f),g=o.gown===undefined?f.gown:o.gown,h=o.head===undefined?f.head:o.head,c=o.acc||f.acc||{},H_=HEADS[h],k=1.060;return `<svg class="doll" viewBox="0 -110 428 880" role="img" aria-label="Princess"><ellipse cx="205" cy="748" rx="130" ry="12" fill="#2a1440" opacity=".18"/>${extra(c.w)}${figure(l)}${g>=0&&GW[g]?im('g'+g,205-GN[g]*k,262,GW[g]*k,476):''}${extra(c.n)}${H_?im('h'+h,H_[1],H_[2],H_[3],H_[4],`transform="rotate(${H_[5]} ${H_[1]+H_[3]/2} ${H_[2]+H_[4]/2})"`):''}${extra(c.h)}</svg>`}
+let armN=0;
+/* her body and hair, then the dress, then her forearms and long hair again so they rest in front of the skirt */
+const inDress=(l,g,mid='')=>{const b=GB[g]||GB[0],id='arm'+armN++;return figure(l)+im('g'+(GB[g]?g:0),...b)+mid+`<clipPath id="${id}"><path d="M0 388H150V490H0zM279 388H428V490H279z"/></clipPath><g clip-path="url(#${id})">${im('lb'+l[0]+l[1],0,0,428,760)+im('lh'+l[0]+l[2],0,0,428,760)}</g>`};
+function doll(o={}){const f=farm(),l=o.look||lookOf(f),g=o.gown===undefined?f.gown:o.gown,h=o.head===undefined?f.head:o.head,c=o.acc||f.acc||{},H_=HEADS[h];return `<svg class="doll" viewBox="0 -110 428 880" role="img" aria-label="Princess"><ellipse cx="214" cy="748" rx="130" ry="12" fill="#2a1440" opacity=".18"/>${extra(c.w)}${inDress(l,g,extra(c.n))}${H_?im('h'+h,H_[1],H_[2],H_[3],H_[4],`transform="rotate(${H_[5]} ${H_[1]+H_[3]/2} ${H_[2]+H_[4]/2})"`):''}${extra(c.h)}</svg>`}
 let backTo=null;
 function dressUp(back){backTo=back;dressed=true;hushAll();for(const s of['home','farm','game','fun'])$(s).hidden=true;pane('');$('dress').hidden=false;music('castle');say2('dress');tab('gown')}
 /* tap to try something on; it is only bought with the Buy button */
@@ -1627,7 +1635,7 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=13,WHEN='December 26, 2026',APP=true,NEWS=['Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
+const VER=14,WHEN='December 26, 2026',APP=true,NEWS=['The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
