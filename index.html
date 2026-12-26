@@ -256,17 +256,17 @@ const BIG=[
 moon|The * looked like a slice of melon in the sky.|Two o's, side by side like eyes.
 ship|The pirate * sailed right across the pond.
 cake|Crumpet ate the whole * and then the candles.|The quiet e makes the a say its name.
-jump|How high can you * in a puddle?
+jump|How high can you *?
 queen|The * wore rubber boots with her crown.|q likes to have u beside it.
 night|Owls stay awake all * long.|Three quiet letters in a row: i, g, h.
 snow|The * was so deep that it filled my boots.
 train|The * chugged through the pumpkin patch.
 smile|Her * was so big that it reached her ears.|A quiet e waits at the end.`},
- {n:'Kitchen',w:`bread|The toast began its life as *.|ea can sound like a short e.
-honey|Bees make sticky * for their tea parties.
+ {n:'Kitchen',w:`bread|We baked a warm loaf of *.|ea can sound like a short e.
+honey|Bees make sweet, sticky *.
 spoon|Stir the soup with a wooden *.|Two o's in the middle.
-lemon|One lick of a * made his face scrunch up.
-cheese|The mouse wrote a love letter to the *.|Three e's: two together, one at the end.
+lemon|The sour * made his face scrunch up.
+cheese|The mouse ate every bit of the *.|Three e's: two together, one at the end.
 butter|Spread the * right to the edges.|Double t in the middle.
 cookie|There is one * left, and everybody is looking at it.|Two o's, then k, then ie.
 pancake|She flipped the * and it landed on the dog.|Two small words: pan and cake.
@@ -274,16 +274,16 @@ chocolate|Hot * is best with a mountain of marshmallows.|Say it slowly: choc, o,
 sandwich|He packed a jam * for the journey.|There is a d hiding in it: sand, wich.`},
  {n:'Animals',w:`puppy|The * chewed one slipper and hid the other.|Double p in the middle.
 kitten|A tiny * fell asleep inside the teapot.|Double t in the middle.
-rabbit|The * wore a waistcoat made of lettuce.|Double b in the middle.
+rabbit|The * hopped away with a carrot.|Double b in the middle.
 horse|She brushed the * until its mane sparkled.
-turtle|The * won the race by starting on Tuesday.
+turtle|The slow * still won the race.
 monkey|A cheeky * swapped all the hats.|It ends with key.
 penguin|The * slid down the hill on its tummy.|It ends with u, i, n.
 dolphin|A * leapt over the little boat.|ph makes the f sound.
 giraffe|The * could see into the upstairs window.|One r, two f's, and a quiet e.
 squirrel|A * buried the acorn and forgot where.|Start with squ, then double r.`},
  {n:'Royal',w:`crown|The * was too big and slid over her nose.
-jewel|A bright green * fell into the porridge.|jew, then el.
+jewel|A bright green * sparkled in the crown.|jew, then el.
 dragon|The * was only grumpy because he was hungry.
 castle|There are a hundred stairs in this *.|The t is quiet.
 sword|The * was made of cardboard and glitter.|The w is quiet.
@@ -294,13 +294,13 @@ princess|The * climbed the tower to rescue the prince.|prince, then double s.
 treasure|They dug all day and found a chest of *.|ea in the middle, and sure at the end.`},
  {n:'Tricky',w:`said|"I did not eat the cake," * the dragon.|ai in the middle.
 friend|A good * saves you the last cookie.|It has end at the end.
-because|She wore a cape * it was Wednesday.|be, then cause.
+because|We stayed inside * it was raining.|be, then cause.
 people|Forty * tried to fit into one tent.|There is a quiet o after the e.
 laugh|His joke made the whole class *.|gh makes the f sound.
 enough|Is one bucket of ice cream *?|gh makes the f sound here too.
 thought|I * I heard a dragon in the cupboard.|It starts with th, then ought.
-beautiful|What a * hat, said the snail to the mushroom.|Start with beau, then ti, then ful.
-favourite|Purple is my * crayon.|There is an our in the middle.
+beautiful|What a * rainbow!|Start with beau, then ti, then ful.
+favourite|Purple is my * colour.|There is an our in the middle.
 neighbour|Our * grows giant sunflowers.|neigh, like a horse, then bour.`}
 ];
 /* starter words */
@@ -393,8 +393,8 @@ async function connect(){if(!window.claude?.use)return;
 /* ---------- voice and little noises ---------- */
 const synth=()=>'speechSynthesis'in window&&typeof SpeechSynthesisUtterance==='function';
 /* recorded clips for the built-in words, one file per tower: voice-1.json holds {word: mp3 in base64, word-slow: ...} */
-const recorded=w=>player==='big'&&BIG.some(r=>r.w.some(x=>x.w===w)), clips={};let playing=null,asked=0;
-const load=n=>{const i=BIG.findIndex(r=>r.w.some(x=>x.w===n.replace('-slow','')))+1;clips[i]=clips[i]||fetch(`voice-${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete clips[i];throw e});return clips[i].then(d=>Uint8Array.from(atob(d[n]),c=>c.charCodeAt(0)).buffer)};
+const recorded=w=>PLAYERS[player].set.some(r=>r.w.some(x=>x.w===w)), clips={};let playing=null,asked=0;
+const load=n=>{const S_=PLAYERS[player].set,i=(S_===SMALL?'s':'')+(S_.findIndex(r=>r.w.some(x=>x.w===n.replace('-slow','')))+1);clips[i]=clips[i]||fetch(`voice-${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete clips[i];throw e});return clips[i].then(d=>Uint8Array.from(atob(d[n]),c=>c.charCodeAt(0)).buffer)};
 function hushClip(){asked++;try{playing?.stop()}catch(e){}playing=null}
 async function playClip(n,backup){hushAll();const id=asked;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const b=await ac.decodeAudioData(await load(n));if(id!==asked)return;playing=ac.createBufferSource();playing.buffer=b;playing.connect(ac.destination);playing.start()}catch(e){if(id===asked)backup()}}
 /* every letter name in the same recorded voice: voice-letters.json holds {a: mp3 in base64, ...} */
@@ -681,12 +681,12 @@ const PLAY={
  },
  storm(A,id){
   A.innerHTML=''+SCENE.storm(A)+'';
-  let W=A.clientWidth,H=A.clientHeight,lane=1,x=0,ls=[];const d=me(A),Y=i=>H*(i+.5)/3,stars=[0,1,2].map(i=>{const b=make(A,'a','<svg viewBox="0 0 68 68"><path d="M38 8l8 18 21 3-15 14 5 21-20-9-19 11 4-22L6 30l21-4z" fill="#0a1a24" opacity=".35"/><path d="M34 1l9 20 23 2-17 15 6 23-21-11-20 12 5-23L1 24l23-3z" fill="#f2b134"/></svg>','st');b.tabIndex=-1;return b});
-  const wave=()=>{const n=need();if(!n)return;const others=mix([...new Set([...cur.w,...decoys(4),'e','a','t','n'])].filter(l=>l!==n)).slice(0,2);ls=mix([n,...others]);x=calm?W*.68:W+44*Z;stars.forEach((b,i)=>relabel(b,ls[i]))};
-  const move=i=>{if(lock)return;lane=Math.max(0,Math.min(2,i));tone(460,.05,560,0,'sine',.05);go(d,54*Z,Y(lane));if(calm)land()};
+  let W=A.clientWidth,H=A.clientHeight,lane=1,x=0,ls=[],rush=false;const d=me(A),Y=i=>H*(i+.5)/3,stars=[0,1,2].map(i=>{const b=make(A,'a','<svg viewBox="0 0 68 68"><path d="M38 8l8 18 21 3-15 14 5 21-20-9-19 11 4-22L6 30l21-4z" fill="#0a1a24" opacity=".35"/><path d="M34 1l9 20 23 2-17 15 6 23-21-11-20 12 5-23L1 24l23-3z" fill="#f2b134"/></svg>','st');b.tabIndex=-1;return b});
+  const wave=()=>{const n=need();if(!n)return;const others=mix([...new Set([...cur.w,...decoys(4),'e','a','t','n'])].filter(l=>l!==n)).slice(0,2);ls=mix([n,...others]);rush=false;x=calm?W*.68:W+30*Z;stars.forEach((b,i)=>relabel(b,ls[i]))};
+  const move=i=>{if(lock)return;lane=Math.max(0,Math.min(2,i));tone(460,.05,560,0,'sine',.05);go(d,54*Z,Y(lane));if(calm)land();else if(pos<cur.w.length){rush=true;tone(300,.25,700,0,'sine',.04)}};
   const land=()=>{const ok=hit(ls[lane]);if(ok){confettiAt(stars[lane],7)}if(ok!==null&&pos<cur.w.length)wave();else x=W+400};
   A.onpointerdown=e=>{e.preventDefault();move(Math.floor((e.clientY-A.getBoundingClientRect().top)/H*3))};wave();go(d,54*Z,Y(1));
-  loop(id,(dt)=>{W=A.clientWidth;H=A.clientHeight;x-=(calm?0:Math.min(150,W*.27))*dt;if(!calm&&x<98*Z&&!lock)land();stars.forEach((b,i)=>go(b,x,Y(i)))});
+  loop(id,(dt)=>{W=A.clientWidth;H=A.clientHeight;x-=calm?0:rush?Math.max(520,W*1.35)*dt:(x>W*.72?W*.55:Math.min(110,W*.17))*dt;if(!calm&&x<98*Z&&!lock){if(rush)land();else if(pos<cur.w.length)wave()}stars.forEach((b,i)=>go(b,x,Y(i)))});
   return{key(k){if(k==='arrowup')move(lane-1);else if(k==='arrowdown')move(lane+1)},end(){A.onpointerdown=null}};
  }
 };
@@ -769,8 +769,8 @@ const MAKE=[[ // ---- grade 1
   ()=>{const a=ri(1,9)*10;return pick(`${a} + <u>?</u> = 100`,`${a} and how many more make one hundred?`,100-a,near(100-a,0,100,10),tens(a),'Count up by tens until you get to 100.')},
   ()=>{const a=ri(6,9),b=ri(5,9);return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b,0,20),frames(a,b),`Make ten first: ${a} needs ${10-a} more.`)},
   ()=>{const n=ri(21,98),t=rand(2),v=t?Math.floor(n/10)*10:n%10;if(v===0)return MAKE[1][0][3]();return pick(`In ${n}, what is the <u>${t?String(n)[0]:n%10}</u> worth?`.replace(/<u>(.)<\/u>/,'<u>$1</u>')+(Math.floor(n/10)===n%10?` (the ${t?'first':'last'} one)`:''),`In the number ${n}, what is the ${t?'first':'last'} digit worth?`,v,mix([...new Set([v,t?v/10:v*10,v+(t?10:1),t?100-v:v+2])]).slice(0,4).includes(v)?mix([...new Set([v,t?v/10:v*10,v+(t?10:1)])]):[v],tens(n),'The first digit counts tens. The last digit counts ones.')}],
- [()=>{const a=ri(12,60),b=one([10,11,12,20,21,22,23,30,31]);return{t:'line',lo:0,hi:100,from:a,a:a+b,q:`${a} + ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} forward. Where do you land?`,h:`${b} is ${Math.floor(b/10)} ${b<20?'ten':'tens'} and ${b%10} ones. Do the tens first.`}},
-  ()=>{const b=one([10,11,12,13,20,21,22,30,31]),a=ri(b+5,95);return{t:'line',lo:0,hi:100,from:a,a:a-b,q:`${a} − ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} back. Where do you land?`,h:`${b} is ${Math.floor(b/10)} ${b<20?'ten':'tens'} and ${b%10} ones. Do the tens first.`}},
+ [()=>{const a=ri(12,60),b=one([10,11,12,20,21,22,23,30,31]);return{t:'line',lo:0,hi:100,from:a,a:a+b,q:`${a} + ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} forward. Where do you land?`,h:b%10?`${b} is ${Math.floor(b/10)} ${b<20?'ten':'tens'} and ${b%10} ${b%10===1?'one':'ones'}. Do the tens first.`:`${b} is ${b/10} ${b<20?'ten':'tens'}. Jump by tens.`}},
+  ()=>{const b=one([10,11,12,13,20,21,22,30,31]),a=ri(b+5,95);return{t:'line',lo:0,hi:100,from:a,a:a-b,q:`${a} − ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} back. Where do you land?`,h:b%10?`${b} is ${Math.floor(b/10)} ${b<20?'ten':'tens'} and ${b%10} ${b%10===1?'one':'ones'}. Do the tens first.`:`${b} is ${b/10} ${b<20?'ten':'tens'}. Jump by tens.`}},
   ()=>{const a=ri(20,70),b=one([9,19,29]);return{t:'line',lo:0,hi:100,from:a,a:a+b,q:`${a} + ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} forward. Where do you land?`,h:`Trick: jump ${b+1}, then go back 1.`}}],
  [()=>{const n=ri(4,19)*5;return{t:'coins',c:[5,10,25],a:n,q:`Pay <u>${n}¢</u> for a ${one(['cookie','muffin','pear','bun','juice box'])}`,s:`Pay exactly ${n} cents. Use any coins you like.`,h:'Start with the biggest coins, then add smaller ones.'}},
   ()=>{const a=mix([25,25,10,10,10,5,5]).slice(0,ri(3,5)).sort((x,y)=>y-x),n=a.reduce((x,y)=>x+y,0);return pick('How much money is this?','How many cents is this altogether?',n+'¢',near(n,5,100,5).map(x=>x+'¢'),coinRow(a),'Count the quarters first, then the dimes, then the nickels.')},
@@ -911,10 +911,10 @@ const RUN={
   const SNAIL='<svg viewBox="0 0 120 130"><g transform="translate(16 2) scale(.4)">'+muddle().replace(/<svg[^>]*>|<\/svg>/g,'')+'</g><ellipse cx="60" cy="126" rx="44" ry="4" fill="#0a1a24" opacity=".3"/><path d="M8 122Q12 108 40 110H84Q94 108 96 88Q98 76 108 80Q116 86 110 104Q104 122 84 122Z" fill="#d9b38a"/><path d="M100 82l-3-14M108 82l5-13" stroke="#b88a5c" stroke-width="4" stroke-linecap="round"/><circle cx="106" cy="92" r="2.500" fill="#2a1a2e"/><circle cx="48" cy="98" r="22" fill="#b5605a"/><path d="M48 98m0-13a13 13 0 1 1-13 13a8 8 0 1 1 8 8" fill="none" stroke="#7a3636" stroke-width="4"/></svg>';
   F.innerHTML=`<svg class="scene" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#8fc0b8"/><circle cx="${W*.8}" cy="${H*.14}" r="34" fill="#fbe6b8"/>${PP(`M-5 ${H}V${H*.42}Q${W*.25} ${H*.3} ${W*.5} ${H*.4}T${W+5} ${H*.36}V${H}Z`,'#a9bd58',0,-4)}<rect y="${H*.5}" width="${W}" height="${H}" fill="#648536"/><rect y="${H*.53}" width="${W}" height="${H*.3}" fill="#dcb67a"/><path d="M0 ${H*.68}H${W}" stroke="#c79a5c" stroke-width="4" stroke-dasharray="22 18"/></svg><div id="hedge"></div><div class="rc" id="r2">${SNAIL}</div><div class="rc" id="r1">${DUCK}</div><div id="flag" hidden></div><button class="main" id="dash">Ready...</button>`;
   $('hedge').innerHTML=each(9,i=>`<svg viewBox="0 0 90 60" style="left:${i*150}px">${i%3===2?PP('M10 58V22L45 4L80 22V58Z','#c4604a')+'<path d="M36 58V36h18v22z" fill="#6b2f24"/>':PP('M6 58Q0 34 20 32Q26 10 46 18Q66 8 72 30Q92 36 84 58Z',i%2?'#4f7330':'#5c8238')}</svg>`);
-  const L=100,a=$('r1'),b=$('r2'),run_=e=>{e?.preventDefault?.();if(!gone||over)return;v=Math.min(17,v+1.75);taps++;tone(300+taps%4*50,.05,360,0,'sine',.05);a.classList.toggle('step')};
+  const L=78,a=$('r1'),b=$('r2'),run_=e=>{e?.preventDefault?.();if(!gone||over)return;v=Math.min(17,v+1.75);taps++;tone(300+taps%4*50,.05,360,0,'sine',.05);a.classList.toggle('step')};
   $('dash').onpointerdown=run_;$('dash').onclick=e=>{if(e.detail===0)run_(e)};F.onpointerdown=e=>{if(e.target.id!=='dash')run_(e)};F.tapRun=run_;
   tell(vs?`Beat ${foeName()} to the flag!`:'Beat Splodge to the flag!');const cd=setInterval(()=>{if(!live()){clearInterval(cd);return}count--;if(count>0){$('dash').textContent=count+1+'...';tone(440,.12)}else{clearInterval(cd);gone=true;$('dash').textContent='Tap!';tone(880,.3)}},650);$('dash').textContent='3...';
-  ticks(live,(dt,t)=>{if(gone&&!over){v=Math.max(0,v-v*1.15*dt-.6*dt);p+=v*dt;const pace=(vs?5.300-(o.ease||0):5.800)+Math.sin(t*1.300)*1.100+(p>q?.7:-1.200);q+=pace*dt}
+  ticks(live,(dt,t)=>{if(gone&&!over){v=Math.max(0,v-v*1.15*dt-.6*dt);p+=v*dt;const pace=(vs?4.700-(o.ease||0):5.000)+Math.sin(t*1.300)*1.100+(p>q?.7:-1.200);q+=pace*dt}
     const c=Math.max(p,q)-3,k=W/34,X=z=>W*.22+(z-c)*k*.9;a.style.transform=`translate(${X(p)}px,${H*.81+Math.sin(t*14)*(v>1?3:0)}px)`;b.style.transform=`translate(${X(q)}px,${H*.615+Math.sin(t*9)*2}px)`;
     const sc=-(Math.max(p,q)*k*.9);$('hedge').style.transform=`translateX(${((sc%450)-450)%450}px)`;const fl=$('flag');fl.hidden=X(L)>W+60;fl.style.transform=`translate(${X(L)}px,0)`;meter(p/L);
     if(!over&&(p>=L||q>=L)){over=true;const ok=p>=L;tell(ok?'You win!':`${foeName()} wins this one!`);if(ok){confettiAt(a,26);[523,659,784].forEach((f,i)=>tone(f,.2,f,i*.1))}const haul={};if(!vs)for(let i=0;i<(ok?16:7);i++){const c=one(CK);haul[c]=(haul[c]||0)+1}setTimeout(()=>end(ok,haul),1300)}});
