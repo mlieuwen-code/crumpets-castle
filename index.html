@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<title>Crumpet's castle</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd95a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crumpet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:700 800;src:url(baloo.woff2)}@font-face{font-family:Lexend;font-weight:400;src:url(lexend-400.woff2)}@font-face{font-family:Lexend;font-weight:600;src:url(lexend-600.woff2)}
+:root{color-scheme:light;--sky:#ffd95a;--ink:#3b1230;--pink:#e8437f;--deep:#8e1648;--teal:#12a594;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;margin:0}
+body{background:var(--sky);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+h1,h2,button{font-family:"Baloo 2",Lexend,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{border:0;border-radius:18px;background:var(--paper);color:var(--ink);font-size:18px;min-height:48px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 0 #3b123040}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #3b123040}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.main{background:var(--deep);color:#fff}
+[hidden]{display:none!important}
+main{max-width:640px;margin:auto;padding:16px 16px 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home{text-align:center}
+#home h1{font-size:clamp(34px,9.6vw,50px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#3b12301f;border-radius:20px;padding:5px;margin:10px auto 0;max-width:360px}
+.seg button{box-shadow:none;background:none;min-height:46px;border-radius:16px}.seg button[aria-pressed=true]{background:var(--paper)}
+.seg.small{max-width:250px;margin-top:8px}.seg.small button{min-height:44px;font-size:16px}
+#home>p{margin:6px 0 0}
+#swap{min-height:44px;font-size:15px;padding:4px 16px;box-shadow:none;background:#3b12301f;margin-bottom:8px}
+#castle{display:block;width:100%;margin-top:6px}
+#castle g[data-r]{cursor:pointer}
+#rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 -8px;background:var(--teal);padding:10px 8px;border-radius:0 0 22px 22px}
+#rooms button{font-size:clamp(14px,3.9vw,18px);padding:6px 2px;border-radius:12px;box-shadow:none}
+#rooms button.shut{background:#0b7567;color:#fff}
+#rooms small{display:block;font:600 13px/1.3 Lexend,sans-serif}
+#acts{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:16px 0}
+#acts .main{font-size:23px;min-height:60px}
+#dress{background:var(--paper);border-radius:22px;padding:12px;display:grid;grid-template-columns:minmax(0,34%) 1fr;gap:12px;align-items:center;text-align:left}
+#dress h2{font-size:22px}
+#dress p{margin:2px 0 8px;font-size:15px}
+#wear{display:flex;flex-wrap:wrap;gap:8px}
+#wear button{font-size:15px;min-height:44px;padding:4px 12px;background:#ffe9a6;box-shadow:none}
+#wear button[aria-pressed=true]{background:var(--teal);color:#fff}
+#wear button:disabled{background:#f0e6dc;color:#6e5866;cursor:default;transform:none}
+</style>
+<main id="home">
+  <button id="swap">Switch player</button>
+  <h1 id="title">Crumpet's castle</h1>
+  <div class="seg" id="side"><button data-v="words">Words</button><button data-v="math">Numbers</button></div>
+  <div class="seg small" id="grade"><button data-v="1">Grade 1</button><button data-v="2">Grade 2</button></div>
+  <p id="lit">Spell a word to light a window.</p>
+  <svg id="castle" viewBox="0 0 400 292" role="img" aria-label="Castle with five towers of windows"></svg>
+  <div id="rooms"></div>
+  <div id="acts"><button class="main" id="play">Play</button><button id="mine">My words</button></div>
+  <section id="dress"><div id="pet"></div><div><h2>Dress up Crumpet</h2><p id="nextwear"></p><div id="wear"></div></div></section>
+</main>
+
+<style>
+#game{display:flex;flex-direction:column;min-height:100dvh;text-align:center;padding-top:12px}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#bar button{font-size:16px;min-height:44px;padding:4px 14px}
+#dots{display:flex;gap:7px}#dots i{width:17px;height:17px;border-radius:50%;background:#fffaf0aa;border:3px solid var(--deep)}#dots i.on{background:var(--deep)}
+#drag{height:clamp(130px,25vh,220px);margin-top:4px}
+#drag svg,#pet svg{height:100%;width:100%;display:block}
+.dr .open{display:none}.dr.eat .open{display:block}.dr.eat .shut{display:none}
+.dr.yum{animation:hop .45s 2}.dr.no{animation:shake .35s}
+@keyframes hop{50%{transform:translateY(-14px) scale(1.04)}}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#mode,#quit{min-width:108px}
+#clue{margin-top:10px;background:var(--paper);border-radius:22px;padding:12px 14px;font-size:clamp(17px,4.7vw,21px);line-height:1.4}
+#clue u{text-decoration:none;border-bottom:4px solid var(--pink);padding:0 6px;font-weight:600}
+#help{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+#help button{font-size:16px;min-height:44px;padding:4px 14px;background:#ffe9a6;box-shadow:none}
+#say{min-height:28px;margin:10px 0 6px;font-weight:600}
+#slots{display:flex;justify-content:center;gap:5px;margin-bottom:14px}
+#slots button{flex:1 1 0;max-width:56px;height:58px;padding:0;border-radius:12px;font:600 clamp(20px,7vw,32px)/1 Lexend,sans-serif;background:#fffaf099;border:3px dashed var(--deep);box-shadow:none}
+#slots .full{background:var(--paper);border-style:solid}
+#slots .good{background:#c5f2e4;border:3px solid #0b7567}
+#slots .bad{background:#ffc9d6;border:3px solid var(--deep)}
+#slots .ate{transform:translateY(-120px) scale(.1);opacity:0;transition:.28s ease-in}
+#tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:auto;padding-bottom:10px}
+#tiles button{width:58px;height:58px;padding:0;font:600 30px/1 Lexend,sans-serif;background:var(--pink);color:#2b0718}
+#tiles button.used{visibility:hidden}
+#tiles.keys{gap:6px 5px}#tiles.keys span{flex-basis:100%;display:flex;justify-content:center;gap:5px}
+#tiles.keys button{flex:1 1 0;max-width:52px;width:auto;height:50px;font-size:23px;border-radius:11px}
+#drag.boss{display:flex;justify-content:center}#drag.boss>*{flex:1 1 0;max-width:210px;transition:transform .5s}
+#arena{position:relative;flex:1;min-height:330px;margin:0 -16px -28px;overflow:hidden;touch-action:none}
+#arena .L{position:absolute;left:-34px;top:-34px;width:68px;height:68px;min-height:0;padding:0;border-radius:50%;background:none;box-shadow:none;font:600 31px/1 Lexend,sans-serif;touch-action:none;will-change:transform}
+#arena .L:active{translate:none}
+#arena .me{position:absolute;left:-46px;top:-46px;width:92px;height:84px;pointer-events:none;transition:transform .32s cubic-bezier(.3,1.5,.6,1);will-change:transform}
+#arena .me svg{width:100%;height:100%}
+#arena .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pad{transition:opacity .25s}.pad.gone{opacity:.15}
+.L>svg{position:absolute;inset:0;width:100%;height:100%}.L>b{position:relative;font-weight:600}
+.oops{animation:shake .3s}
+.duck{width:84px!important;left:-42px!important}
+.duck b{position:absolute;left:0;right:0;top:3px}
+#keys{position:absolute;left:10px;right:10px;bottom:16px;display:grid;gap:6px}
+#keys span{display:flex;justify-content:center;gap:5px}
+#keys button{flex:1 1 0;max-width:52px;height:48px;padding:0;border-radius:11px;font:600 23px/1 Lexend,sans-serif;background:#ffe9a6}
+#vault{position:absolute;left:50%;top:10px;height:calc(100% - 196px);aspect-ratio:1;max-width:92%;transform:translateX(-50%)}
+#vault svg{width:100%;height:100%;overflow:visible}
+#vault .door{transform-origin:14% 50%;transition:transform .6s}#vault.open .door{transform:scaleX(.12)}
+#vault p{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);font:600 clamp(24px,8vw,38px)/1 Lexend,sans-serif;color:#3b1230;background:#fffaf0;border-radius:12px;padding:10px 4px;width:max-content;min-width:60%;margin:auto}
+/* numbers wing */
+#arena.math{background:#5a9be8;padding:12px 14px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden;touch-action:manipulation}
+#pic{flex:1;width:100%;display:grid;place-items:center;min-height:120px}#pic svg{width:100%;height:100%;max-height:260px}
+#ans{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+#ans button{min-width:76px;height:72px;padding:4px 14px;font:600 30px/1 Lexend,sans-serif;border-radius:20px}
+#ans button svg{width:46px;height:46px;display:block}
+#ans button.no{opacity:.35}#ans button.yes{background:#c5f2e4;outline:4px solid #0b7567}
+#ans .coin{width:74px;min-width:0;height:74px;border-radius:50%;padding:0;font-size:21px;border:5px solid #8b97a8;background:#dfe5ee;box-shadow:0 4px 0 #1f3f8655}
+#ans .coin.g{background:#ffd95a;border-color:#d79a12}#ans .coin.n{width:62px;height:62px;font-size:18px}#ans .coin.q{width:82px;height:82px}
+#purse3{width:100%;flex:1;min-height:130px;background:#fffaf0;border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;border:4px dashed #1f3f86}
+#purse3 button{width:50px;height:50px;min-height:0;border-radius:50%;padding:0;font:600 15px/1 Lexend,sans-serif;border:4px solid #8b97a8;background:#dfe5ee;box-shadow:none}#purse3 .g{background:#ffd95a;border-color:#d79a12}
+#clue.big{font-size:clamp(20px,5.6vw,26px);font-weight:600}
+#next{margin:auto auto 10px;font-size:23px;min-height:60px;padding:8px 44px}
+.bit{position:fixed;width:12px;height:12px;border-radius:3px;pointer-events:none;animation:fall 1.3s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}
+</style>
+<main id="game" hidden>
+  <div id="bar"><button id="quit">Castle</button><div id="dots" aria-hidden="true"></div><button id="mode"></button></div>
+  <div id="drag"></div>
+  <div id="clue"></div>
+  <div id="help"><button id="hear">Hear it</button><button id="slow">Slowly</button><button id="peek">Peek</button></div>
+  <p id="say" aria-live="polite"></p>
+  <div id="slots"></div>
+  <div id="tiles"></div>
+  <div id="arena" hidden></div>
+  <button id="next" class="main" hidden>Next word</button>
+</main>
+
+<style>
+#pop{position:fixed;inset:0;background:#3b1230b3;display:grid;place-items:center;padding:16px;overflow:auto}
+#pop>div{background:var(--paper);border-radius:26px;padding:20px;width:min(440px,100%);text-align:center}
+#pop h2{font-size:31px}#pop p{margin:8px 0 14px}
+#pop .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#pop button:not(.main){background:#ffe9a6}
+#got,#cp{height:170px;display:flex;justify-content:center}#got svg,#cp svg{height:100%;width:auto;max-width:50%}
+#ren{margin-top:14px;font-size:16px}#nm{display:grid;gap:12px;margin-top:14px;text-align:left}#nm input{display:block;width:100%;font:18px Lexend,sans-serif;padding:10px 12px;border:3px solid var(--deep);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+#faces{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}#faces button{padding:12px 8px;font-size:24px}#faces svg{display:block;width:100%;height:130px}#faces small{display:block;font:600 14px/1.4 Lexend,sans-serif}
+#card .main{width:100%;font-size:22px;min-height:58px}
+#doors{width:100%;margin-top:12px;font-size:16px}
+#list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#list span{background:#ffe9a6;border-radius:10px;padding:4px 12px;font-weight:600;font-size:18px}#list .star{background:#c5f2e4}
+textarea{width:100%;height:150px;border:3px solid var(--deep);border-radius:14px;padding:12px;font:18px/1.5 Lexend,sans-serif;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+</style>
+<section id="pop" hidden>
+  <div id="who" hidden><h2>Who's playing?</h2><div id="faces"></div><button id="ren">Add names</button><div id="nm" hidden><label>Big words player<input id="nbig" maxlength="14" autocomplete="off"></label><label>Starter words player<input id="nsmall" maxlength="14" autocomplete="off"></label><button class="main" id="nsave">Save names</button></div></div>
+  <div id="card"><h2 id="ch"></h2><div id="cp"></div><p id="cd"></p><button class="main" id="cgo"></button></div>
+  <div id="end"><h2 id="eh"></h2><div id="got"></div><p id="ep"></p><div id="list"></div><div class="row"><button class="main" id="more">Play again</button><button id="back">Castle</button></div></div>
+  <div id="edit"><h2>My words</h2><p>A grown-up can type spelling words from school here, up to 20. Put a space or a new line between them.</p><textarea id="mywords" aria-label="My spelling words" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea><p id="em"></p><div class="row"><button class="main" id="usew">Save and play</button><button id="shut">Close</button></div><button id="doors"></button></div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i), rand=n=>Math.floor(Math.random()*n), mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* word | clue, with * where the word goes | tip shown after a miss */
+const BIG=[
+ {n:'Garden',w:`frog|A green * sat on the lily pad and burped.
+moon|The * looked like a slice of melon in the sky.|Two o's, side by side like eyes.
+ship|The pirate * sailed right across the pond.
+cake|Crumpet ate the whole * and then the candles.|The quiet e makes the a say its name.
+jump|How high can you * in a puddle?
+queen|The * wore rubber boots with her crown.|q likes to have u beside it.
+night|Owls stay awake all * long.|Three quiet letters in a row: i, g, h.
+snow|We rolled the * into a very wobbly goat.
+train|The * chugged through the pumpkin patch.
+smile|Her * was so big that it reached her ears.|A quiet e waits at the end.`},
+ {n:'Kitchen',w:`bread|The toast began its life as *.|ea can sound like a short e.
+honey|Bees make sticky * for their tea parties.
+spoon|Stir the soup with a wooden *.|Two o's in the middle.
+lemon|One lick of a * made his face scrunch up.
+cheese|The mouse wrote a love letter to the *.|Three e's: two together, one at the end.
+butter|Spread the * right to the edges.|Double t in the middle.
+cookie|There is one * left, and everybody is looking at it.|Two o's, then k, then ie.
+pancake|She flipped the * and it landed on the dog.|Two small words: pan and cake.
+chocolate|Hot * is best with a mountain of marshmallows.|Say it slowly: choc, o, late.
+sandwich|He packed a jam * for the journey.|There is a d hiding in it: sand, wich.`},
+ {n:'Animals',w:`puppy|The * chewed one slipper and hid the other.|Double p in the middle.
+kitten|A tiny * fell asleep inside the teapot.|Double t in the middle.
+rabbit|The * wore a waistcoat made of lettuce.|Double b in the middle.
+horse|She brushed the * until its mane sparkled.
+turtle|The * won the race by starting on Tuesday.
+monkey|A cheeky * swapped all the hats.|It ends with key.
+penguin|The * slid down the hill on its tummy.|It ends with u, i, n.
+dolphin|A * leapt over the little boat.|ph makes the f sound.
+giraffe|The * could see into the upstairs window.|One r, two f's, and a quiet e.
+squirrel|A * buried the acorn and forgot where.|Start with squ, then double r.`},
+ {n:'Royal',w:`crown|The * was too big and slid over her nose.
+jewel|A bright green * fell into the porridge.|jew, then el.
+dragon|The * was only grumpy because he was hungry.
+castle|There are a hundred stairs in this *.|The t is quiet.
+sword|The * was made of cardboard and glitter.|The w is quiet.
+throne|The king found a frog sitting on his *.|It starts with thr and ends with a quiet e.
+knight|The * polished his armour with a sock.|It starts with a quiet k.
+palace|The * had a slide instead of a staircase.|The end is ace.
+princess|The * climbed the tower to rescue the prince.|prince, then double s.
+treasure|They dug all day and found a chest of *.|ea in the middle, and sure at the end.`},
+ {n:'Tricky',w:`said|"I did not eat the cake," * the dragon.|ai in the middle.
+friend|A good * saves you the last cookie.|It has end at the end.
+because|She wore a cape * it was Wednesday.|be, then cause.
+people|Forty * tried to fit into one tent.|There is a quiet o after the e.
+laugh|His joke made the whole class *.|gh makes the f sound.
+enough|Is one bucket of ice cream *?|gh makes the f sound here too.
+thought|I * I heard a dragon in the cupboard.|It starts with th, then ought.
+beautiful|What a * hat, said the snail to the mushroom.|Start with beau, then ti, then ful.
+favourite|Purple is my * crayon.|There is an our in the middle.
+neighbour|Our * grows giant sunflowers.|neigh, like a horse, then bour.`}
+];
+/* starter words */
+const SMALL=[
+ {n:'Garden',w:`sun|The * is hot and yellow.
+mud|Splat! My boots are full of *.
+bug|A little * sat on a leaf.
+web|The spider made a *.
+ant|The * carried a crumb home.
+log|A frog sat on the *.
+hop|Can you * like a bunny?
+wet|The rain made my socks *.
+pot|The flower grows in a *.
+dig|We * a hole for the seeds.`},
+ {n:'Kitchen',w:`jam|I like * on my toast.
+egg|The hen laid an *.
+pan|The pancake is in the *.
+cup|Pour the milk in the *.
+pie|Crumpet ate the whole *.
+bun|The * is warm and soft.
+mix|Stir and * the batter.
+hot|Blow on the soup. It is *!
+ham|I had a * sandwich.
+nut|The squirrel hid a *.`},
+ {n:'Animals',w:`cat|The * said meow.
+dog|The * wags its tail.
+pig|The * rolled in the mud.
+hen|The * sat on her eggs.
+fox|A red * ran by.
+cow|The * said moo.
+bat|The * sleeps upside down.
+duck|The * said quack.|It ends with ck.
+fish|The * swims in the pond.|sh makes a quiet sound.
+bird|The * sang in the tree.|There is an i, then an r.`},
+ {n:'Royal',w:`king|The * lost his crown.|It ends with ng.
+ring|A gold * fits on a finger.|It ends with ng.
+gem|The * is shiny and green.
+bed|The dragon jumped on the *.
+hat|The queen has a silly *.
+red|The big door is *.
+big|The castle is very *.
+flag|Wave the * up high.
+gold|The box is full of *.
+wand|Wave the magic *.`},
+ {n:'Tricky',w:`go|Ready, set, *!
+me|Come and play with *.
+my|This is * dragon.|The y sounds like eye.
+we|Yes, * can do it!
+the|Look at * moon.|It starts with th.
+you|I love *.|Three letters: y, o, u.
+see|I * a duck.|Two e's together.
+she|Yes, * is my friend.|It starts with sh.
+look|Come and * at this!|Two o's in the middle.
+play|Let us * a game.|It ends with ay.`}];
+for(const set of[BIG,SMALL])set.forEach(r=>r.w=r.w.split('\n').map(l=>{const[w,c,t]=l.split('|');return{w,c,t}}));
+/* players: each has their own words, windows, keys and outfits */
+const PLAYERS={big:{n:'Big words',set:BIG,key:'spell-castle',doc:'spelling'},small:{n:'Starter words',set:SMALL,key:'spell-castle-small',doc:'spelling-small'}};
+/* names are typed in the game and stay on this device only */
+let names={};try{names=JSON.parse(localStorage.getItem('castle-names')||'{}')||{}}catch(e){}
+const nameOf=k=>String(names[k]||'');
+let player='big',ROOMS=BIG;
+
+/* dress-up pieces, unlocked by lit windows */
+const WEAR=[['bow','Bow',3],['specs','Glasses',8],['scarf','Scarf',14],['crown','Crown',22],['cape','Cape',32],['wand','Magic wand',42],['boots','Rain boots',55],['spots','Rainbow spots',70]];
+
+/* ---------- saving: this device first, then the player's own account ---------- */
+const fresh=()=>({stars:{},miss:{},mine:[],mt:0,wear:['none'],wt:0,mode:'tiles',keys:{},open:false,ot:0,intro:0,side:'words',grade:1,m:{},mk:{},mi:0});let S=fresh();
+const stored=p=>{try{const d=JSON.parse(localStorage.getItem(PLAYERS[p].key)||'null');return d&&typeof d==='object'?d:{}}catch(e){return{}}};
+const clean=t=>[...new Set(String(t).toLowerCase().replace(/[’']/g,'').split(/[^a-z]+/).filter(w=>w.length>1&&w.length<15))].slice(0,20);
+function read(){S={...fresh(),...stored(player)};for(const k of['keys','m','mk'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.grade=S.grade===2?2:1;if(!Array.isArray(S.mine))S.mine=[];if(!Array.isArray(S.wear))S.wear=[];for(const k of['stars','miss'])if(!S[k]||typeof S[k]!=='object')S[k]={}}
+read();
+let cloud=null,timer=0,busy=false,last='';
+const local=()=>{try{localStorage.setItem(PLAYERS[player].key,JSON.stringify(S))}catch(e){}};
+function save(){local();if(cloud){clearTimeout(timer);timer=setTimeout(push,900)}}
+function merge(d){for(const k in d.stars||{})if(/^[a-z]+$/.test(k))S.stars[k]=1;for(const k in d.miss||{})if(/^[a-z]+$/.test(k))S.miss[k]=Math.max(S.miss[k]||0,+d.miss[k]||0);
+  for(let i=0;i<5;i++)if(d.keys?.[i])S.keys[i]=1;if(d.intro)S.intro=1;if(d.mi)S.mi=1;for(const k in d.m||{})if(/^[12]-[0-4]$/.test(k))S.m[k]=Math.min(10,Math.max(S.m[k]||0,+d.m[k]||0));for(const k in d.mk||{})if(/^[12]-[0-4]$/.test(k))S.mk[k]=1;if((+d.ot||0)>S.ot){S.open=!!d.open;S.ot=+d.ot}
+  if((+d.mt||0)>S.mt){S.mine=clean((d.mine||[]).join(' '));S.mt=+d.mt}if((+d.wt||0)>S.wt&&Array.isArray(d.wear)){S.wear=d.wear.map(String);S.wt=+d.wt}}
+async function push(){if(busy){save();return}busy=true;const P=player,doc=cloud;
+  try{const n=await doc.get();if(P===player){if(n.exists)merge(n.data());const o=JSON.parse(JSON.stringify(S));delete o.mode;delete o.side;delete o.grade;const j=JSON.stringify(o);local();if(j!==last){await doc.set(o);if(P===player)last=j}}}catch(e){}busy=false}
+let docFor=null;
+/* join this player's account save, unless the player changes while it loads */
+async function link(){if(!docFor)return;const P=player,doc=docFor(P);try{const n=await doc.get();if(P!==player)return;if(n.exists)merge(n.data());cloud=doc;save();if(!$('home').hidden&&$('who').hidden)home()}catch(e){}}
+function setPlayer(p){clearTimeout(timer);cloud=null;last='';player=p;ROOMS=PLAYERS[p].set;read();link()}
+let tts=null;
+async function connect(){if(!window.claude?.use)return;
+  claude.use('tts').then(t=>{tts=t;voice()}).catch(()=>{});
+  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await user?.id();if(!db||!id)return;docFor=p=>db.doc(`data/users/${id}/${PLAYERS[p].doc}`);link()}catch(e){}}
+
+/* ---------- voice and little noises ---------- */
+const synth=()=>'speechSynthesis'in window&&typeof SpeechSynthesisUtterance==='function';
+/* recorded clips for the built-in words, one file per tower: voice-1.json holds {word: mp3 in base64, word-slow: ...} */
+const recorded=w=>player==='big'&&BIG.some(r=>r.w.some(x=>x.w===w)), clips={};let playing=null,asked=0;
+const load=n=>{const i=BIG.findIndex(r=>r.w.some(x=>x.w===n.replace('-slow','')))+1;clips[i]=clips[i]||fetch(`voice-${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete clips[i];throw e});return clips[i].then(d=>Uint8Array.from(atob(d[n]),c=>c.charCodeAt(0)).buffer)};
+function hushClip(){asked++;try{playing?.stop()}catch(e){}playing=null}
+async function playClip(n,backup){hushAll();const id=asked;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const b=await ac.decodeAudioData(await load(n));if(id!==asked)return;playing=ac.createBufferSource();playing.buffer=b;playing.connect(ac.destination);playing.start()}catch(e){if(id===asked)backup()}}
+const talks=()=>!!(tts||synth()||(cur&&recorded(cur.w)));
+function voice(){$('hear').hidden=$('slow').hidden=!talks()}
+function browserSay(t,rate){if(!synth())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,rate=.9){if(!tts)return browserSay(t,rate);tts.speak(t,{rate,language:'en'}).catch(e=>{if(['not_granted','unavailable','rate_limited'].includes(e?.code)){if(e.code==='not_granted')tts=null;browserSay(t,rate);voice()}})}
+let ac;function tone(f,t=.12,to=f,wait=0,type='triangle',v=.13){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+wait;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch(e){}}
+
+/* ---------- Crumpet the dragon ---------- */
+function dragon(wear=S.wear){const on=k=>wear.includes(k);
+return `<svg class="dr" viewBox="0 0 240 210" role="img" aria-label="Crumpet the dragon">
+<ellipse cx="122" cy="200" rx="78" ry="8" fill="#3b123026"/>
+${on('cape')?'<path d="M78 112Q40 160 44 198Q120 182 196 198Q200 160 162 112Z" fill="#d92b6b"/><path d="M78 112Q56 150 56 195L82 190V120Z" fill="#a51950"/>':''}
+<path d="M172 172Q222 184 216 142Q213 128 222 120Q200 118 200 138Q202 158 168 150Z" fill="#0d8576"/><path d="M222 120l13-11-3 19z" fill="#ff9a3c"/>
+<path d="M76 128Q34 118 22 82Q42 90 50 84Q52 98 66 96Q70 108 86 108Z" fill="#ff9a3c"/><path d="M164 128Q206 118 218 82Q198 90 190 84Q188 98 174 96Q170 108 154 108Z" fill="#e97f22"/>
+<ellipse cx="120" cy="152" rx="56" ry="47" fill="#18b3a0"/><path d="M150 112a56 47 0 0 1-22 86.6Q160 160 150 112Z" fill="#0d8576" opacity=".55"/>
+<ellipse cx="116" cy="160" rx="34" ry="35" fill="#fff0c4"/><path d="M85 148h62M83 162h66M87 176h58" stroke="#f1d58c" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="88" cy="197" rx="21" ry="10" fill="#0d8576"/><ellipse cx="150" cy="197" rx="21" ry="10" fill="#0d8576"/>
+${on('boots')?'<path d="M66 176h42v14q0 14-22 14t-22-14z" fill="#ffd12e"/><path d="M130 176h42v14q0 14-22 14t-22-14z" fill="#e8a90c"/><path d="M66 179h42M130 179h42" stroke="#d92b6b" stroke-width="6"/>':''}
+<path d="M92 34Q82 12 92 4Q104 14 106 32ZM148 34Q158 12 148 4Q136 14 134 32Z" fill="#fff0c4"/>
+<path d="M110 26l10-18 10 18z" fill="#ff9a3c"/>
+<path d="M62 74Q60 24 120 24Q180 24 178 74Q192 84 184 100Q168 122 120 122Q72 122 56 100Q48 84 62 74Z" fill="#1fc4b0"/>
+<path d="M178 74Q192 84 184 100Q168 122 120 122Q104 122 92 119Q160 116 170 40Q179 56 178 74Z" fill="#12a594" opacity=".6"/>
+<circle cx="94" cy="60" r="17" fill="#fff"/><circle cx="146" cy="60" r="17" fill="#fff"/><circle cx="97" cy="62" r="9" fill="#3b1230"/><circle cx="143" cy="62" r="9" fill="#3b1230"/><circle cx="94" cy="58" r="3.4" fill="#fff"/><circle cx="140" cy="58" r="3.4" fill="#fff"/>
+<circle cx="70" cy="88" r="9" fill="#ff8fae"/><circle cx="170" cy="88" r="9" fill="#ff8fae"/><circle cx="111" cy="84" r="3" fill="#0a6a5e"/><circle cx="129" cy="84" r="3" fill="#0a6a5e"/>
+<g class="shut"><path d="M92 96Q120 116 148 96" fill="none" stroke="#3b1230" stroke-width="5" stroke-linecap="round"/><path d="M100 100l5 9 6-6z" fill="#fff"/></g>
+<g class="open"><ellipse cx="120" cy="104" rx="29" ry="20" fill="#3b1230"/><ellipse cx="120" cy="115" rx="17" ry="8" fill="#ff6f91"/><path d="M99 91l6 10 7-13zM141 91l-6 10-7-13z" fill="#fff"/></g>
+${on('spots')?'<g><circle cx="120" cy="38" r="6" fill="#ff8fae"/><circle cx="104" cy="42" r="4" fill="#ffd12e"/><circle cx="137" cy="42" r="4" fill="#7db8ff"/><circle cx="66" cy="70" r="5" fill="#ffd12e"/><circle cx="175" cy="72" r="5" fill="#ff9a3c"/><circle cx="70" cy="166" r="6" fill="#7db8ff"/><circle cx="168" cy="172" r="6" fill="#ff8fae"/></g>':''}
+${on('scarf')?'<path d="M72 114Q120 138 168 114L172 128Q120 152 68 128Z" fill="#ffd12e"/><path d="M146 130l22-4 8 40-20 4z" fill="#e8a90c"/><path d="M80 119l-4 12M100 126l-2 13M122 128v13M144 125l3 13" stroke="#d92b6b" stroke-width="5"/>':''}
+${on('specs')?'<g fill="none" stroke="#d92b6b" stroke-width="6"><circle cx="94" cy="60" r="21"/><circle cx="146" cy="60" r="21"/><path d="M115 58q5-5 10 0M73 56l-10-5M167 56l10-5"/></g>':''}
+${on('crown')?'<path d="M86 32L80-2l20 14L120-8l20 20 20-14-6 34Q120 22 86 32Z" fill="#ffc21c"/><path d="M87 32Q120 22 153 32l1-8Q120 14 86 24Z" fill="#e39a08"/><circle cx="120" cy="6" r="4.5" fill="#d92b6b"/><circle cx="98" cy="14" r="3.4" fill="#3558c8"/><circle cx="142" cy="14" r="3.4" fill="#3558c8"/>':''}
+${on('bow')?(on('crown')?'<g transform="translate(-42 112)">':'<g transform="translate(24 8)">')+'<path d="M142 20L118 6v30zM142 20l24-14v30z" fill="#d92b6b"/><circle cx="142" cy="21" r="7" fill="#a51950"/></g>':''}
+<ellipse cx="74" cy="146" rx="13" ry="18" fill="#1fc4b0" transform="rotate(28 74 146)"/><ellipse cx="166" cy="146" rx="13" ry="18" fill="#12a594" transform="rotate(-28 166 146)"/>
+${on('wand')?'<path d="M66 158L36 118" stroke="#8e1648" stroke-width="6" stroke-linecap="round"/><path d="M32 94l6 13 14 1-10 10 3 14-13-7-12 8 2-15-11-9 14-3z" fill="#ffc21c" stroke="#e39a08" stroke-width="2"/>':''}
+</svg>`}
+
+/* ---------- home: the castle ---------- */
+const NAMES=['Garden','Kitchen','Animal','Royal','Tricky'];
+const math=()=>S.side==='math', id_=i=>S.grade+'-'+i, K=i=>!!(math()?S.mk[id_(i)]:S.keys[i]), Lit=i=>math()?S.m[id_(i)]||0:litIn(ROOMS[i]);
+const mathTotal=()=>Object.values(S.m).reduce((a,b)=>a+b,0);
+const opened=i=>i===0||S.open||K(i-1)||K(i)||Lit(i)>0;
+const here=()=>{const i=ROOMS.findIndex((r,j)=>!K(j)&&opened(j));return i<0?4:i};
+const won=()=>ROOMS.every((r,i)=>K(i));
+/* the Muddle: an inky smudge who mixes up words */
+const muddle=h=>math()?smudge(h).replace('The Muddle','The Fuddle').replace(/#6b2f7a/g,'#e2632b').replace(/#4c1d59/g,'#b8441a').replace(/#a869b8/g,'#ffb27d').replace('>q<','>7<').replace('>z<','>3<').replace('>w<','>+<'):smudge(h);
+function smudge(happy){return `<svg class="mu" viewBox="0 0 220 210" role="img" aria-label="The Muddle"><ellipse cx="112" cy="200" rx="74" ry="8" fill="#3b123026"/>
+<path d="M36 182Q14 160 32 138Q8 112 36 92Q26 56 66 54Q80 18 116 34Q154 14 166 54Q204 62 190 98Q216 122 190 144Q204 176 172 184Q152 204 128 188Q104 206 84 188Q56 202 36 182Z" fill="#6b2f7a"/>
+<path d="M166 54Q204 62 190 98Q216 122 190 144Q204 176 172 184Q152 204 128 188Q182 168 172 118Q168 82 166 54Z" fill="#4c1d59"/>
+<g fill="none" stroke="#a869b8" stroke-width="6" stroke-linecap="round"><path d="M54 152q12-14 24 0t24 0"/><path d="M62 74q6-12 18-10"/><path d="M128 166q10-10 22 0"/></g>
+<g font-family="Lexend,sans-serif" font-weight="600" font-size="25" fill="#ffd95a"><text x="44" y="118" transform="rotate(-24 44 118)">q</text><text x="160" y="142" transform="rotate(28 160 142)">z</text><text x="100" y="186" transform="rotate(12 100 186)">w</text></g>
+<circle cx="88" cy="92" r="21" fill="#fff"/><circle cx="136" cy="88" r="16" fill="#fff"/><circle cx="${happy?88:93}" cy="94" r="10" fill="#2a0b33"/><circle cx="${happy?136:140}" cy="90" r="8" fill="#2a0b33"/><circle cx="85" cy="89" r="3.5" fill="#fff"/><circle cx="133" cy="86" r="3" fill="#fff"/>
+${happy?'<path d="M82 126Q112 160 144 122Z" fill="#2a0b33"/><path d="M98 138q14 12 28-2-14-6-28 2z" fill="#ff6f91"/><path d="M92 34l26-46 18 46z" fill="#ffc21c"/><path d="M100 20l30 4M108 6l14 2" stroke="#d92b6b" stroke-width="5"/><circle cx="118" cy="-12" r="7" fill="#d92b6b"/>':'<path d="M84 134q12-10 24 0t26-4" fill="none" stroke="#2a0b33" stroke-width="6" stroke-linecap="round"/><path d="M66 66l34 8M122 70l28-12" stroke="#2a0b33" stroke-width="7" stroke-linecap="round"/>'}</svg>`}
+const litIn=r=>r.w.filter(x=>S.stars[x.w]).length, total=()=>ROOMS.reduce((a,r)=>a+litIn(r),0);
+function castle(){
+  const top=[104,74,44,74,104];let h=`<circle cx="340" cy="44" r="25" fill="#fff6cf"/><g fill="#fffaf0"><ellipse cx="54" cy="52" rx="36" ry="12"/><ellipse cx="76" cy="42" rx="22" ry="14"/><ellipse cx="262" cy="30" rx="28" ry="9"/></g>
+  <path d="M0 292V236Q70 204 150 232T400 222V292Z" fill="#12a594"/><rect x="26" y="196" width="348" height="80" fill="#c22b66"/>`;
+  for(let x=26;x<374;x+=18)h+=`<rect x="${x}" y="186" width="11" height="12" fill="#c22b66"/>`;
+  ROOMS.forEach((r,i)=>{const x=8+i*79,y=top[i],n=Lit(i);
+    h+=`<g data-r="${i}"><rect x="${x+4}" y="${y}" width="60" height="${292-y}" fill="#ef5f93"/><rect x="${x+46}" y="${y}" width="18" height="${292-y}" fill="#d13a75"/>
+    <path d="M${x-3} ${y+3}L${x+34} ${y-42}L${x+71} ${y+3}Z" fill="#8e1648"/><path d="M${x+34} ${y-42}L${x+71} ${y+3}H${x+44}Z" fill="#6b0d34"/>
+    <path d="M${x+34} ${y-41}v-15" stroke="#3b1230" stroke-width="2.5"/><path d="M${x+35} ${y-57}l17 6-17 6z" fill="${K(i)?'#ffc21c':'#18b3a0'}"/>`;
+    r.w.forEach((w,j)=>{const on=math()?j<n:S.stars[w.w],wx=x+13+(j%2)*24,wy=y+14+Math.floor(j/2)*33;h+=`<path d="M${wx} ${wy+22}v-13a8 8 0 0 1 16 0v13z" fill="${on?'#fff3a0':'#8e1648'}"${on?' stroke="#ffc21c" stroke-width="2.5"':''}/>${on?`<path d="M${wx+8} ${wy+2}v20M${wx} ${wy+12}h16" stroke="#e39a08" stroke-width="1.6"/>`:''}`});
+    if(!opened(i))h+=`<rect x="${x+4}" y="${y}" width="60" height="${292-y}" fill="#3b1230" opacity=".5"/><g transform="translate(${x+34} ${y+82})"><path d="M-10-4v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#ffc21c" stroke-width="5"/><rect x="-16" y="-6" width="32" height="26" rx="6" fill="#ffc21c"/><path d="M0 3v8" stroke="#8e1648" stroke-width="5" stroke-linecap="round"/></g>`;
+    h+='</g>'});
+  if(math())for(const[a,b]of[['#ef5f93','#5f97e6'],['#d13a75','#3f74c9'],['#c22b66','#3767b8'],['#8e1648','#1f3f86'],['#6b0d34','#152c63']])h=h.replaceAll(a,b);
+  const at=here(),px=8+at*79,py=top[at];h+=dragon().replace('<svg ',`<svg x="${px-3}" y="236" width="70" height="60" `);
+  h+=muddle(won()).replace('<svg ',won()?'<svg x="180" y="232" width="62" height="62" overflow="visible" ':`<svg x="${px+4}" y="${Math.max(0,py-62)}" width="60" height="56" `);
+  $('castle').innerHTML=h;document.querySelectorAll('#castle g[data-r]').forEach(g=>g.onclick=()=>enter(+g.dataset.r));
+}
+function home(){
+  $('home').hidden=false;$('game').hidden=$('pop').hidden=true;castle();const mt=math(),n=mt?ROOMS.reduce((a,r,i)=>a+Lit(i),0):total();
+  $('title').textContent=`${nameOf(player)||'Crumpet'}'s ${mt?'number':'spelling'} castle`;$('grade').hidden=!mt;$('mine').textContent=mt?(S.open?'Lock towers':'Open all'):'My words';
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.id;b.setAttribute('aria-pressed',String(S[k])===b.dataset.v);b.onclick=()=>{S[k]=k==='grade'?+b.dataset.v:b.dataset.v;tone(480,.07,560);local();home()}});
+  $('lit').textContent=won()?'You saved the castle! Play any tower again.':Lit(here())===10?`The ${mt?'Fuddle':'Muddle'} is waiting. Time for a face-off!`:n?`${n} of 50 windows are lit.`:'Help Crumpet light up the castle.';
+  $('rooms').innerHTML=ROOMS.map((r,i)=>`<button id="room${i}" class="${opened(i)?'':'shut'}">${mt?MROOMS[i].n:r.n}<small>${!opened(i)?'Locked':K(i)?'Key won':Lit(i)===10?'Face-off':Lit(i)+' of 10'}</small></button>`).join('');ROOMS.forEach((r,i)=>$('room'+i).onclick=()=>enter(i));
+  $('pet').innerHTML=dragon();const all=total()+mathTotal(),nx=WEAR.find(w=>w[2]>all);$('nextwear').textContent=nx?`Light ${nx[2]-all} more to unlock the ${nx[1].toLowerCase()}.`:'You have unlocked everything!';
+  $('wear').innerHTML=WEAR.map(([k,l,q])=>`<button data-k="${k}" ${q>all?'disabled':''} aria-pressed="${S.wear.includes(k)}">${l}${q>all?` (${q})`:''}</button>`).join('');
+  document.querySelectorAll('#wear button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.wear=S.wear.includes(k)?S.wear.filter(x=>x!==k):[...S.wear,k];S.wt=Date.now();tone(520,.1,780);save();home()});
+}
+$('play').onclick=()=>math()?(S.mi?menter(won()?rand(5):here()):mstory()):S.intro?enter(won()?rand(5):here()):story();
+
+/* ---------- cards between scenes ---------- */
+function who(){hushAll();run++;$('end').hidden=$('edit').hidden=$('card').hidden=true;$('who').hidden=$('pop').hidden=false;save();
+  $('faces').innerHTML=Object.entries(PLAYERS).map(([k,v])=>{const d=k===player?S:stored(k),n=Object.keys(d.stars||{}).filter(w=>v.set.some(r=>r.w.some(x=>x.w===w))).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0);return `<button data-p="${k}">${dragon(Array.isArray(d.wear)?d.wear:[])}<span></span><small>${nameOf(k)?v.n+', ':''}${n} ${n===1?'window':'windows'} lit</small></button>`}).join('');
+  document.querySelectorAll('#faces button').forEach(b=>b.querySelector('span').textContent=nameOf(b.dataset.p)||PLAYERS[b.dataset.p].n);
+  document.querySelectorAll('#faces button').forEach(b=>b.onclick=()=>{tone(520,.1,780);$('who').hidden=true;if(b.dataset.p!==player)setPlayer(b.dataset.p);home()})}
+$('swap').onclick=who;
+$('ren').onclick=()=>{$('nm').hidden=false;$('ren').hidden=true;for(const k in PLAYERS)$('n'+k).value=nameOf(k)};
+$('nsave').onclick=()=>{for(const k in PLAYERS)names[k]=$('n'+k).value.trim().slice(0,14);try{localStorage.setItem('castle-names',JSON.stringify(names))}catch(e){}$('nm').hidden=true;$('ren').hidden=false;$('ren').textContent='Change names';who()};
+if(names.big||names.small)$('ren').textContent='Change names';
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+function card(h,art,d,go,f){$('who').hidden=true;$('end').hidden=$('edit').hidden=true;$('card').hidden=$('pop').hidden=false;$('ch').textContent=h;$('cp').innerHTML=art;$('cd').textContent=d;$('cgo').textContent=go;$('cgo').onclick=()=>{tone(520,.1,780);f()};$('cgo').focus({preventScroll:true})}
+function story(){card('Who put out the lights?',muddle(),'A smudgy, giggly creature called the Muddle has mixed up all the words and blown out every window in the castle!','Oh no!',()=>
+  card('Crumpet needs you',dragon(),'Spell words to light the windows. Win a key in each tower, then climb higher to find out what the Muddle really wants.','Let\'s go!',()=>{S.intro=1;save();enter(here())}))}
+const GAMES=[
+ {k:'pond',t:'Lily pad hop',d:'Tap the lily pads in spelling order to hop Crumpet across the pond.'},
+ {k:'soup',t:'Bubbling soup',d:'Letters are floating out of the soup. Pop the bubbles in spelling order.'},
+ {k:'parade',t:'Duck parade',d:'The ducks are carrying letters. Tap the right duck as it marches past.'},
+ {k:'vault',t:'The jewel vault',d:'The word flashes on the vault door. Remember it, then spell it to crack the lock.'},
+ {k:'storm',t:'Storm flight',d:'Tap high, middle or low to fly Crumpet into the next right letter.'}];
+function enter(i){
+  if(math()){menter(i);return}
+  if(!opened(i)){tone(220,.2,150);card('This tower is locked',muddle(),`Win the key in the ${NAMES[i-1]} tower to open it.`,'Okay',home);return}
+  if(litIn(ROOMS[i])===10&&!S.keys[i]){card('Face-off!',dragon()+muddle(),`Every window is lit, and the Muddle is not happy. Spell 5 words to shrink it and win the ${NAMES[i]} key.`,'I\'m ready!',()=>start(i,'boss'));return}
+  const g=GAMES[i];card(g.t,dragon(),g.d,'Go!',()=>start(i,g.k));
+}
+
+/* ---------- a round: five words, tricky ones come back once ---------- */
+let room=0,kind='tiles',queue=[],done=0,size=5,cur=null,put=[],tiles=[],misses=0,peeked=false,lock=false,results=[],before=0,run=0,pos=0,G=null;
+const pool=()=>room==='mine'?S.mine.map(w=>({w,c:'',t:''})):ROOMS[room].w, arcade=()=>kind!=='tiles'&&kind!=='boss';
+function start(r,k='tiles'){room=r;kind=k;const p=pool(),fresh=p.filter(x=>!S.stars[x.w]),old=p.filter(x=>S.stars[x.w]);
+  queue=k==='boss'?mix(p).sort((a,b)=>(S.miss[b.w]||0)-(S.miss[a.w]||0)).slice(0,5):[...(r==='mine'?mix(fresh):fresh.slice(0,5)),...mix(old)].slice(0,5);queue=mix(queue);size=queue.length;done=0;results=[];before=total()+mathTotal();
+  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className=k==='boss'?'boss':'';$('drag').innerHTML=dragon()+(k==='boss'?muddle():'');scrollTo(0,0);voice();word()}
+function word(){
+  run++;cur=queue.shift();put=[];pos=0;misses=0;peeked=false;lock=false;$('next').hidden=true;$('help').hidden=false;say(cur.again?'This one is back for another go.':'');
+  $('dots').innerHTML=Array.from({length:size},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('');
+  $('slots').hidden=$('slow').hidden=false;$('arena').className='';$('peek').textContent='Peek';$('clue').className='';voice();const arc=arcade();$('drag').hidden=arc;$('tiles').hidden=arc;$('arena').hidden=!arc;$('mode').style.visibility=arc?'hidden':'';
+  clue(false);if(arc){tiles=[];slots();$('arena').innerHTML='';G=PLAY[kind]($('arena'),run)}else{G=null;deal();slots()}
+  if(talks())read1();else if(!cur.c&&!arc)peek(true);
+  for(const q of queue.slice(0,2))if(recorded(q.w))load(q.w).catch(()=>{});
+}
+function clue(show){const e=$('clue');e.textContent='';if(!cur.c){e.textContent=tts||synth()?'Listen, then spell the word.':'Look at the word, then spell it.';return}
+  const[a,b]=cur.c.split('*'),u=document.createElement('u');u.textContent=show?cur.w:'\u2003\u2003\u2003';e.append(a,u,b)}
+const read1=()=>recorded(cur.w)?playClip(cur.w,sayWord):sayWord();
+const sayWord=()=>speak(cur.c?`${cur.w}. ${cur.c.replace('*',cur.w)} ${cur.w}.`:`${cur.w}. ${cur.w}.`);
+const say=t=>$('say').textContent=t;
+const NEAR={a:'e',e:'a',i:'e',o:'u',u:'o',c:'k',k:'c',s:'c',f:'v',g:'j',j:'g',t:'d',d:'t',b:'d',p:'b',m:'n',n:'m',w:'u',y:'i',l:'r',r:'l',h:'n',q:'k',v:'f',z:'s',x:'s'};
+const decoys=n=>mix([...new Set([...cur.w].map(l=>NEAR[l]))].filter(l=>!cur.w.includes(l))).slice(0,n);
+const ROWS=['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>'<span>'+[...r].map(l=>`<button data-l="${l}">${l}</button>`).join('')+'</span>').join('');
+function deal(){
+  const keys=S.mode==='keys';$('mode').textContent=keys?'Fewer letters':'All letters';$('tiles').className=keys?'keys':'';
+  if(keys){tiles=[];$('tiles').innerHTML=ROWS}
+  else{tiles=mix([...cur.w,...decoys(cur.w.length>7?2:3)]).map(l=>({l,used:false}));$('tiles').innerHTML=tiles.map((t,i)=>`<button data-i="${i}">${t.l}</button>`).join('')}
+  document.querySelectorAll('#tiles button').forEach(b=>b.onclick=()=>b.dataset.l?add(b.dataset.l,-1):add(tiles[b.dataset.i].l,+b.dataset.i));
+}
+function slots(mark){
+  $('slots').innerHTML=[...cur.w].map((_,i)=>{const p=put[i];return `<button ${arcade()?'tabindex="-1"':''} class="${p?'full':''} ${mark?mark[i]:''}" aria-label="${p?(arcade()?'':'Remove ')+p.l:'Empty letter '+(i+1)}">${p?p.l:''}</button>`}).join('');
+  document.querySelectorAll('#slots button').forEach((b,i)=>b.onclick=()=>drop(i));
+  tiles.forEach((t,i)=>$('tiles').querySelector(`[data-i="${i}"]`)?.classList.toggle('used',t.used));
+}
+function add(l,i){if(lock)return;let s=0;while(s<cur.w.length&&put[s])s++;if(s>=cur.w.length||(i>=0&&tiles[i].used))return;
+  put[s]={l,i};if(i>=0)tiles[i].used=true;tone(330+s*38,.08);slots();let n=0;for(let k=0;k<cur.w.length;k++)if(put[k])n++;if(n===cur.w.length)check()}
+function drop(i){if(lock||arcade()||!put[i])return;if(put[i].i>=0)tiles[put[i].i].used=false;put[i]=null;tone(280,.07,220);slots()}
+const mood=c=>{const d=$(arcade()?'arena':'drag').querySelector('.dr');if(!d)return;d.setAttribute('class','dr');void d.getBoundingClientRect();d.setAttribute('class','dr '+c)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* one letter at a time, for the mini games */
+function hit(l){
+  if(lock)return null;
+  if(l===cur.w[pos]){put[pos]={l,i:-2};pos++;tone(392*2**([0,2,4,5,7,9,11,12,14,16,17,19,21,23][pos-1]/12),.16);slots();if(pos===cur.w.length){lock=true;const id=run;setTimeout(()=>{if(id===run){G?.end?.();win()}},380)}return true}
+  misses++;tone(220,.22,140);mood('no');say(misses>1&&cur.t?'Hint: '+cur.t:['Oops, not that one.','Try a different letter.','Splat! Have another go.'][misses%3]);return false;
+}
+async function win(){
+  const id=run,good=()=>[...cur.w].map(()=>'good'),star=misses<=(arcade()?1:0)&&!peeked;lock=true;slots(good());if(star)S.stars[cur.w]=1;else S.miss[cur.w]=(S.miss[cur.w]||0)+1;save();clue(true);
+  await wait(calm?200:420);if(id!==run)return;mood('eat');
+  if(!calm)for(const x of [...document.querySelectorAll('#slots button')]){if(id!==run)return;x.classList.add('ate');tone(190,.07,120,0,'square',.06);await wait(100)}
+  if(id!==run)return;await wait(200);if(id!==run)return;slots(good());mood('yum');[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08));confetti();
+  const last=star||cur.again;if(last){results.push([cur.w,star?1:0]);done++}else queue.push({...cur,again:true});
+  if(kind==='boss'&&last){const m=$('drag').querySelector('.mu');m.style.transform=`scale(${1-.15*done})`;tone(500,.5,120,.35,'sawtooth',.06)}
+  say(!last?'You worked it out! It will come back once more.':kind==='boss'?['Zap! The Muddle shrinks.','Pow! It is getting smaller.','The Muddle squeaks and wobbles.'][rand(3)]:star?['A window lights up!','Yum! You did it all by yourself.','Crunchy and correct!','Scrumptious spelling!'][rand(4)]:'You worked it out!');
+  $('tiles').hidden=$('help').hidden=true;$('next').hidden=false;if(arcade()){$('arena').hidden=true;$('drag').hidden=false}$('next').textContent=queue.length?'Next word':'Finish';$('next').focus({preventScroll:true});
+}
+async function check(){
+  const id=run,ok=[...cur.w].map((l,i)=>put[i].l===l);if(ok.every(Boolean)){win();return}
+  lock=true;misses++;slots(ok.map(o=>o?'good':'bad'));mood('no');tone(240,.25,150);const right=ok.filter(Boolean).length;
+  say(misses>1&&cur.t?'Hint: '+cur.t:kind==='boss'?'The Muddle giggles. Try again!':right?`Nearly! ${right} ${right===1?'letter is':'letters are'} in the right place.`:'Achoo! Crumpet sneezed that one out. Try again.');
+  await wait(1100);if(id!==run)return;ok.forEach((o,i)=>{if(!o){if(put[i].i>=0)tiles[put[i].i].used=false;put[i]=null}});lock=false;slots(ok.map(o=>o?'good':''));
+}
+async function peek(free,ms=2200){if(lock)return;const id=run,kept=put;lock=true;if(!free)peeked=true;put=[...cur.w].map(l=>({l,i:-2}));slots(put.map(()=>'good'));say('Look carefully...');await wait(ms);if(id!==run)return;put=kept;lock=false;slots();say('Now you try.')}
+
+/* ---------- the mini games ---------- */
+const need=()=>cur.w[pos];
+function make(A,l,html,cls){const b=document.createElement('button');b.className='L '+cls;b.innerHTML=html+`<b>${l}</b>`;b.dataset.l=l;b.setAttribute('aria-label',l);A.append(b);return b}
+const relabel=(b,l)=>{b.dataset.l=l;b.lastElementChild.textContent=l;b.setAttribute('aria-label',l)};
+const press=(b,f)=>{b.onpointerdown=e=>{e.preventDefault();f()};b.onclick=e=>{if(e.detail===0)f()}};
+const go=(b,x,y,e='')=>b.style.transform=`translate(${x}px,${y}px) ${e}`;
+const me=A=>{const d=document.createElement('div');d.className='me';d.innerHTML=dragon();A.append(d);return d};
+const shake=b=>{const t=b.lastElementChild;t.classList.remove('oops');void t.offsetWidth;t.classList.add('oops')};
+function loop(id,f){let t0=0;const tick=t=>{if(id!==run||$('arena').hidden)return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;if(!document.hidden)f(lock&&pos<cur.w.length?0:dt,t/1000);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+/* keeps the next letter on screen, then fills up with others */
+const picker=items=>{const bag=[...cur.w,...decoys(3)];return not=>items.some(o=>o!==not&&o.l===need())||pos>=cur.w.length?bag[rand(bag.length)]:need()};
+const PLAY={
+ pond(A){
+  A.innerHTML=`<svg class="scene" preserveAspectRatio="none" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2fb6d6"/><path d="M0 0H100V11Q75 15 50 11T0 12Z" fill="#8ccf4d"/><path d="M0 100H100V84Q70 79 45 84T0 82Z" fill="#8ccf4d"/><g stroke="#8be0f0" stroke-width=".7" fill="none"><path d="M8 30q5 2 10 0M70 25q6 2 12 0M40 52q5 2 10 0M84 62q5 2 10 0M10 70q5 2 10 0"/></g></svg>`;
+  const W=A.clientWidth,H=A.clientHeight,ls=mix([...cur.w,...decoys(cur.w.length>5?2:3)]),rows=Math.ceil(ls.length/3),top=H*.19,h=(H*.8-top)/rows;let prev=null;
+  const pads=ls.map((l,i)=>{const row=Math.floor(i/3),n=Math.min(3,ls.length-row*3),x=W*(i%3+.5+(3-n)/2)/3+(row%2?9:-9),y=top+h*(row+.5),b=make(A,l,'<svg viewBox="0 0 68 68"><ellipse cx="34" cy="38" rx="33" ry="27" fill="#1a8f86" opacity=".45"/><path d="M34 34L62 20A33 28 0 1 1 48 9Z" fill="#5fb83a"/><path d="M34 34L10 24M34 34L18 54M34 34L46 58" stroke="#3f932a" stroke-width="2"/></svg>','pad');go(b,x,y);press(b,()=>jump(o));const o={b,l,x,y,used:false};return o});
+  const d=me(A);go(d,W/2,H*.92);
+  const jump=o=>{if(o.used)return;const ok=hit(o.l);if(ok){o.used=true;prev?.b.classList.add('gone');prev=o;o.b.lastElementChild.textContent='';go(d,o.x,o.y-12)}else if(ok===false)shake(o.b)};
+  return{key(k){const o=pads.find(o=>o.l===k&&!o.used);if(o)jump(o)},end(){go(d,W/2,H*.07+14)}};
+ },
+ soup(A,id){
+  A.innerHTML='<svg class="scene" preserveAspectRatio="none" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ff9a5c"/><path d="M0 0H100V70H0Z" fill="#ffb27d"/><path d="M0 14H100M0 28H100M0 42H100M0 56H100M20 0V70M40 0V70M60 0V70M80 0V70" stroke="#ff9a5c" stroke-width=".5"/></svg><svg viewBox="0 0 360 120" style="position:absolute;left:0;bottom:0;width:100%;height:112px" preserveAspectRatio="xMidYMax meet"><ellipse cx="180" cy="34" rx="150" ry="22" fill="#3b1230"/><ellipse cx="180" cy="34" rx="136" ry="16" fill="#e8437f"/><path d="M30 34Q34 130 80 130H280Q326 130 330 34Q280 58 180 58T30 34Z" fill="#5a4a78"/><path d="M280 130Q326 130 330 34Q310 46 280 50Q290 100 250 130Z" fill="#43355f"/><ellipse cx="110" cy="36" rx="14" ry="5" fill="#ff9a3c"/><ellipse cx="236" cy="33" rx="16" ry="5" fill="#8ccf4d"/></svg>';
+  const items=[],pick=picker(items);let W=A.clientWidth,H=A.clientHeight;
+  for(let i=0;i<5;i++){const o={i,l:'',y:H-120-i*((H-60)/5),v:rand(14)+42,p:i*1.7};o.l=pick(o);o.b=make(A,o.l,'<svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="32" fill="#fff4d6" stroke="#fff" stroke-width="3"/><path d="M16 26q5-11 15-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>','bub');items.push(o);press(o.b,()=>pop(o))}
+  const again=o=>{o.y=H-70;o.v=rand(14)+42;o.l=pick(o);relabel(o.b,o.l)};
+  const pop=o=>{const ok=hit(o.l);if(ok){confettiAt(o.b,7);again(o)}else if(ok===false)shake(o.b)};
+  loop(id,(dt,t)=>{H=A.clientHeight;W=A.clientWidth;for(const o of items){o.y-=(calm?0:o.v)*dt;if(o.y<30)again(o);go(o.b,W*(o.i+.5)/5+(calm?0:Math.sin(t*1.6+o.p)*7),calm?70+(o.i%2)*90:o.y)}
+    if(calm&&!items.some(o=>o.l===need())&&pos<cur.w.length){const o=items[rand(5)];o.l=need();relabel(o.b,o.l)}});
+  return{key(k){const o=items.find(o=>o.l===k);if(o)pop(o)}};
+ },
+ parade(A,id){
+  A.innerHTML='<svg class="scene" preserveAspectRatio="none" viewBox="0 0 100 100"><rect width="100" height="100" fill="#9bd65b"/><rect y="25" width="100" height="6" fill="#f3d79a"/><rect y="57" width="100" height="6" fill="#f3d79a"/><rect y="89" width="100" height="6" fill="#f3d79a"/><g fill="#fffaf0"><circle cx="12" cy="42" r="1.2"/><circle cx="55" cy="38" r="1.2"/><circle cx="83" cy="74" r="1.2"/><circle cx="30" cy="75" r="1.2"/></g></svg>';
+  const items=[],pick=picker(items),D='<svg viewBox="0 0 84 68"><rect x="22" y="1" width="40" height="34" rx="7" fill="#fffaf0" stroke="#8e1648" stroke-width="3"/><path d="M42 35v12" stroke="#8e1648" stroke-width="4"/><path d="M8 44Q6 64 32 64Q58 64 58 46Q46 40 36 46Q20 50 8 44Z" fill="#ffd12e"/><circle cx="62" cy="38" r="12" fill="#ffd12e"/><path d="M72 36l11 4-11 5z" fill="#ff7a1f"/><circle cx="65" cy="35" r="2.4" fill="#3b1230"/><path d="M20 52q12 9 22-2" stroke="#e8a90c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+  let W=A.clientWidth,H=A.clientHeight;const gap=()=>W/2+60;
+  for(let i=0;i<6;i++){const o={lane:i%3,l:'',x:0,p:i};o.dir=o.lane===1?-1:1;o.x=(Math.floor(i/3)*gap())+o.lane*46+20;o.l=pick(o);o.b=make(A,o.l,D,'duck');items.push(o);press(o.b,()=>tap(o));if(o.dir<0)o.b.firstElementChild.style.transform='scaleX(-1)'}
+  const swap=o=>{o.l=pick(o);relabel(o.b,o.l)},span=()=>gap()*2;
+  const tap=o=>{const ok=hit(o.l);if(ok){confettiAt(o.b,7);tone(700,.09,420,0,'square',.05);o.x=o.dir>0?-48:W+48;swap(o)}else if(ok===false)shake(o.b)};
+  loop(id,(dt,t)=>{W=A.clientWidth;H=A.clientHeight;for(const o of items){o.x+=o.dir*(calm?0:50+o.lane*7)*dt;if(o.dir>0&&o.x>W+48){o.x-=span()-24;swap(o)}else if(o.dir<0&&o.x<-48){o.x+=span()-24;swap(o)}
+      go(o.b,calm?W*(Math.floor(o.p/3)*.5+.25):o.x,H*(.2+o.lane*.32)+(calm?0:-Math.abs(Math.sin(t*6+o.p))*5))}
+    if(calm&&!items.some(o=>o.l===need())&&pos<cur.w.length){const o=items[rand(6)];o.l=need();relabel(o.b,o.l)}});
+  return{key(k){const o=items.find(o=>o.l===k&&o.x>0&&o.x<W);if(o)tap(o)}};
+ },
+ vault(A,id){
+  A.style.background='';A.innerHTML='<svg class="scene" preserveAspectRatio="none" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8e1648"/><path d="M0 20H100M0 40H100M0 60H100M25 0V20M75 0V20M50 20V40M0 40M25 40V60M75 40V60" stroke="#a82a60" stroke-width=".8"/></svg><div id="vault"></div><div id="keys">'+ROWS+'</div>';
+  const v=$('vault'),n=cur.w.length,gem=['#1fc4b0','#ffc21c','#ff8fae','#7db8ff'];
+  const paint=()=>v.innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="#3b1230"/><path d="M36 146Q100 96 164 146L150 170H50Z" fill="#ffc21c"/><circle cx="76" cy="122" r="10" fill="#1fc4b0"/><circle cx="106" cy="112" r="11" fill="#ff6f91"/><circle cx="134" cy="124" r="9" fill="#7db8ff"/><g class="door"><circle cx="100" cy="100" r="92" fill="#ffc21c"/><circle cx="100" cy="100" r="77" fill="#e39a08"/><circle cx="100" cy="100" r="72" fill="#ffd95a"/>${[...cur.w].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return `<circle cx="${100+84*Math.cos(a)}" cy="${100+84*Math.sin(a)}" r="7.5" fill="${i<pos?gem[i%4]:'#8e1648'}" stroke="#fff6cf" stroke-width="${i<pos?2:0}"/>`}).join('')}<g transform="rotate(${pos*50} 100 100)" stroke="#8e1648" stroke-width="8" stroke-linecap="round"><path d="M100 66V134M66 100H134"/><circle cx="100" cy="100" r="14" fill="#8e1648"/></g></g></svg>`;
+  paint();const tap=l=>{const ok=hit(l);if(ok)paint();else if(ok===false){v.classList.remove('oops');void v.offsetWidth}};
+  A.querySelectorAll('#keys button').forEach(b=>press(b,()=>tap(b.dataset.l)));
+  lock=true;const w=document.createElement('p');w.textContent=cur.w;v.append(w);say('Look carefully and remember...');setTimeout(()=>{if(id!==run)return;w.remove();lock=false;say('Now crack the lock!')},2600+cur.w.length*130);
+  return{key:tap,end(){v.classList.add('open');tone(120,.5,300,0,'sawtooth',.06)}};
+ },
+ storm(A,id){
+  A.innerHTML='<svg class="scene" preserveAspectRatio="none" viewBox="0 0 100 100"><rect width="100" height="100" fill="#27406f"/><path d="M0 72Q20 62 38 72T74 70T100 74V100H0Z" fill="#355592"/><path d="M0 88Q24 78 48 88T100 86V100H0Z" fill="#4a6fb3"/><path d="M0 33.3H100M0 66.6H100" stroke="#8fb0ea" stroke-width=".4" stroke-dasharray="2 2"/><path d="M80 4l-6 12h5l-4 11 11-15h-6l5-8z" fill="#ffd95a"/></svg>';
+  let W=A.clientWidth,H=A.clientHeight,lane=1,x=0,ls=[];const d=me(A),Y=i=>H*(i+.5)/3,stars=[0,1,2].map(i=>{const b=make(A,'a','<svg viewBox="0 0 68 68"><path d="M34 2l9 19 21 3-15 15 4 21-19-10-19 10 4-21L4 24l21-3z" fill="#ffd95a" stroke="#fff6cf" stroke-width="3" stroke-linejoin="round"/></svg>','st');b.tabIndex=-1;return b});
+  const wave=()=>{const n=need();if(!n)return;const others=mix([...new Set([...cur.w,...decoys(4),'e','a','t','n'])].filter(l=>l!==n)).slice(0,2);ls=mix([n,...others]);x=calm?W*.68:W+50;stars.forEach((b,i)=>relabel(b,ls[i]))};
+  const move=i=>{if(lock)return;lane=Math.max(0,Math.min(2,i));tone(460,.05,560,0,'sine',.05);go(d,52,Y(lane));if(calm)land()};
+  const land=()=>{const ok=hit(ls[lane]);if(ok){confettiAt(stars[lane],7)}if(ok!==null&&pos<cur.w.length)wave();else x=W+400};
+  A.onpointerdown=e=>{e.preventDefault();move(Math.floor((e.clientY-A.getBoundingClientRect().top)/H*3))};wave();go(d,52,Y(1));
+  loop(id,(dt)=>{W=A.clientWidth;H=A.clientHeight;x-=(calm?0:Math.min(150,W*.27))*dt;if(!calm&&x<94&&!lock)land();stars.forEach((b,i)=>go(b,x,Y(i)))});
+  return{key(k){if(k==='arrowup')move(lane-1);else if(k==='arrowdown')move(lane+1)},end(){A.onpointerdown=null}};
+ }
+};
+$('peek').onclick=()=>kind==='math'?mhelp():peek(false);$('hear').onclick=()=>kind==='math'?speak(Q.s):read1();$('slow').onclick=()=>{const f=()=>speak(cur.w+'.',.7);recorded(cur.w)?playClip(cur.w+'-slow',f):f()};
+$('mode').onclick=()=>{if(lock)return;S.mode=S.mode==='keys'?'tiles':'keys';local();put=[];deal();slots()};
+$('next').onclick=()=>kind==='math'?(queue.length?mask():mfinish()):queue.length?word():finish();$('quit').onclick=()=>{run++;hushAll();home()};
+const hushAll=()=>{hushClip();try{tts?.stop();if(synth())speechSynthesis.cancel()}catch(e){}};
+const confetti=()=>confettiAt($(arcade()&&$('drag').hidden?'arena':'drag'),26);
+function confettiAt(el,n){if(calm)return;const r=el.getBoundingClientRect(),cols=['#e8437f','#12a594','#ff9a3c','#fffaf0','#8e1648'],k=n<10?.45:1;for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${cols[i%5]};--x:${(rand(320)-160)*k}px;--y:${(rand(260)-110)*k}px`;document.body.append(b);setTimeout(()=>b.remove(),1400)}}
+let after=home;
+function finish(){
+  run++;hushAll();const n=total(),got=WEAR.filter(w=>w[2]>before&&w[2]<=n+mathTotal()),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}
+  const boss=kind==='boss';if(boss)S.keys[room]=1;save();
+  $('edit').hidden=$('card').hidden=true;$('end').hidden=$('pop').hidden=false;$('list').textContent='';for(const[w,s]of results){const e=document.createElement('span');e.textContent=w;if(s)e.className='star';$('list').append(e)}
+  const full=room!=='mine'&&litIn(ROOMS[room])===10;
+  if(boss&&won()){$('got').innerHTML=dragon()+muddle(true);$('eh').textContent='You saved the castle!';$('ep').textContent='The Muddle only blew out the lights because nobody had invited it to the party. Now it is the guest of honour!';$('more').textContent='Party time!';after=home}
+  else if(boss){$('got').innerHTML=dragon();$('eh').textContent=`You won the ${NAMES[room]} key!`;$('ep').textContent=['The Muddle squelched away up the stairs, giggling.','The Muddle dived out of the window with a cookie in each hand.','The Muddle rode off on the biggest duck.','The Muddle ran off wearing a crown on its foot.','The Muddle waved a tiny white flag.'][room];const nx=Math.min(4,room+1);$('more').textContent=room<4&&!S.keys[nx]?`Open the ${NAMES[nx]} tower`:'Back to the castle';after=room<4&&!S.keys[nx]?()=>enter(nx):home}
+  else{$('got').innerHTML=dragon();$('eh').textContent=got.length?`New: ${got.map(g=>g[1].toLowerCase()).join(' and ')}!`:first===size?'Every word right!':'Crumpet is full!';
+    $('ep').textContent=room==='mine'||S.keys[room]?`${first} of ${size} words spelled with no help.`:full?'The whole tower is glowing, and the Muddle has noticed!':`${litIn(ROOMS[room])} of 10 windows lit in this tower.`;
+    const face=full&&!S.keys[room];$('more').textContent=face?'Face the Muddle':'Keep going';after=room==='mine'?()=>start('mine'):()=>enter(room)}
+  $('more').focus({preventScroll:true});
+}
+$('more').onclick=()=>after();$('back').onclick=home;
+
+/* ================= the numbers wing: BC grade 1 and grade 2 ================= */
+const ri=(a,b)=>a+rand(b-a+1), one=a=>a[rand(a.length)], svg=(w,h,x)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${x}</svg>`;
+const MROOMS=[{n:'Garden',k:'Garden',t:'Pumpkin patch sums',d:['Add up the pumpkins, make tens and find what is missing.','Add bigger numbers, make 100 and count in jumps.']},
+ {n:'Jumps',k:'Jumps',t:'Dragon jumps',d:['Hop Crumpet along the number line to 20, then land on the answer.','Jump by tens and ones on the number line to 100, then land on the answer.']},
+ {n:'Market',k:'Market',t:'Crumpet goes shopping',d:['Learn your coins and pay for snacks.','Mix your coins to pay the exact price.']},
+ {n:'Balance',k:'Balance',t:'The great balance',d:['Make both sides of the scale equal.','Make both sides equal with bigger numbers.']},
+ {n:'Puzzles',k:'Puzzles',t:'Puzzle attic',d:['Patterns, shapes, measuring and graphs.','Growing patterns, centimetres, shapes and graphs.']}];
+const near=(n,lo=0,hi=100,step=1)=>{const o=new Set([n]),c=mix([n-step,n+step,n-2*step,n+2*step,...(n>20?[n-10,n+10]:[n+3,n-3])]).filter(x=>x>=lo&&x<=hi);for(const x of c)if(o.size<4)o.add(x);return mix([...o])};
+/* pictures */
+const pumpkin=(x,y,c='#ff8a2a')=>`<g transform="translate(${x} ${y})"><ellipse cx="-6" cy="0" rx="8" ry="10" fill="${c}"/><ellipse cx="6" cy="0" rx="8" ry="10" fill="${c}"/><ellipse rx="6" ry="11" fill="#fff" opacity=".22"/><path d="M0-10q0-6 5-6" stroke="#2f7d32" stroke-width="3" fill="none"/></g>`;
+const frames=(a,b=0)=>{const n=a+b,f=n>10?2:1;let h='';for(let k=0;k<f;k++){for(let i=0;i<10;i++){const x=20+(i%5)*32+k*180,y=20+Math.floor(i/5)*34,j=k*10+i;h+=`<rect x="${x-16}" y="${y-17}" width="32" height="34" fill="#fffaf0" stroke="#1f3f86" stroke-width="2"/>`;if(j<n)h+=pumpkin(x,y+2,j<a?'#ff8a2a':'#8ccf4d')}}return svg(f>1?348:168,76,h)};
+const tens=(...ns)=>{let x=6,h='';ns.forEach((n,k)=>{const c=k?'#8ccf4d':'#ffd95a';for(let i=0;i<Math.floor(n/10);i++){h+=`<rect x="${x}" y="6" width="13" height="100" rx="2" fill="${c}" stroke="#1f3f86" stroke-width="1.5"/>`;for(let j=1;j<10;j++)h+=`<path d="M${x} ${6+j*10}h13" stroke="#1f3f86"/>`;x+=17}for(let j=0;j<n%10;j++)h+=`<rect x="${x+(j%2)*13}" y="${94-Math.floor(j/2)*13}" width="11.5" height="11.5" rx="2" fill="${c}" stroke="#1f3f86" stroke-width="1.5"/>`;x+=(n%10?30:0)+16});return svg(Math.max(150,x),112,h)};
+const SH={circle:'<circle cx="25" cy="25" r="20" fill="#e8437f"/>',square:'<rect x="6" y="6" width="38" height="38" rx="3" fill="#12a594"/>',triangle:'<path d="M25 5L46 43H4z" fill="#ff9a3c"/>',star:'<path d="M25 3l7 14 15 2-11 11 3 16-14-8-14 8 3-16L3 19l15-2z" fill="#ffd12e" stroke="#e39a08" stroke-width="1.5"/>',rectangle:'<rect x="3" y="13" width="44" height="25" rx="3" fill="#7a55c7"/>',hexagon:'<path d="M13 5h24l12 20-12 20H13L1 25z" fill="#3558c8"/>',pentagon:'<path d="M25 3l23 17-9 27H11L2 20z" fill="#8e1648"/>',flower:'<g fill="#e8437f"><circle cx="25" cy="12" r="9"/><circle cx="38" cy="22" r="9"/><circle cx="33" cy="37" r="9"/><circle cx="17" cy="37" r="9"/><circle cx="12" cy="22" r="9"/></g><circle cx="25" cy="26" r="8" fill="#ffd12e"/>',leaf:'<path d="M6 44Q2 8 44 6Q48 46 6 44Z" fill="#6fbf3a"/><path d="M8 42L36 14" stroke="#3f932a" stroke-width="3"/>',mushroom:'<path d="M18 26h14l3 19H15z" fill="#fff0c4"/><path d="M3 28Q5 5 25 5T47 28Z" fill="#d92b2b"/><circle cx="17" cy="17" r="4" fill="#fff"/><circle cx="32" cy="15" r="5" fill="#fff"/>'};
+const icon=k=>svg(50,50,SH[k]), row=(a,q=true)=>{const n=a.length+(q?1:0);let h='';a.forEach((k,i)=>h+=typeof k==='number'?`<g transform="translate(${i*56} 0)"><rect x="1" y="1" width="50" height="50" rx="12" fill="#fffaf0"/><text x="26" y="35" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="23" fill="#3b1230">${k}</text></g>`:`<g transform="translate(${i*56+1} 1)">${SH[k]}</g>`);if(q)h+=`<g transform="translate(${a.length*56} 0)"><rect x="2" y="2" width="48" height="48" rx="12" fill="none" stroke="#fffaf0" stroke-width="3" stroke-dasharray="6 5"/><text x="26" y="36" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="27" fill="#fffaf0">?</text></g>`;return svg(n*56-4,52,h)};
+const graph=(ks,ns)=>{let h='<rect width="300" height="200" rx="16" fill="#fffaf0"/>';ks.forEach((k,i)=>{const y=14+i*62;h+=`<path d="M58 ${y+50}H288" stroke="#1f3f8633" stroke-width="2"/><g transform="translate(8 ${y+4}) scale(.84)">${SH[k]}</g>`;for(let j=0;j<ns[i];j++)h+=`<rect x="${62+j*28}" y="${y+10}" width="24" height="32" rx="6" fill="${['#e8437f','#12a594','#ff9a3c'][i]}"/>`});return svg(300,200,h)};
+const worm=(n,cm)=>{const u=30,w=Math.max(n+1,8)*u;let h=`<path d="M10 34Q10 14 26 14H${n*u-6}Q${n*u+10} 14 ${n*u+10} 34T${n*u-6} 50H26Q10 52 10 34Z" fill="#8ccf4d"/>`;for(let i=1;i<n;i++)h+=`<path d="M${10+i*u} 16v33" stroke="#5fa82f" stroke-width="3"/>`;h+=`<circle cx="${n*u-4}" cy="27" r="4" fill="#3b1230"/><path d="M${n*u-8} 39q6 4 11-1" stroke="#3b1230" stroke-width="2.5" fill="none"/>`;
+  if(cm){h+=`<rect x="0" y="62" width="${w+16}" height="42" rx="6" fill="#ffd95a"/>`;for(let i=0;i<=w/u;i++)h+=`<path d="M${10+i*u} 62v14" stroke="#3b1230" stroke-width="2"/><text x="${10+i*u}" y="95" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" fill="#3b1230">${i}</text>`}
+  else for(let i=0;i<n;i++)h+=`<rect x="${11+i*u}" y="64" width="${u-2}" height="28" rx="4" fill="${i%2?'#e8437f':'#ff9a3c'}"/>`;return svg(w+18,108,h)};
+const scale=(l,rr,tip)=>{const a=tip*9,box=(x,t)=>`<g transform="translate(${x} 0)"><path d="M0 0L-52 58M0 0L52 58" stroke="#3b1230" stroke-width="3"/><path d="M-62 58H62Q54 82 0 82T-62 58Z" fill="#ffc21c"/><rect x="-52" y="22" width="104" height="38" rx="9" fill="#fffaf0" stroke="#1f3f86" stroke-width="3"/><text y="49" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="25" fill="#3b1230">${t}</text></g>`,dy=Math.sin(a*Math.PI/180)*82;
+  return svg(320,190,`<path d="M160 40V166" stroke="#3b1230" stroke-width="9"/><path d="M106 180Q110 160 160 160T214 180Z" fill="#8e1648"/><path d="M${78} ${44-dy}L${242} ${44+dy}" stroke="#8e1648" stroke-width="10" stroke-linecap="round"/><circle cx="160" cy="44" r="11" fill="#ffc21c"/><g transform="translate(0 ${46-dy})">${box(78,l)}</g><g transform="translate(0 ${46+dy})">${box(242,rr)}</g>`)};
+const line=(lo,hi,at)=>{const w=340,x=n=>14+(n-lo)/(hi-lo)*(w-28),big=hi>20;let h=`<path d="M14 104H${w-14}" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>`;for(let n=lo;n<=hi;n+=big?5:1){const m=big?n%10===0:n%5===0;h+=`<path d="M${x(n)} ${m?92:97}V${m?116:111}" stroke="#fffaf0" stroke-width="${m?4:2.5}"/>`;if(m)h+=`<text x="${x(n)}" y="134" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="${big?14:17}" fill="#fff">${n}</text>`}
+  return svg(w,142,h+`<g transform="translate(${Math.max(30,Math.min(w-30,x(at)))} 0)"><rect x="-27" y="2" width="54" height="34" rx="10" fill="#fffaf0"/><text y="28" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="24" fill="#3b1230">${at}</text></g>`+dragon().replace('<svg ',`<svg x="${x(at)-32}" y="38" width="64" height="58" `))};
+const COINS={5:['5¢','n',"nickel"],10:['10¢','',"dime"],25:['25¢','q',"quarter"],100:['$1','g',"loonie"],200:['$2','g q',"toonie"]};
+const coinPic=v=>svg(110,110,`<circle cx="55" cy="55" r="${v===5?40:v===10?34:v===25?45:49}" fill="${v>=100?'#ffd95a':'#dfe5ee'}" stroke="${v===200?'#8b97a8':v===100?'#d79a12':'#8b97a8'}" stroke-width="${v===200?13:6}"/><text x="55" y="65" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="27" fill="#3b1230">${COINS[v][0]}</text>`);
+const coinRow=a=>{let x=0,h='';for(const v of a){const R=v===5?25:v===10?21:v===25?29:31;h+=`<circle cx="${x+R}" cy="33" r="${R-3}" fill="${v>=100?'#ffd95a':'#dfe5ee'}" stroke="${v>=100?'#d79a12':'#8b97a8'}" stroke-width="4"/><text x="${x+R}" y="38" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="14" fill="#3b1230">${COINS[v][0]}</text>`;x+=R*2+6}return svg(Math.max(x,150),66,h)};
+/* questions. q: shown, s: spoken, a: answer, o: choices, pic, h: help picture or words */
+const pick=(q,s,a,o,pic,h)=>({t:'pick',q,s,a,o,pic,h});
+const EQ=(l,rr)=>`${l} = ${rr}`;
+const MAKE=[[ // ---- grade 1
+ [()=>{const a=ri(1,9);return pick(`${a} + <u>?</u> = 10`,`${a} and how many more make ten?`,10-a,near(10-a,0,10),frames(a),'Count the empty boxes in the ten-frame.')},
+  ()=>{const a=ri(2,6),b=ri(1,10-a);return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b,0,20),frames(a,b),`Start at ${a} and count on ${b} more.`)},
+  ()=>{const a=ri(5,9),b=ri(11-a,9);return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b,0,20),frames(a,b),`Fill up the first ten, then see how many are left over.`)},
+  ()=>{const a=ri(2,10);return pick(`${a} + ${a} = <u>?</u>`,`Double ${a}. What is ${a} plus ${a}?`,a*2,near(a*2,0,20,2),frames(a,a),'It is a double: the same number two times.')},
+  ()=>{const a=ri(1,9);return pick(`10 + ${a} = <u>?</u>`,`What is ten plus ${a}?`,10+a,near(10+a,0,20),frames(10,a),'One full ten, and some more.')}],
+ [()=>{const a=ri(3,12),b=ri(2,6);return{t:'line',lo:0,hi:20,from:a,a:a+b,q:`${a} + ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} forward. Where do you land?`,h:`Jump forward ${b} times from ${a}.`}},
+  ()=>{const a=ri(8,18),b=ri(2,7);return{t:'line',lo:0,hi:20,from:a,a:a-b,q:`${a} − ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} back. Where do you land?`,h:`Jump back ${b} times from ${a}.`}}],
+ [()=>{const v=one([5,10,25,100,200]);return pick('What is this coin called?','What is this coin called?',COINS[v][2],mix([COINS[v][2],...mix([5,10,25,100,200].filter(x=>x!==v)).slice(0,2).map(x=>COINS[x][2])]),coinPic(v),`It is worth ${COINS[v][0]}.`)},
+  ()=>{const n=ri(2,6);return pick('How much money is this?','How many cents is this altogether?',n*5+'¢',mix([n*5,n*5+5,n*5-5,n].map(x=>x+'¢')),coinRow(Array(n).fill(5)),'Count by fives: 5, 10, 15...')},
+  ()=>{const n=ri(2,4)*5;return{t:'coins',c:[5],a:n,q:`Pay <u>${n}¢</u> for a sticker`,s:`Pay ${n} cents for a sticker, using nickels.`,h:'Each nickel is 5¢. Count by fives.'}},
+  ()=>{const n=ri(2,9);return{t:'coins',c:[100,200],a:n*100,q:`Pay <u>$${n}</u> for a ${one(['pie','kite','hat','balloon'])}`,s:`Pay ${n} dollars, using loonies and toonies.`,h:'A loonie is 1 dollar. A toonie is 2 dollars.'}}],
+ [()=>{const a=ri(1,6),b=ri(1,6),n=a+b;return{t:'bal',l:`${n}`,L:n,f:a,a:b,o:near(b,1,10),q:`${n} = ${a} + <u>?</u>`,s:`${n} is the same as ${a} plus what?`,h:`Count up from ${a} until you get to ${n}.`}},
+  ()=>{const a=ri(2,7),b=ri(2,7),c=ri(1,a+b-1);return{t:'bal',l:`${a} + ${b}`,L:a+b,f:c,a:a+b-c,o:near(a+b-c,1,15),q:`${a} + ${b} = ${c} + <u>?</u>`,s:`${a} plus ${b} is the same as ${c} plus what?`,h:`The left side is ${a+b}. Now make the right side ${a+b} too.`}},
+  ()=>{const a=ri(1,20);let b=ri(1,20);if(rand(3)===0)b=a;return pick(`${a} <u>?</u> ${b}`,`Is ${a} equal to ${b}, or not equal?`,a===b?'=':'≠',['=','≠'],scale(a,b,Math.sign(b-a)*1.6),'The = sign means both sides are the same.')}],
+ [()=>{const k=mix(['circle','square','triangle','star']),c=one([[0,1],[0,1,1],[0,0,1],[0,1,2]]),f=[...c,...c,...c],n=c.length*2+rand(c.length);return pick('What comes next?','Look at the pattern. What comes next?',k[f[n]],mix(k).slice(0,4),row(f.slice(Math.max(0,n-6),n).map(i=>k[i])),'Say the pattern out loud and listen for the part that repeats.')},
+  ()=>{const[k,n]=one([['triangle',3],['square',4],['rectangle',4],['circle',0]]);return pick(n?`Which shape is a ${k}?`:'Which shape has no corners?',n?`Which shape is a ${k}?`:'Which shape has no corners?',k,mix(['triangle','square','rectangle','circle']),'',n===3?'It has 3 sides.':n?(k==='square'?'All 4 sides are the same length.':'It has 2 long sides and 2 short sides.'):'It is round all the way.')},
+  ()=>{const n=ri(3,8);return pick('How many blocks long is the caterpillar?','How many blocks long is the caterpillar?',n,near(n,1,10),worm(n),'Count the blocks under the caterpillar.')},
+  ()=>{const ks=mix(['flower','leaf','mushroom']),ns=mix([1,2,3,4,5,6,7]).slice(0,3),i=ns.indexOf(Math.max(...ns)),j=rand(3);return rand(2)?pick('Which has the most?','Look at the graph. Which has the most?',ks[i],ks,graph(ks,ns),'Look for the longest row.'):pick(`How many ${ks[j]==='leaf'?'leave':ks[j]}s?`,`Look at the graph. How many ${ks[j]==='leaf'?'leave':ks[j]}s are there?`,ns[j],near(ns[j],0,9),graph(ks,ns),'Count the boxes in that row.')},
+  ()=>{const[q,a]=one([['The sun will come up tomorrow.','always'],['A fish will drive the school bus.','never'],['It will rain on a school day.','sometimes'],['A cat will read you a bedtime story.','never'],['You will have pancakes for breakfast.','sometimes']]);return pick(`${q} Does that happen never, sometimes or always?`,`${q} Does that happen never, sometimes, or always?`,a,['never','sometimes','always'],'','Think about real life. Could it ever happen?')}]
+],[ // ---- grade 2
+ [()=>{const a=ri(2,8)*10+ri(1,9),b=ri(1,9-a%10||1);return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b),tens(a,b),'Add the ones. The tens stay the same unless you make a new ten.')},
+  ()=>{const a=ri(1,6)*10+ri(1,9),b=ri(1,3)*10;return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b,0,100,10),tens(a,b),`Count on by tens from ${a}.`)},
+  ()=>{const a=ri(1,4)*10+ri(2,8),b=ri(1,3)*10+ri(2,8);return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b),tens(a,b),'Add the tens, then add the ones, then put them together.')},
+  ()=>{const a=ri(1,9)*10;return pick(`${a} + <u>?</u> = 100`,`${a} and how many more make one hundred?`,100-a,near(100-a,0,100,10),tens(a),'Count up by tens until you get to 100.')},
+  ()=>{const a=ri(6,9),b=ri(5,9);return pick(`${a} + ${b} = <u>?</u>`,`What is ${a} plus ${b}?`,a+b,near(a+b,0,20),frames(a,b),`Make ten first: ${a} needs ${10-a} more.`)},
+  ()=>{const n=ri(21,98),t=rand(2),v=t?Math.floor(n/10)*10:n%10;if(v===0)return MAKE[1][0][3]();return pick(`In ${n}, what is the <u>${t?String(n)[0]:n%10}</u> worth?`.replace(/<u>(.)<\/u>/,'<u>$1</u>')+(Math.floor(n/10)===n%10?` (the ${t?'first':'last'} one)`:''),`In the number ${n}, what is the ${t?'first':'last'} digit worth?`,v,mix([...new Set([v,t?v/10:v*10,v+(t?10:1),t?100-v:v+2])]).slice(0,4).includes(v)?mix([...new Set([v,t?v/10:v*10,v+(t?10:1)])]):[v],tens(n),'The first digit counts tens. The last digit counts ones.')}],
+ [()=>{const a=ri(12,60),b=one([10,11,12,20,21,22,23,30,31]);return{t:'line',lo:0,hi:100,from:a,a:a+b,q:`${a} + ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} forward. Where do you land?`,h:`${b} is ${Math.floor(b/10)} ${b<20?'ten':'tens'} and ${b%10} ones. Do the tens first.`}},
+  ()=>{const b=one([10,11,12,13,20,21,22,30,31]),a=ri(b+5,95);return{t:'line',lo:0,hi:100,from:a,a:a-b,q:`${a} − ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} back. Where do you land?`,h:`${b} is ${Math.floor(b/10)} ${b<20?'ten':'tens'} and ${b%10} ones. Do the tens first.`}},
+  ()=>{const a=ri(20,70),b=one([9,19,29]);return{t:'line',lo:0,hi:100,from:a,a:a+b,q:`${a} + ${b} = <u>?</u>`,s:`Start at ${a} and jump ${b} forward. Where do you land?`,h:`Trick: jump ${b+1}, then go back 1.`}}],
+ [()=>{const n=ri(4,19)*5;return{t:'coins',c:[5,10,25],a:n,q:`Pay <u>${n}¢</u> for a ${one(['cookie','muffin','pear','bun','juice box'])}`,s:`Pay exactly ${n} cents. Use any coins you like.`,h:'Start with the biggest coins, then add smaller ones.'}},
+  ()=>{const a=mix([25,25,10,10,10,5,5]).slice(0,ri(3,5)).sort((x,y)=>y-x),n=a.reduce((x,y)=>x+y,0);return pick('How much money is this?','How many cents is this altogether?',n+'¢',near(n,5,100,5).map(x=>x+'¢'),coinRow(a),'Count the quarters first, then the dimes, then the nickels.')},
+  ()=>{const p=ri(8,20)*5,h=ri(2,p/5-2)*5;return pick(`A toy costs ${p}¢. Crumpet has ${h}¢. How much more?`,`A toy costs ${p} cents. Crumpet has ${h} cents. How much more does he need?`,p-h+'¢',near(p-h,5,100,5).map(x=>x+'¢'),'',`Count up by fives from ${h} to ${p}.`)},
+  ()=>{const[w,n]=[one(['a balloon','stickers','a toy dinosaur','candy']),one(['a warm coat','drinking water','healthy food','a place to sleep'])],q=rand(2);return pick(`Which one is a <u>${q?'need':'want'}</u>?`,`Which one is a ${q?'need, something you must have':'want, something nice to have'}?`,q?n:w,mix([n,w]),'','A need is something you must have to stay safe and healthy.')}],
+ [()=>{const n=ri(12,20),a=ri(3,n-3);return{t:'bal',l:`${n}`,L:n,f:a,a:n-a,o:near(n-a,1,20),q:`${a} + <u>?</u> = ${n}`,s:`${a} plus what equals ${n}?`,h:`Count up from ${a} to ${n}. Stop at 10 on the way.`}},
+  ()=>{const a=ri(1,5)*10,b=ri(1,4)*10,c=ri(1,(a+b)/10-1)*10;return{t:'bal',l:`${a} + ${b}`,L:a+b,f:c,a:a+b-c,o:near(a+b-c,0,100,10),q:`${a} + ${b} = ${c} + <u>?</u>`,s:`${a} plus ${b} is the same as ${c} plus what?`,h:`The left side is ${a+b}. Now make the right side ${a+b} too.`}},
+  ()=>{const a=ri(10,16),b=ri(2,8),n=a-b,f=ri(1,n-1);return{t:'bal',l:`${a} − ${b}`,L:n,f,a:n-f,o:near(n-f,0,20),q:`${a} − ${b} = ${f} + <u>?</u>`,s:`${a} take away ${b} is the same as ${f} plus what?`,h:`${a} − ${b} is ${n}.`}},
+  ()=>{const a=ri(21,99);let b=rand(3)?Number([...String(a)].reverse().join('')):a;return pick(`${a} <u>?</u> ${b}`,`Is ${a} equal to ${b}, or not equal?`,a===b?'=':'≠',['=','≠'],scale(a,b,Math.sign(b-a)*1.6),'Check the tens first, then the ones.')}],
+ [()=>{const d=one([2,5,10]),a=ri(0,d===10?30:20)*(d===5?1:1)+(d===5?0:0),st=d===5?Math.floor(a/5)*5:a,down=rand(3)===0&&st+d*4<=100,f=[0,1,2,3].map(i=>st+(down?4-i:i)*d),x=st+(down?0:4*d);return pick('What number comes next?','Look at the pattern. What number comes next?',x,near(x,0,100,d),row(f),`The numbers go ${down?'down':'up'} by ${d} each time.`)},
+  ()=>{const n=ri(3,9);return pick('How many centimetres long is the caterpillar?','How many centimetres long is the caterpillar?',n+' cm',near(n,1,12).slice(0,3).includes(n)?near(n,1,12).map(x=>x+' cm'):mix([n,n+1,n-1]).map(x=>x+' cm'),worm(n,true),'Start at 0. Read the number under the end of its nose.')},
+  ()=>{const ks=mix(['flower','leaf','mushroom']),ns=mix([1,2,3,4,5,6,7,8]).slice(0,3),o=[0,1,2].sort((x,y)=>ns[y]-ns[x]),N=k=>k==='leaf'?'leaves':k+'s';return pick(`How many more ${N(ks[o[0]])} than ${N(ks[o[2]])}?`,`Look at the graph. How many more ${N(ks[o[0]])} than ${N(ks[o[2]])}?`,ns[o[0]]-ns[o[2]],near(ns[o[0]]-ns[o[2]],0,9),graph(ks,ns),'Match the boxes one to one. Count the ones left over.')},
+  ()=>{const[k,n]=one([['triangle',3],['pentagon',5],['hexagon',6],['rectangle',4]]);return pick('How many corners does it have?',`How many corners does this ${k} have?`,n,near(n,0,8),svg(130,110,`<g transform="scale(2.1) translate(6 1)">${SH[k]}</g>`),'Touch each corner as you count.')},
+  ()=>{const n=ri(11,60);return pick(`Is ${n} even or odd?`,`Is ${n} even or odd?`,n%2?'odd':'even',['even','odd'],'','Even numbers end in 0, 2, 4, 6 or 8.')},
+  ()=>{const n=one([ri(18,32),ri(42,58),ri(88,99)]),a=[25,50,100].sort((x,y)=>Math.abs(x-n)-Math.abs(y-n))[0];return pick(`Which is ${n} closest to?`,`Which number is ${n} closest to?`,a,[25,50,100],line(0,100,n),'Look where Crumpet is standing on the number line.')}]
+]];
+/* rounds */
+let Q=null,kindIx=[],mboss=false,mrun=0;
+function mstory(){card('More trouble upstairs!',muddle(),'The Muddle has a cousin called the Fuddle, and it has scrambled every number in the castle!','Not again!',()=>card('Crumpet is on the case',dragon(),'Solve number puzzles to light the windows and win a key in each tower. You can switch between grade 1 and grade 2 any time.','Let\'s go!',()=>{S.mi=1;save();menter(here())}))}
+function menter(i){
+  if(!opened(i)){tone(220,.2,150);card('This tower is locked',muddle(),`Win the key in the ${MROOMS[i-1].k} tower to open it.`,'Okay',home);return}
+  if(Lit(i)===10&&!K(i)){card('Face-off!',dragon()+muddle(),`Every window is lit, and the Fuddle is grumpy. Solve 5 puzzles to shrink it and win the ${MROOMS[i].k} key.`,'I\'m ready!',()=>mstart(i,true));return}
+  card(MROOMS[i].t,dragon(),MROOMS[i].d[S.grade-1],'Go!',()=>mstart(i,false));
+}
+function mstart(i,b){room=i;kind='math';mboss=b;before=total()+mathTotal();results=[];done=0;size=5;const g=MAKE[S.grade-1][i],ix=mix([...g.keys()]);let last='';
+  queue=Array.from({length:5},(_,j)=>{const f=ix[j%ix.length];let q,t=0;do q=g[f]();while(q.q+q.pic===last&&t++<8);last=q.q+q.pic;return{f,q}});
+  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className=b?'boss':'';$('drag').innerHTML=dragon()+(b?muddle():'');scrollTo(0,0);mask()}
+function mask(){
+  run++;mrun=run;const it=queue.shift();cur={w:'',f:it.f,again:it.again};Q=it.q;misses=0;peeked=false;lock=false;pos=0;
+  $('next').hidden=true;$('help').hidden=false;$('slots').hidden=$('tiles').hidden=$('slow').hidden=true;$('mode').style.visibility='hidden';$('hear').hidden=!(tts||synth());$('peek').textContent='Help me';
+  $('drag').hidden=!mboss;$('arena').hidden=false;$('arena').className='math';$('arena').onpointerdown=null;say(it.again?'One more like the last tricky one.':'');
+  $('dots').innerHTML=Array.from({length:size},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('');$('clue').className='big';$('clue').innerHTML=Q.q;$('clue').setAttribute('aria-label',Q.s);
+  SHOW[Q.t]($('arena'));hushClip();speak(Q.s);
+}
+const no=t=>{misses++;tone(220,.22,140);mood('no');say(misses>1?'Hint: '+Q.h:t)};
+function mhelp(){if(lock)return;peeked=true;say(Q.h)}
+const SHOW={
+ pick(A){A.innerHTML=`<div id="pic">${Q.pic||dragon()}</div><div id="ans"></div>`;for(const o of Q.o){const b=document.createElement('button');if(SH[o]){b.innerHTML=icon(o);b.setAttribute('aria-label',o)}else{b.textContent=o;if(Q.o.some(x=>String(x).length>4))b.style.fontSize='21px'}
+   b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;if(o===Q.a){b.classList.add('yes');mwin()}else{b.classList.add('no');no('Not quite. Try another one.')}};$('ans').append(b)}},
+ bal(A){const draw=(x,t)=>$('pic').innerHTML=scale(Q.l,`${Q.f} + ${x}`,t);A.innerHTML='<div id="pic"></div><div id="ans"></div>';draw('?',-1.6);
+   for(const o of Q.o){const b=document.createElement('button');b.textContent=o;b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;const d=Q.f+o-Q.L;draw(o,Math.sign(d)*1.6);if(!d){b.classList.add('yes');mwin()}else{b.classList.add('no');no(d>0?'Too heavy! The right side dropped.':'Too light! The right side floated up.')}};$('ans').append(b)}},
+ line(A){let at=Q.from;const big=Q.hi>20,draw=()=>$('pic').innerHTML=line(Q.lo,Q.hi,at);A.innerHTML='<div id="pic"></div><div id="ans"></div>';draw();
+   for(const d of big?[-10,-1,1,10]:[-1,1]){const b=document.createElement('button');b.textContent=(d>0?'+':'−')+Math.abs(d);b.dataset.d=d;b.style.minWidth='68px';b.style.padding='4px';b.onclick=()=>{if(lock)return;const n=at+d;if(n<Q.lo||n>Q.hi)return;at=n;tone(d>0?520:400,.08,d>0?700:300);draw()};$('ans').append(b)}
+   const l=document.createElement('button');l.id='land';l.textContent='Land here';l.style.cssText='width:100%;max-width:300px;background:#ffd95a;font-size:22px;height:60px';l.onclick=()=>{if(lock)return;if(at===Q.a)mwin();else no(at===Q.from?'Jump first, then land.':at<Q.a?'Not far enough that way. Count your jumps.':'A bit too far up. Count your jumps.')};$('ans').append(l)},
+ coins(A){let got=[];A.innerHTML='<div id="purse3"></div><div id="ans"></div>';const sum=()=>got.reduce((a,b)=>a+b,0),money=n=>Q.c[0]>=100?'$'+n/100:n+'¢';
+   const draw=()=>{$('purse3').innerHTML=got.length?got.map((v,i)=>`<button data-i="${i}" class="${COINS[v][1]}" aria-label="Take back ${COINS[v][2]}">${COINS[v][0]}</button>`).join(''):'<span>Tap coins to put them here</span>';$('purse3').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(lock)return;got.splice(+b.dataset.i,1);tone(500,.07,350);draw()})};draw();
+   for(const v of Q.c){const b=document.createElement('button');b.className='coin '+COINS[v][1];b.textContent=COINS[v][0];b.dataset.c=v;b.setAttribute('aria-label',COINS[v][2]);b.onclick=()=>{if(lock||got.length>19)return;got.push(v);tone(900,.09,1300,0,'sine');draw()};$('ans').append(b)}
+   const l=document.createElement('button');l.id='land';l.textContent='Pay';l.style.cssText='background:#ffd95a;font-size:24px';l.onclick=()=>{if(lock)return;const n=sum();if(n===Q.a)mwin();else no(!n?'Put some coins in first.':n<Q.a?`That is ${money(n)}. You need a bit more.`:`That is ${money(n)}. That is too much.`)};$('ans').append(l)}
+};
+async function mwin(){
+  lock=true;const id=run,star=misses===0&&!peeked,last=star||cur.again;[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08));
+  const u=$('clue').querySelector('u');if(u&&u.textContent==='?')u.textContent=Q.a;confettiAt($('arena'),26);
+  if(star&&!mboss)S.m[id_(room)]=Math.min(10,Lit(room)+1);if(last){results.push([Q.q.includes('<u>?</u>')?Q.q.replace('<u>?</u>',Q.a):MROOMS[room].k,star?1:0]);done++}else queue.push({f:cur.f,q:MAKE[S.grade-1][room][cur.f](),again:true});save();
+  say(!last?'You worked it out! Here comes one more like it soon.':mboss?['Zap! The Fuddle shrinks.','Pow! It is getting smaller.','The Fuddle hiccups a number five.'][rand(3)]:star?['A window lights up!','Brilliant thinking!','Crumpet does a happy wiggle!','You cracked it!'][rand(4)]:'You worked it out!');
+  if(mboss&&last)$('drag').querySelector('.mu').style.transform=`scale(${1-.15*done})`;
+  await wait(calm?500:1100);if(id!==run)return;$('arena').hidden=$('help').hidden=true;$('drag').hidden=false;mood('yum');$('next').hidden=false;$('next').textContent=queue.length?'Next puzzle':'Finish';$('next').focus({preventScroll:true});
+}
+function mfinish(){
+  run++;const n=total()+mathTotal(),got=WEAR.filter(w=>w[2]>before&&w[2]<=n),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}if(mboss)S.mk[id_(room)]=1;save();
+  $('edit').hidden=$('card').hidden=true;$('end').hidden=$('pop').hidden=false;$('list').textContent='';for(const[w,x]of results)if(/[=≠]/.test(w)){const e=document.createElement('span');e.textContent=w;if(x)e.className='star';$('list').append(e)}
+  const nx=room+1,full=Lit(room)===10&&!K(room);$('got').innerHTML=dragon()+(mboss&&won()?muddle(true):'');
+  if(mboss&&won()){$('eh').textContent=`Grade ${S.grade} castle saved!`;$('ep').textContent='The Fuddle only scrambled the numbers because it could not count high enough for hide-and-seek. Now you can teach it!';$('more').textContent='Hooray!';after=home}
+  else if(mboss){$('eh').textContent=`You won the ${MROOMS[room].k} key!`;$('ep').textContent=['The Fuddle rolled away inside a pumpkin.','The Fuddle hopped off, counting its toes.','The Fuddle paid for a cookie with a button and ran.','The Fuddle slid off the scale with a splat.','The Fuddle folded itself into a triangle.'][room];const go2=room<4&&!K(nx);$('more').textContent=go2?`Open the ${MROOMS[nx].k} tower`:'Back to the castle';after=go2?()=>menter(nx):home}
+  else{$('eh').textContent=got.length?`New: ${got.map(g=>g[1].toLowerCase()).join(' and ')}!`:first===size?'Every one right!':'Good thinking!';$('ep').textContent=K(room)?`${first} of ${size} solved with no help.`:full?'The whole tower is glowing, and the Fuddle has noticed!':`${Lit(room)} of 10 windows lit in this tower.`;$('more').textContent=full?'Face the Fuddle':'Keep going';after=()=>menter(room)}
+  $('more').focus({preventScroll:true});
+}
+
+/* ---------- words from school ---------- */
+$('mine').onclick=()=>{if(math()){S.open=!S.open;S.ot=Date.now();save();home();return}$('end').hidden=$('card').hidden=true;$('edit').hidden=$('pop').hidden=false;doors();let d=null;try{d=localStorage.getItem('spell-draft-'+player)}catch(e){}$('mywords').value=d??S.mine.join('\n');$('em').textContent=''};
+$('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
+const doors=()=>$('doors').textContent=S.open?'Lock towers again':'Open every tower now';$('doors').onclick=()=>{S.open=!S.open;S.ot=Date.now();save();doors();$('em').textContent=S.open?'Every tower is open.':'Towers open one at a time.'};
+$('shut').onclick=home;
+$('usew').onclick=()=>{const w=clean($('mywords').value);if(!w.length){$('em').textContent='Type at least one word first.';return}S.mine=w;S.mt=Date.now();try{localStorage.removeItem('spell-draft-'+player)}catch(e){}save();start('mine')};
+addEventListener('keydown',e=>{if($('game').hidden||!$('pop').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(kind==='math')return;if(arcade()){if(/^[a-z]$|^arrow(up|down)$/.test(k)&&!lock){G?.key(k);if(k.length>1)e.preventDefault()}return}
+  if(k==='backspace'){for(let i=cur.w.length-1;i>=0;i--)if(put[i]){drop(i);break}}else if(/^[a-z]$/.test(k)&&!lock){if(S.mode==='keys')add(k,-1);else{const i=tiles.findIndex(t=>t.l===k&&!t.used);if(i>=0)add(k,i)}}});
+voice();home();who();connect();
+}
+</script></body></html>
