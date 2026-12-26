@@ -324,7 +324,7 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 </style>
 <main id="farm" hidden><div class="top"><button id="fback">Castle</button><div id="love" aria-label="Unicorn love"></div><div id="purse"></div></div><div id="plot"></div><div class="bot"><div id="basket"></div><div id="stalls"><button id="toPlay"></button><button id="toMarket"></button><button id="toShop"></button><button id="toDress"></button></div></div></main>
 <main id="rooms" hidden><div class="top"><button id="rback">Castle</button><h2 id="rname"></h2><div id="rcoins"></div></div><div id="rm"></div><div id="rpan"></div></main>
-<main id="dress" hidden><img class="scene" id="droom" alt="" draggable="false"><div class="top"><button id="dback">Done</button><div id="dc"></div></div><div id="dollbox"></div><p id="dsay" aria-live="polite"></p><div id="closet"><div id="tabs"><button data-t="gown">Dresses</button><button data-t="head">Crowns</button><button data-t="extra">Extras</button><button data-t="doll">Princess</button></div><div id="rack"></div></div></main>
+<main id="dress" hidden><img class="scene" id="droom" alt="" draggable="false"><div class="top"><button id="dback">Done</button><div id="dc"></div></div><div id="dollbox"></div><p id="dsay" aria-live="polite"></p><div id="closet"><div id="tabs"><button data-t="gown">Dresses</button><button data-t="head">Crowns</button><button data-t="extra">Extras</button><button data-t="doll">Hair</button></div><div id="rack"></div></div></main>
 <main id="fun" hidden><div class="top"><button id="fquit"><span></span>Castle</button><div id="fgoal"><div id="goal" aria-live="polite"></div><div id="bar2"><div id="fill"></div></div></div></div><div id="field"></div></main>
 <style>#gup{margin-top:16px;font-size:19px}#gsum{display:flex;align-items:center;justify-content:center;gap:14px;font:700 32px/1 Andika,sans-serif}#gn{width:110px;font:700 32px/1 Andika,sans-serif;text-align:center;padding:10px;border:0;border-bottom:4px solid var(--teal);background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
 #grown h3{font:400 25px/1.1 "Londrina Solid",sans-serif;margin:20px 0 6px;padding-top:14px;border-top:3px dotted #d9b98a}#gplay+h3,#gask h3{margin-top:14px}#gask h3{border:0;font-size:30px}#grown p{margin:4px 0 10px}#gnote:empty,#gmsg:empty{display:none}#gnote{color:#1d7268;font-weight:700}
@@ -410,7 +410,7 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 
 /* profiles, the locked door, castle levels */
 #kid label{display:block;text-align:left;font:700 18px Andika,sans-serif;margin-top:12px}#kn{display:block;width:100%;font:26px Andika,sans-serif;padding:10px 12px;margin-top:4px;border:0;border-bottom:4px solid #a5dccd;background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
-#kst{display:grid;gap:8px;margin-top:6px}#kst button{text-align:left;--c:#ffe3d3;padding:8px 16px 10px;min-height:0}#kst small{display:block;font:400 15px/1.3 Andika,sans-serif}#kst [aria-pressed=true],#kdl [aria-pressed=true]{--c:#ffcf5c}#kdl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}#kdl button{padding:6px;--c:#ffe0ea;min-height:0}#kdl svg{width:100%;display:block;overflow:hidden}#kmsg{color:#b3234f;font-weight:700;min-height:0}#kmsg:empty{display:none}
+#kst{display:grid;gap:8px;margin-top:6px}#kst button{text-align:left;--c:#ffe3d3;padding:8px 16px 10px;min-height:0}#kst small{display:block;font:400 15px/1.3 Andika,sans-serif}#kst [aria-pressed=true]{--c:#ffcf5c}#kmsg{color:#b3234f;font-weight:700;min-height:0}#kmsg:empty{display:none}
 #faces button:nth-child(4n+3){--c:#a5dccd}#faces button:nth-child(4n){--c:#ffd9a0}#faces span{display:block}#kadd{margin-top:16px;font-size:19px}#kadd+#gup{margin-left:12px}
 #home #lit{display:none!important}#home #inb.lk i{filter:saturate(.55) brightness(.86)}#inb i{position:relative}#inb.lk i::after{content:"";position:absolute;left:50%;top:44%;width:34%;aspect-ratio:1;transform:translate(-50%,0);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='22' fill='%236b4a9a' stroke='%23fff3e4' stroke-width='3'/%3E%3Cpath d='M18 24v-5a7 7 0 0 1 14 0v5' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Crect x='14' y='23' width='22' height='15' rx='2' fill='%23ffd166'/%3E%3C/svg%3E") center/contain no-repeat}#inb b{white-space:nowrap}
 #rm .wall{filter:hue-rotate(var(--hue,0deg))}#rm.dirty .wall{filter:hue-rotate(var(--hue,0deg)) saturate(.75) brightness(.82)}
@@ -432,6 +432,18 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 .rider{position:absolute;left:24%;bottom:38%;height:96%;pointer-events:none}.rider .doll{height:100%;width:auto}#uni img{position:absolute}
 .pals>.dr{height:62%}.pals>.doll{height:125%!important}
 @media(max-width:480px){.gp{flex-wrap:wrap}.gp div{flex-basis:100%}}
+
+/* the look picker */
+.mrow{display:flex;align-items:center;gap:10px;margin:0 0 7px}.mrow>b{flex:0 0 62px;font:400 19px/1 "Londrina Solid",sans-serif;text-align:right;color:var(--ink)}.mrow>div{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.mrow .hs{all:unset;box-sizing:border-box;cursor:pointer;width:min(22%,86px);background:#ffe0ea;border-radius:10px;padding:4px 4px 0;overflow:hidden}.mrow .hs svg{display:block;width:100%;height:auto;overflow:hidden}.mrow .hs[aria-pressed=true]{background:#ffcf5c;box-shadow:0 0 0 3px #c2305f}
+.mrow .sw{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;border-radius:50%;background:var(--w);border:3px solid #fff8ea;box-shadow:0 2px 4px #2a144055}.mrow .sw[aria-pressed=true]{box-shadow:0 0 0 4px #c2305f}.mrow button:focus-visible{outline:3px solid #6b4a9a;outline-offset:2px}
+#pop .mrow button,#rack .mrow button{min-height:0;flex:none;margin:0}#pop .mrow .sw,#rack .mrow .sw{padding:0}.mrow button::before,.mrow button::after{content:none!important}
+#rack.look .hs svg,#kdl .hs svg{width:100%!important;height:auto!important;min-width:0}
+#rack.look{display:block;overflow:visible;max-width:640px;margin:0 auto;padding:4px 16px 8px}
+#kprev{height:190px;display:flex;justify-content:center;margin:8px 0 10px}#kprev .doll{height:100%}
+@media(max-width:480px){.mrow>b{flex-basis:50px;font-size:17px}.mrow .sw{width:32px;height:32px}.mrow .hs{width:22%}.mrow{gap:8px}.mrow>div{gap:5px}#rack.look .hs{width:58px}}
+@media(max-height:820px) and (orientation:portrait){#rack.look .hs{width:54px}.mrow{margin-bottom:5px}}
+@media(min-width:900px) and (orientation:landscape){#rack.look{max-height:calc(100% - 66px);overflow-y:auto}.mrow{margin-bottom:12px}}
 </style>
 <button id="fresh" hidden>Tap to update</button>
 <section id="pop" hidden>
@@ -441,7 +453,7 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
   <div id="decor" hidden><h2>Meadow shop</h2><div id="dcoins"></div><div id="goods"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="ddone">Done</button></div></div>
   <div id="ward" hidden><h2>Crumpet's wardrobe</h2><div id="fit"></div><p id="nextwear"></p><div id="wear"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="wdone">Done</button></div></div>
   <div id="who" hidden><h2>Who's playing?</h2><div id="faces"></div><button id="kadd">Add a child</button><button id="gup">Grown-ups</button></div>
-  <div id="kid" hidden><h2 id="kh"></h2><label>Name<input id="kn" maxlength="14" autocomplete="off" autocapitalize="words"></label><p id="kmsg" aria-live="polite"></p><div id="kstart"><label>Where should she start?</label><div id="kst"></div></div><label>Pick a princess</label><div id="kdl"></div><div class="row"><button class="main" id="ksave">Save</button><button id="kcancel">Back</button></div></div>
+  <div id="kid" hidden><h2 id="kh"></h2><label>Name<input id="kn" maxlength="14" autocomplete="off" autocapitalize="words"></label><p id="kmsg" aria-live="polite"></p><div id="kstart"><label>Where should she start?</label><div id="kst"></div></div><label>Make her princess</label><div id="kprev"></div><div id="kdl"></div><div class="row"><button class="main" id="ksave">Save</button><button id="kcancel">Back</button></div></div>
   <div id="card"><h2 id="ch"></h2><div id="cp"></div><p id="cd"></p><button class="main" id="cgo"></button></div>
   <div id="end"><h2 id="eh"></h2><div id="got"></div><p id="ep"></p><div id="list"></div><div class="row"><button class="main" id="more">Play again</button><button id="eplay" hidden>Play a game</button><button id="back">Castle</button></div></div>
   <div id="grown" hidden><h2>Grown-ups</h2>
@@ -720,16 +732,16 @@ $('play').onclick=()=>math()?((abc()?S.ai:S.mi)?menter(won()?rand(5):here()):abc
 const lights=d=>{const c={a:0,w:Object.keys(d.stars||{}).length,n:0};for(const k in d.m||{})c[k[0]==='a'?'a':'n']+=+d.m[k]||0;return c};
 function who(){hushAll();run++;if(!KIDS.length&&player!=='test'){kidForm(null);return}pane('who');save();
   const L=[...KIDS.map(k=>k.id),...(player==='test'?['test']:[])];
-  $('faces').innerHTML=L.map(k=>{const v=PLAYERS[k],d=k===player?S:stored(k),c=lights(d);return `<button data-p="${k}">${doll({doll:d.farm?.doll??(v.young?2:0),gown:d.farm?.gown??(v.young?1:0),head:d.farm?.head===undefined?1:d.farm.head,acc:d.farm?.acc||{}})}<span></span><small>${v.named?`Letters ${c.a}, words ${c.w}, numbers ${c.n}`:'Tap to add a name'}</small></button>`}).join('');
+  $('faces').innerHTML=L.map(k=>{const v=PLAYERS[k],d=k===player?S:stored(k),c=lights(d);return `<button data-p="${k}">${doll({look:lookOf(d.farm||{doll:v.young?2:0}),gown:d.farm?.gown??(v.young?1:0),head:d.farm?.head===undefined?1:d.farm.head,acc:d.farm?.acc||{}})}<span></span><small>${v.named?`Letters ${c.a}, words ${c.w}, numbers ${c.n}`:'Tap to add a name'}</small></button>`}).join('');
   document.querySelectorAll('#faces button').forEach(b=>{const p=b.dataset.p;b.querySelector('span').textContent=PLAYERS[p].named?PLAYERS[p].n:PLAYERS[p].st==='w2'?'Big words':'First letters';b.onclick=()=>{tone(520,.1,780);if(!PLAYERS[p].named){kidForm(p);return}$('who').hidden=true;if(p!==player)setPlayer(p);worn();home()}});$('kadd').hidden=KIDS.length>7}
 let kidBack=null;
-function kidForm(id,back){kidBack=back||null;pane('kid');const k=KIDS.find(k=>k.id===id),d=k?(id===player?S:stored(id)):{};let st=k?.st||'a1',dl=d.farm?.doll??(k?(st==='w2'?0:2):rand(4));
+function kidForm(id,back){kidBack=back||null;pane('kid');const k=KIDS.find(k=>k.id===id),d=k?(id===player?S:stored(id)):{};let st=k?.st||'a1',lk=d.farm?lookOf(d.farm):k?LOOK0[st==='w2'?0:2]:[rand(4),rand(6),rand(8),rand(6)];
   $('kh').textContent=k?(k.n?'Change this profile':'What is her name?'):KIDS.length?'Add a child':'Who is playing?';$('kn').value=k?.n||'';$('kmsg').textContent='';$('kstart').hidden=!!k;$('kcancel').hidden=!KIDS.length;
   const draw=()=>{$('kst').innerHTML=STARTS.map(([v,n,t])=>`<button data-v="${v}" aria-pressed="${st===v}">${n}<small>${t}</small></button>`).join('');$('kst').querySelectorAll('button').forEach(b=>b.onclick=()=>{st=b.dataset.v;tone(480,.07,560);draw()});
-    $('kdl').innerHTML=[0,1,2,3].map(i=>`<button data-i="${i}" aria-pressed="${dl===i}" aria-label="Princess ${i+1}"><svg viewBox="0 0 428 330">${im('d'+i,0,0,428,760)}</svg></button>`).join('');$('kdl').querySelectorAll('button').forEach(b=>b.onclick=()=>{dl=+b.dataset.i;tone(480,.07,560);draw()})};draw();
+    };draw();const show=()=>{$('kprev').innerHTML=doll({look:lk,gown:d.farm?.gown??1,head:d.farm?.head===undefined?1:d.farm.head,acc:d.farm?.acc||{}})};show();maker($('kdl'),lk,l=>{lk=l;show()});
   $('ksave').onclick=()=>{const n=$('kn').value.trim().slice(0,14);if(!n){$('kmsg').textContent='Type a name first.';$('kn').focus();return}$('kn').blur();
-    if(k){k.n=n;kidsUp();if(id!==player)setPlayer(id);farm().doll=dl;farmSave()}
-    else{const nid='k'+Date.now().toString(36);KIDS.push({id:nid,n,st});kidsUp();setPlayer(nid);farm().doll=dl;farmSave()}
+    if(k){k.n=n;kidsUp();if(id!==player)setPlayer(id);farm().look=lk;farmSave()}
+    else{const nid='k'+Date.now().toString(36);KIDS.push({id:nid,n,st});kidsUp();setPlayer(nid);farm().look=lk;farmSave()}
     if(kidBack)kidBack();else{home();tune([523,659,784,1047],.09)}};
   $('kcancel').onclick=()=>kidBack?kidBack():who()}
 $('kadd').onclick=()=>kidForm(null);
@@ -1575,6 +1587,17 @@ const spider=(R,w)=>{if(calm)return;const e=document.createElement('div');e.clas
 $('inb').onclick=()=>{if(insideOpen()){goIn();return}const n=50-litAll();tone(220,.2,150);card('The castle door is locked',img('door','',''),`Light every window in this castle to open the door. ${n} more to go!`,'Okay',home);seq(['d_lock'])};$('rback').onclick=()=>{rid++;home()};
 
 /* ---------- the princess: a paper doll with real paper dresses. The grandest things cost the most ---------- */
+/* ---------- her look: hair style, skin, hair colour and eyes are separate paper layers ---------- */
+const HAIRC=[['Black','#262228'],['Dark brown','#583426'],['Brown','#8c5230'],['Light brown','#ba8852'],['Blonde','#f0ce70'],['White blonde','#f6e8c8'],['Orange','#e25c28'],['Red','#a6262c'],['Pink','#f688b4'],['Purple','#a880dc'],['Blue','#5caae2'],['Mint','#60c4aa']], EYEC=[['Brown','#4a2c1e'],['Hazel','#96682e'],['Green','#468c48'],['Blue','#3e8cc4'],['Violet','#8060be'],['Grey','#788492']], SKINC=['#fce2ce','#f4ceb2','#e4b28c','#c48862','#9e6240','#6c422e'], STYLES=['Curls','Long and straight','Waves','Braids'];
+/* the four princesses from before, as [style, skin, hair, eyes] */
+const LOOK0=[[0,4,1,0],[1,1,0,0],[2,1,4,3],[3,1,6,2]];
+const lookOf=f=>{const l=f?.look;return Array.isArray(l)&&l.length===4&&l.every((x,i)=>Number.isInteger(x)&&x>=0&&x<[4,6,12,6][i])?l:LOOK0[f?.doll]||LOOK0[0]};
+const figure=([s,k,h,e])=>im('lb'+s+k,0,0,428,760)+im('le'+e,0,0,428,760)+im('lh'+s+h,0,0,428,760);
+/* the picker, used when adding a child and in the dressing room */
+function maker(box,l,change){
+  const row=(t,i,n,f)=>`<div class="mrow" role="group" aria-label="${t}"><b>${t}</b><div>${Array.from({length:n},(_,v)=>f(v)).join('')}</div></div>`,sw=(i,v,c,n)=>`<button class="sw" data-i="${i}" data-v="${v}" aria-pressed="${l[i]===v}" aria-label="${n}" style="--w:${c}"></button>`;
+  box.innerHTML=row('Hair',0,4,v=>`<button class="hs" data-i="0" data-v="${v}" aria-pressed="${l[0]===v}" aria-label="${STYLES[v]}"><svg viewBox="0 0 428 420">${figure([v,l[1],l[2],l[3]])}</svg></button>`)+row('Colour',2,12,v=>sw(2,v,HAIRC[v][1],HAIRC[v][0]+' hair'))+row('Eyes',3,6,v=>sw(3,v,EYEC[v][1],EYEC[v][0]+' eyes'))+row('Skin',1,6,v=>sw(1,v,SKINC[v],'Skin tone '+(v+1)));
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{l=[...l];l[+b.dataset.i]=+b.dataset.v;tone(520,.08,680,0,'sine',.08);change(l);maker(box,l,change)})}
 const GOWNS=[['Rose',0],['Starlight',0],['Snowflake',180],['Daisy',120],['Rainbow',350],['Mermaid',450],['Midnight',600],['Forest',260],['Swan',1200],['Butterfly',800],['Peacock',1600],['Sunshine',950],['Galaxy',1400],['Unicorn',2000]];
 /* [name, x, y, width, height, turn, price] on the doll */
 const HEADS=[['Gold crown',118,-86,176,126,0,0],['Flower crown',52,-34,306,232,0,0],['Star tiara',100,-58,210,125,0,250],['Big bow',214,-52,170,124,14,60],['Party hat',96,-196,216,223,0,120],['Kitty ears',66,-84,280,197,0,90],['Shell crown',84,-66,242,142,0,350],['Unicorn band',72,-170,266,252,0,500]];
@@ -1582,17 +1605,18 @@ const HEADS=[['Gold crown',118,-86,176,126,0,0],['Flower crown',52,-34,306,232,0
 const EXTRA=[['Butterfly wings','w',-125,150,660,541,600],['Fairy wings','w',-125,145,660,554,400],['Angel wings','w',-130,165,670,489,1000],['Crystal wings','w',-125,140,660,568,1500],['Pink pearls','n',146,246,118,92,80],['Heart locket','n',150,246,110,124,150],['Flower chain','n',142,244,126,106,120],['Blue diamonds','n',137,240,136,118,900],['Star wand','h',350,300,120,150,200],['Rose bouquet','h',312,362,132,138,100],['Lace parasol','h',345,240,206,198,300],['Star lantern','h',338,432,74,138,400]];
 const GW=[420,386,396,420,418,374,366,414,415,420,421,416,425,420],GN=[212,196,198,210,210,187,182,206,206,209,210,208,212,208];
 const extra=(i)=>{const e=EXTRA[i];return e?im('a'+i,e[2],e[3],e[4],e[5]):''};
-function doll(o={}){const f=farm(),d=o.doll??f.doll,g=o.gown===undefined?f.gown:o.gown,h=o.head===undefined?f.head:o.head,c=o.acc||f.acc||{},H_=HEADS[h],k=1.060;return `<svg class="doll" viewBox="0 -110 428 880" role="img" aria-label="Princess"><ellipse cx="205" cy="748" rx="130" ry="12" fill="#2a1440" opacity=".18"/>${extra(c.w)}${im('d'+d,0,0,428,760)}${g>=0&&GW[g]?im('g'+g,205-GN[g]*k,262,GW[g]*k,476):''}${extra(c.n)}${H_?im('h'+h,H_[1],H_[2],H_[3],H_[4],`transform="rotate(${H_[5]} ${H_[1]+H_[3]/2} ${H_[2]+H_[4]/2})"`):''}${extra(c.h)}</svg>`}
+function doll(o={}){const f=farm(),l=o.look||lookOf(f),g=o.gown===undefined?f.gown:o.gown,h=o.head===undefined?f.head:o.head,c=o.acc||f.acc||{},H_=HEADS[h],k=1.060;return `<svg class="doll" viewBox="0 -110 428 880" role="img" aria-label="Princess"><ellipse cx="205" cy="748" rx="130" ry="12" fill="#2a1440" opacity=".18"/>${extra(c.w)}${figure(l)}${g>=0&&GW[g]?im('g'+g,205-GN[g]*k,262,GW[g]*k,476):''}${extra(c.n)}${H_?im('h'+h,H_[1],H_[2],H_[3],H_[4],`transform="rotate(${H_[5]} ${H_[1]+H_[3]/2} ${H_[2]+H_[4]/2})"`):''}${extra(c.h)}</svg>`}
 let backTo=null;
 function dressUp(back){backTo=back;dressed=true;hushAll();for(const s of['home','farm','game','fun'])$(s).hidden=true;pane('');$('dress').hidden=false;music('castle');say2('dress');tab('gown')}
 /* tap to try something on; it is only bought with the Buy button */
 function tab(t,tried=-1){const f=farm(),D=$('dollbox');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('dc').innerHTML=coin+f.c;
   const by=(a,p)=>a.map((x,i)=>({i,x})).sort((p_,q)=>p(p_.x)-p(q.x));
-  const L=t==='doll'?[0,1,2,3].map(i=>({i,a:`<svg viewBox="0 0 428 300">${im('d'+i,0,0,428,760)}</svg>`,n:'',on:f.doll===i,ok:true})):t==='gown'?by(GOWNS,x=>x[1]).map(({i,x})=>({i,a:pic('g'+i),n:x[0],c:x[1],on:f.gown===i,ok:f.gowns.includes(i)})):t==='head'?by(HEADS,x=>x[6]).map(({i,x})=>({i,a:pic('h'+i),n:x[0],c:x[6],on:f.head===i,ok:f.heads.includes(i)})):by(EXTRA,x=>x[6]).map(({i,x})=>({i,a:pic('a'+i),n:x[0],c:x[6],on:f.acc[x[1]]===i,ok:f.accs.includes(i)}));
+  const L=t==='doll'?[]:t==='gown'?by(GOWNS,x=>x[1]).map(({i,x})=>({i,a:pic('g'+i),n:x[0],c:x[1],on:f.gown===i,ok:f.gowns.includes(i)})):t==='head'?by(HEADS,x=>x[6]).map(({i,x})=>({i,a:pic('h'+i),n:x[0],c:x[6],on:f.head===i,ok:f.heads.includes(i)})):by(EXTRA,x=>x[6]).map(({i,x})=>({i,a:pic('a'+i),n:x[0],c:x[6],on:f.acc[x[1]]===i,ok:f.accs.includes(i)}));
   const T=L.find(x=>x.i===tried&&!x.ok);D.innerHTML=doll(!T?{}:t==='gown'?{gown:T.i}:t==='head'?{head:T.i}:{acc:{...f.acc,[EXTRA[T.i][1]]:T.i}});
   const spin=()=>{const s=D.firstChild;s.classList.remove('twirl');void D.offsetWidth;s.classList.add('twirl');tune([784,988,1175,1568],.08);confettiAt(D,16)};D.onclick=spin;
-  const wear=x=>{if(t==='doll')f.doll=x.i;else if(t==='gown')f.gown=x.i;else if(t==='head')f.head=f.head===x.i?null:x.i;else{const k=EXTRA[x.i][1];if(f.acc[k]===x.i)delete f.acc[k];else f.acc[k]=x.i}f.ds=1;farmSave()};
+  const wear=x=>{if(t==='gown')f.gown=x.i;else if(t==='head')f.head=f.head===x.i?null:x.i;else{const k=EXTRA[x.i][1];if(f.acc[k]===x.i)delete f.acc[k];else f.acc[k]=x.i}f.ds=1;farmSave()};
   const m=$('dsay');m.innerHTML='';if(T){const short=T.c-f.c;m.innerHTML=short>0?`<span>${T.n}: ${short} more coins to go</span>`:`<span>${T.n}</span><button class="main" id="dbuy">Buy for ${coin}${T.c}</button>`;if(short<=0)$('dbuy').onclick=()=>{if(f.c<T.c)return;f.c-=T.c;(t==='gown'?f.gowns:t==='head'?f.heads:f.accs).push(T.i);wear(T);tab(t);spin();confettiAt(D,40)}}
+  $('rack').className=t==='doll'?'look':'';if(t==='doll'){$('rack').dataset.t=t;maker($('rack'),lookOf(f),l=>{f.look=l;f.ds=1;farmSave();D.innerHTML=doll();tune([659,880],.08)});return}
   const sc=$('rack').scrollLeft,sy=$('rack').scrollTop,same=$('rack').dataset.t===t;$('rack').dataset.t=t;
   $('rack').innerHTML=L.map(x=>`<button data-i="${x.i}" aria-pressed="${T?T.i===x.i:x.on}" aria-label="${x.n||'Princess '+(x.i+1)}" class="${x.ok?'':'lk'}${x.c>=800?' gem':''}">${x.a}${x.n?`<b>${x.n}</b>`:''}${x.ok?'':`<i>${coin+x.c}</i>`}</button>`).join('');if(same){$('rack').scrollLeft=sc;$('rack').scrollTop=sy}else{const q=$('rack').querySelector('[aria-pressed=true]');$('rack').scrollLeft=q?q.offsetLeft-$('rack').clientWidth/2+q.offsetWidth/2:0;$('rack').scrollTop=0}
   $('rack').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L.find(x=>x.i===+b.dataset.i);if(!x.ok){tone(560,.08,760,0,'sine',.08);tab(t,x.i);return}wear(x);tab(t);D.firstChild.classList.add('twirl');tune([659,784,988,1319],.08);confettiAt(D,14)})}
@@ -1603,7 +1627,7 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=12,WHEN='December 26, 2026',APP=true,NEWS=['Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
+const VER=13,WHEN='December 26, 2026',APP=true,NEWS=['Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
