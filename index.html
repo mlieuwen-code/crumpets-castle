@@ -235,14 +235,29 @@ textarea{width:100%;height:150px;border:0;border-left:4px solid #e08a6b;padding:
 </style>
 <main id="farm" hidden><div class="top"><button id="fback">Castle</button><div id="purse"></div></div><div id="plot"></div><div id="basket"></div><div id="games"></div><div id="stalls"><button class="main" id="toMarket">Sell crops</button><button id="toShop">Farm shop</button></div></main>
 <main id="fun" hidden><div class="top"><button id="fquit"><span></span>Castle</button><div id="fgoal"><div id="goal" aria-live="polite"></div><div id="bar2"><div id="fill"></div></div></div></div><div id="field"></div></main>
+<style>#gup{margin-top:16px;font-size:19px}#gsum{display:flex;align-items:center;justify-content:center;gap:14px;font:700 32px/1 Andika,sans-serif}#gn{width:110px;font:700 32px/1 Andika,sans-serif;text-align:center;padding:10px;border:0;border-bottom:4px solid var(--teal);background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
+#grown h3{font:400 25px/1.1 "Londrina Solid",sans-serif;margin:20px 0 6px;padding-top:14px;border-top:3px dotted #d9b98a}#gplay+h3,#gask h3{margin-top:14px}#gask h3{border:0;font-size:30px}#grown p{margin:4px 0 10px}#gnote:empty,#gmsg:empty{display:none}#gnote{color:#1d7268;font-weight:700}
+.gp{display:flex;align-items:center;gap:9px;padding:6px 0;text-align:left}.gp div{flex:1;min-width:0}.gp b{display:block;font:400 23px/1.1 "Londrina Solid",sans-serif}.gp small{font-size:15px}#pop .gp button{font-size:18px;min-height:46px;padding:4px 13px}.gp [data-u]{--c:#8cc2b0}
+#gnews{text-align:left;margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.45}#gdone{display:block;width:100%;margin-top:18px}#fresh{position:relative;z-index:4;grid-column:1/-1;justify-self:center;margin:4px 0 -60px;--c:#8cc2b0;font-size:20px;white-space:nowrap}#fresh:not([hidden]){display:block}#ren+#nm+#gup{margin-left:12px}</style>
+<button id="fresh" hidden>Tap to update</button>
 <section id="pop" hidden>
   <div id="market" hidden><h2>Market day</h2><div id="mcoins"></div><div id="orders"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="mdone">Done</button></div></div>
   <div id="decor" hidden><h2>Farm shop</h2><div id="dcoins"></div><div id="goods"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="ddone">Done</button></div></div>
   <div id="ward" hidden><h2>Crumpet's wardrobe</h2><div id="fit"></div><p id="nextwear"></p><div id="wear"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="wdone">Done</button></div></div>
-  <div id="who" hidden><h2>Who's playing?</h2><div id="faces"></div><button id="ren">Add names</button><div id="nm" hidden><label>Big words player<input id="nbig" maxlength="14" autocomplete="off"></label><label>Starter words player<input id="nsmall" maxlength="14" autocomplete="off"></label><button class="main" id="nsave">Save names</button></div></div>
+  <div id="who" hidden><h2>Who's playing?</h2><div id="faces"></div><button id="ren">Add names</button><div id="nm" hidden><label>Big words player<input id="nbig" maxlength="14" autocomplete="off"></label><label>Starter words player<input id="nsmall" maxlength="14" autocomplete="off"></label><button class="main" id="nsave">Save names</button></div><button id="gup">Grown-ups</button></div>
   <div id="card"><h2 id="ch"></h2><div id="cp"></div><p id="cd"></p><button class="main" id="cgo"></button></div>
   <div id="end"><h2 id="eh"></h2><div id="got"></div><p id="ep"></p><div id="list"></div><div class="row"><button class="main" id="more">Play again</button><button id="back">Castle</button></div></div>
-  <div id="edit"><h2>My words</h2><p>A grown-up can type spelling words from school here, up to 20. Put a space or a new line between them.</p><textarea id="mywords" aria-label="My spelling words" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea><p id="em"></p><div class="row"><button class="main" id="usew">Save and play</button><button id="shut">Close</button></div><button id="doors"></button></div>
+  <div id="grown" hidden><h2>Grown-ups</h2>
+    <div id="gate"><p>Answer this to come in.</p><div id="gsum"><label for="gn" id="gq"></label><input id="gn" inputmode="numeric" maxlength="3" autocomplete="off"></div><p id="gmsg" aria-live="polite"></p><div class="row"><button class="main" id="gok">Go in</button><button id="gback">Castle</button></div></div>
+    <div id="gmain" hidden><p id="gnote" aria-live="polite"></p>
+      <h3>Start over</h3><div id="gplay"></div>
+      <h3>Test player</h3><p>Try things out without touching the girls' castles. It starts clean every time.</p><div class="row"><button id="gnew">Beginning</button><button id="gface">Face-offs</button></div>
+      <h3>Towers</h3><button id="gopen"></button>
+      <h3>This version</h3><p id="gver"></p><ul id="gnews"></ul><button id="gcheck">Check for an update</button>
+      <button class="main" id="gdone">Done</button></div>
+    <div id="gask" hidden><h3 id="gah"></h3><p id="gat"></p><div class="row"><button class="main" id="gyes"></button><button id="gno"></button></div></div>
+  </div>
+  <div id="edit"><h2>My words</h2><p>A grown-up can type spelling words from school here, up to 20. Put a space or a new line between them.</p><textarea id="mywords" aria-label="My spelling words" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea><p id="em"></p><div class="row"><button class="main" id="usew">Save and play</button><button id="shut">Close</button></div></div>
 </section>
 
 <script>
@@ -357,17 +372,17 @@ look|Come and * at this!|Two o's in the middle.
 play|Let us * a game.|It ends with ay.`}];
 for(const set of[BIG,SMALL])set.forEach(r=>r.w=r.w.split('\n').map(l=>{const[w,c,t]=l.split('|');return{w,c,t}}));
 /* players: each has their own words, windows, keys and outfits */
-const PLAYERS={big:{n:'Big words',set:BIG,key:'spell-castle',doc:'spelling'},small:{n:'Starter words',set:SMALL,key:'spell-castle-small',doc:'spelling-small'}};
+const PLAYERS={big:{n:'Big words',set:BIG,key:'spell-castle',doc:'spelling'},small:{n:'Starter words',set:SMALL,key:'spell-castle-small',doc:'spelling-small'},test:{n:'Test',set:BIG,key:'spell-castle-test'}};
 /* names are typed in the game and stay on this device only */
 let names={};try{names=JSON.parse(localStorage.getItem('castle-names')||'{}')||{}}catch(e){}
-const nameOf=k=>String(names[k]||'');
+const nameOf=k=>k==='test'?'Test player':String(names[k]||'');
 let player='big',ROOMS=BIG;
 
 /* dress-up pieces, unlocked by lit windows */
 const WEAR=[['bow','Bow',3],['specs','Glasses',8],['scarf','Scarf',14],['crown','Crown',22],['cape','Cape',32],['wand','Magic wand',42],['boots','Rain boots',55],['spots','Rainbow spots',70]];
 
 /* ---------- saving: this device first, then the player's own account ---------- */
-const fresh=()=>({stars:{},miss:{},mine:[],mt:0,wear:['none'],wt:0,mode:'tiles',keys:{},open:false,ot:0,intro:0,side:'words',grade:1,m:{},mk:{},mi:0,farm:null,ftm:0});let S=fresh();
+const fresh=()=>({stars:{},miss:{},mine:[],mt:0,wear:['none'],wt:0,mode:'tiles',keys:{},open:false,ot:0,intro:0,side:'words',grade:1,m:{},mk:{},mi:0,farm:null,ftm:0,rt:0});let S=fresh();
 const stored=p=>{try{const d=JSON.parse(localStorage.getItem(PLAYERS[p].key)||'null');return d&&typeof d==='object'?d:{}}catch(e){return{}}};
 const clean=t=>[...new Set(String(t).toLowerCase().replace(/[’']/g,'').split(/[^a-z]+/).filter(w=>w.length>1&&w.length<15))].slice(0,20);
 function read(){S={...fresh(),...stored(player)};for(const k of['keys','m','mk'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.grade=S.grade===2?2:1;if(!Array.isArray(S.mine))S.mine=[];if(!Array.isArray(S.wear))S.wear=[];for(const k of['stars','miss'])if(!S[k]||typeof S[k]!=='object')S[k]={}}
@@ -375,15 +390,17 @@ read();
 let cloud=null,timer=0,busy=false,last='';
 const local=()=>{try{localStorage.setItem(PLAYERS[player].key,JSON.stringify(S))}catch(e){}};
 function save(){local();if(cloud){clearTimeout(timer);timer=setTimeout(push,900)}}
-function merge(d){for(const k in d.stars||{})if(/^[a-z]+$/.test(k))S.stars[k]=1;for(const k in d.miss||{})if(/^[a-z]+$/.test(k))S.miss[k]=Math.max(S.miss[k]||0,+d.miss[k]||0);
+/* rt is when this player last started over: an older save never brings old progress back */
+function merge(d){const a=+d.rt||0;if(a>S.rt)S={...fresh(),mode:S.mode,side:S.side,grade:S.grade,mine:S.mine,mt:S.mt,rt:a};if((+d.mt||0)>S.mt){S.mine=clean((d.mine||[]).join(' '));S.mt=+d.mt}if(a<S.rt)return;
+  for(const k in d.stars||{})if(/^[a-z]+$/.test(k))S.stars[k]=1;for(const k in d.miss||{})if(/^[a-z]+$/.test(k))S.miss[k]=Math.max(S.miss[k]||0,+d.miss[k]||0);
   for(let i=0;i<5;i++)if(d.keys?.[i])S.keys[i]=1;if(d.intro)S.intro=1;if(d.mi)S.mi=1;for(const k in d.m||{})if(/^[12]-[0-4]$/.test(k))S.m[k]=Math.min(10,Math.max(S.m[k]||0,+d.m[k]||0));for(const k in d.mk||{})if(/^[12]-[0-4]$/.test(k))S.mk[k]=1;if((+d.ot||0)>S.ot){S.open=!!d.open;S.ot=+d.ot}
   if((+d.ftm||0)>(S.ftm||0)&&d.farm&&typeof d.farm==='object'){S.farm=JSON.parse(JSON.stringify(d.farm));S.ftm=+d.ftm}
-  if((+d.mt||0)>S.mt){S.mine=clean((d.mine||[]).join(' '));S.mt=+d.mt}if((+d.wt||0)>S.wt&&Array.isArray(d.wear)){S.wear=d.wear.map(String);S.wt=+d.wt}}
+  if((+d.wt||0)>S.wt&&Array.isArray(d.wear)){S.wear=d.wear.map(String);S.wt=+d.wt}}
 async function push(){if(busy){save();return}busy=true;const P=player,doc=cloud;
   try{const n=await doc.get();if(P===player){if(n.exists)merge(n.data());const o=JSON.parse(JSON.stringify(S));delete o.mode;delete o.side;delete o.grade;const j=JSON.stringify(o);local();if(j!==last){await doc.set(o);if(P===player)last=j}}}catch(e){}busy=false}
 let docFor=null;
 /* join this player's account save, unless the player changes while it loads */
-async function link(){if(!docFor)return;const P=player,doc=docFor(P);try{const n=await doc.get();if(P!==player)return;if(n.exists)merge(n.data());cloud=doc;save();if(!$('home').hidden&&$('pop').hidden)home()}catch(e){}}
+async function link(){if(!docFor||!PLAYERS[player].doc)return;const P=player,doc=docFor(P);try{const n=await doc.get();if(P!==player)return;if(n.exists)merge(n.data());cloud=doc;save();if(!$('home').hidden&&$('pop').hidden)home()}catch(e){}}
 function setPlayer(p){clearTimeout(timer);cloud=null;last='';player=p;ROOMS=PLAYERS[p].set;read();link()}
 let tts=null;
 async function connect(){if(!window.claude?.use)return;
@@ -490,12 +507,12 @@ function castle(){
   $('castle').innerHTML=h;
   ROOMS.forEach((r,i)=>{const g=$('room'+i);g.onclick=()=>enter(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter(i)}}});
 }
-const pane=id=>{for(const k of['end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
+const pane=id=>{for(const k of['grown','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
 const pen='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-5L16 4.500l3.500 3.500L9 18.500z"/><path d="M13.500 7l3.500 3.500"/></svg>';
 function home(){
   $('home').hidden=false;$('game').hidden=$('farm').hidden=$('fun').hidden=true;pane('');$('farmb').className=anyFun()?'':'lk';const mt=math(),n=mt?ROOMS.reduce((a,r,i)=>a+Lit(i),0):total();castle();$('home').className=mt?'math':'';
   $('tn').textContent=(nameOf(player)||'Crumpet')+"'s";$('tk').textContent=mt?'number castle':'spelling castle';$('swap').innerHTML=dragon()+'<span>Switch</span>';$('swap').setAttribute('aria-label','Switch player');
-  $('mine').innerHTML=mt?(S.open?'Lock towers':'Open all'):pen+'My words';$('grade').hidden=!mt;$('pet').innerHTML=dragon()+'<b>Dress up</b>';
+  $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=!mt;$('pet').innerHTML=dragon()+'<b>Dress up</b>';
   document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.id;b.setAttribute('aria-pressed',String(S[k])===b.dataset.v);b.onclick=()=>{S[k]=k==='grade'?+b.dataset.v:b.dataset.v;tone(480,.07,560);local();home()}});
   $('lit').textContent=won()?'You saved the castle! Play any tower again.':Lit(here())===10?`${mt?'Squiggle':'Splodge'} is waiting. Time for a face-off!`:n?`${n} of 50 windows are lit.`:'Help Crumpet light up the castle.';
 }
@@ -507,12 +524,12 @@ function ward(){
 $('pet').onclick=ward;$('wdone').onclick=()=>home();
 $('play').onclick=()=>math()?(S.mi?menter(won()?rand(5):here()):mstory()):S.intro?enter(won()?rand(5):here()):story();
 function who(){hushAll();run++;pane('who');save();
-  $('faces').innerHTML=Object.entries(PLAYERS).map(([k,v])=>{const d=k===player?S:stored(k),n=Object.keys(d.stars||{}).filter(w=>v.set.some(r=>r.w.some(x=>x.w===w))).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0);return `<button data-p="${k}">${dragon(Array.isArray(d.wear)?d.wear:[])}<span></span><small>${nameOf(k)?v.n+', ':''}${n} ${n===1?'window':'windows'} lit</small></button>`}).join('');
+  $('faces').innerHTML=Object.entries(PLAYERS).filter(([k])=>k!=='test'||player==='test').map(([k,v])=>{const d=k===player?S:stored(k),n=Object.keys(d.stars||{}).filter(w=>v.set.some(r=>r.w.some(x=>x.w===w))).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0);return `<button data-p="${k}">${dragon(Array.isArray(d.wear)?d.wear:[])}<span></span><small>${nameOf(k)?v.n+', ':''}${n} ${n===1?'window':'windows'} lit</small></button>`}).join('');
   document.querySelectorAll('#faces button').forEach(b=>b.querySelector('span').textContent=nameOf(b.dataset.p)||PLAYERS[b.dataset.p].n);
   document.querySelectorAll('#faces button').forEach(b=>b.onclick=()=>{tone(520,.1,780);$('who').hidden=true;if(b.dataset.p!==player)setPlayer(b.dataset.p);home()})}
 $('swap').onclick=who;
-$('ren').onclick=()=>{$('nm').hidden=false;$('ren').hidden=true;for(const k in PLAYERS)$('n'+k).value=nameOf(k)};
-$('nsave').onclick=()=>{for(const k in PLAYERS)names[k]=$('n'+k).value.trim().slice(0,14);try{localStorage.setItem('castle-names',JSON.stringify(names))}catch(e){}$('nm').hidden=true;$('ren').hidden=false;$('ren').textContent='Change names';who()};
+$('ren').onclick=()=>{$('nm').hidden=false;$('ren').hidden=true;for(const k of['big','small'])$('n'+k).value=nameOf(k)};
+$('nsave').onclick=()=>{for(const k of['big','small'])names[k]=$('n'+k).value.trim().slice(0,14);try{localStorage.setItem('castle-names',JSON.stringify(names))}catch(e){}$('nm').hidden=true;$('ren').hidden=false;$('ren').textContent='Change names';who()};
 if(names.big||names.small)$('ren').textContent='Change names';
 if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
@@ -968,9 +985,34 @@ $('toMarket').onclick=market;$('toShop').onclick=shopF;$('mdone').onclick=$('ddo
 $('farmb').onclick=()=>{if(anyFun())farmHome();else{tone(220,.2,150);card('Crumpet\'s farm',dragon(),'Light a whole tower and win its first face-off to open the farm. There are games to play, crops to sell and things to build!','Okay',home)}};
 
 /* ---------- words from school ---------- */
-$('mine').onclick=()=>{if(math()){S.open=!S.open;S.ot=Date.now();save();home();return}pane('edit');doors();let d=null;try{d=localStorage.getItem('spell-draft-'+player)}catch(e){}$('mywords').value=d??S.mine.join('\n');$('em').textContent=''};
+$('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=localStorage.getItem('spell-draft-'+player)}catch(e){}$('mywords').value=d??S.mine.join('\n');$('em').textContent=''};
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
-const doors=()=>$('doors').textContent=S.open?'Lock towers again':'Open every tower now';$('doors').onclick=()=>{S.open=!S.open;S.ot=Date.now();save();doors();$('em').textContent=S.open?'Every tower is open.':'Towers open one at a time.'};
+
+/* ---------- grown-ups ---------- */
+const VER=6,WHEN='December 25, 2026',APP=true,NEWS=['This grown-ups area, with updates, starting over and a test player.','Crumpet\'s farm, with crops to sell and three mini games.','The starter words are read by the same voice.','The last tower and Duck dash are quicker.'];
+let gok=0,gsum=0;
+const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
+const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
+function grown(){pane('grown');if(Date.now()-gok<3e5){gmenu();return}gshow('gate');const a=ri(6,9),b=ri(6,9);gsum=a*b;$('gq').textContent=`${a} × ${b} =`;$('gn').value='';$('gn').focus({preventScroll:true})}
+const gtry=()=>{if(+$('gn').value===gsum&&$('gn').value){gok=Date.now();$('gn').blur();gmenu()}else{tone(220,.2,150);grown();$('gmsg').textContent='Not quite. Try this one.'}};
+const stash=p=>PLAYERS[p].key+'-before', who1=p=>nameOf(p)||PLAYERS[p].n, lit=p=>{const d=stored(p);return Object.keys(d.stars||{}).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0)};
+const put1=(p,d)=>{try{localStorage.setItem(PLAYERS[p].key,JSON.stringify(d))}catch(e){}if(p===player){read();if(cloud)save()}};
+function gmenu(note){local();gshow('gmain');$('gnote').textContent=typeof note==='string'?note:'';$('gver').textContent=`Version ${VER}, ${WHEN}`;$('gnews').innerHTML=NEWS.map(()=>'<li></li>').join('');[...$('gnews').children].forEach((e,i)=>e.textContent=NEWS[i]);$('gcheck').hidden=!APP;
+  $('gplay').innerHTML=['big','small'].map(p=>{const u=localStorage.getItem(stash(p));return `<div class="gp"><div><b></b><small>${lit(p)} windows lit</small></div>${u?`<button data-u="${p}">Undo</button>`:''}<button data-r="${p}">Start over</button></div>`}).join('');
+  [...$('gplay').children].forEach((e,i)=>e.querySelector('b').textContent=who1(['big','small'][i]));
+  $('gplay').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const p=b.dataset.r;ask(`Start ${who1(p)} over?`,'This clears lit windows, keys, outfits, crops and coins, in words and numbers. Words you typed in stay. You can undo it here.','Start over',()=>{const d=stored(p);try{localStorage.setItem(stash(p),JSON.stringify(d))}catch(e){}put1(p,{...fresh(),mine:Array.isArray(d.mine)?d.mine:[],mt:+d.mt||0,grade:d.grade===2?2:1,rt:Date.now()});gmenu(`${who1(p)} is back at the beginning.`)})});
+  $('gplay').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=b.dataset.u;ask(`Undo for ${who1(p)}?`,'This brings back everything from just before the last start over. Anything won since then goes away.','Bring it back',()=>{let d=null;try{d=JSON.parse(localStorage.getItem(stash(p)))}catch(e){}if(d){const n=stored(p),mine=(+n.mt||0)>(+d.mt||0)?{mine:n.mine,mt:n.mt}:{};put1(p,{...fresh(),...d,...mine,rt:Date.now()});localStorage.removeItem(stash(p))}gmenu(`${who1(p)}'s castle is back how it was.`)})});
+  $('gopen').textContent=S.open?`Lock towers again for ${who1(player)}`:`Open every tower for ${who1(player)}`}
+$('gopen').onclick=()=>{S.open=!S.open;S.ot=Date.now();save();gmenu(S.open?'Every tower and farm game is open.':'Towers open one at a time.')};
+/* the test player has its own save on this device and never touches the girls' castles */
+const test=lights=>{const stars={},m={};if(lights){BIG.forEach(r=>r.w.forEach(x=>stars[x.w]=1));for(const g of[1,2])for(let i=0;i<5;i++)m[g+'-'+i]=10}try{localStorage.setItem(PLAYERS.test.key,JSON.stringify({...fresh(),stars,m,...(lights?{intro:1,mi:1}:{})}))}catch(e){}setPlayer('test');gok=0;home()};
+$('gnew').onclick=()=>test(false);$('gface').onclick=()=>test(true);$('gok').onclick=gtry;$('gn').onkeydown=e=>{if(e.key==='Enter')gtry()};$('gback').onclick=$('gdone').onclick=()=>{gok=0;home()};$('gup').onclick=()=>{$('gmsg').textContent='';grown()};
+/* newer copy online? */
+async function newer(){if(!APP)return 0;const t=await(await fetch('index.html?now='+Date.now(),{cache:'no-store'})).text();return +(t.match(/const VER=(\d+)/)||[])[1]||0}
+async function update(){$('gcheck').disabled=true;const go=()=>location.reload();try{const g=await navigator.serviceWorker?.getRegistration();if(g){const w=new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,20000)});await g.update();if(g.installing||g.waiting)await w}}catch(e){}go()}
+$('gcheck').onclick=async()=>{$('gnote').textContent='Checking...';try{if(await newer()>VER){$('gnote').textContent='New version found. Getting it now...';update()}else $('gnote').textContent='You have the newest version.'}catch(e){$('gnote').textContent='No internet right now. Try again when you are online.'}};
+const peekNew=async()=>{try{if(await newer()>VER)$('fresh').hidden=false}catch(e){}};$('lit').after($('fresh'));$('fresh').onclick=()=>{$('fresh').textContent='Updating...';update()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)peekNew()});setTimeout(peekNew,2500);
 $('shut').onclick=home;
 $('usew').onclick=()=>{const w=clean($('mywords').value);if(!w.length){$('em').textContent='Type at least one word first.';return}S.mine=w;S.mt=Date.now();try{localStorage.removeItem('spell-draft-'+player)}catch(e){}save();start('mine')};
 addEventListener('keydown',e=>{if($('game').hidden||!$('pop').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(kind==='math')return;if(arcade()){if(/^[a-z]$|^arrow(up|down)$/.test(k)&&!lock){G?.key(k);if(k.length>1)e.preventDefault()}return}
