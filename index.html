@@ -30,46 +30,6 @@ button svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:
 [hidden]{display:none!important}
 main{max-width:640px;margin:auto;padding:16px 16px 28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* the letter castle */
-#home.abc #sky{filter:none}
-#arena.abc{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:24px 14px 26px;background:center/cover no-repeat var(--bgi);touch-action:manipulation}
-#arena.abc>*{position:relative;z-index:1}
-#arena .st>svg,#arena .pad>svg{overflow:visible}
-.pcard{--c:#fff8ea;width:min(46%,250px);aspect-ratio:1;padding:14px;flex:0 1 auto;min-height:0}.pcard img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#arena.abc #ans button{font-size:42px;min-width:84px;height:88px;padding:2px 18px 8px;--c:#fff3e4;color:#3d2352}
-#arena.abc #ans button:nth-child(3n+2){--c:#ffe0ea}#arena.abc #ans button:nth-child(3n){--c:#d9f0e6}
-#arena.abc #ans.pics{gap:14px}#arena.abc #ans.pics button{width:min(44%,190px);height:auto;aspect-ratio:1;padding:12px}#ans.pics img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#arena.abc .marks button{font-size:62px!important;min-width:96px!important;height:104px!important}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:640px}.cards button{--c:#fff3e4;color:#3d2352;font:700 44px/1 Andika,sans-serif;aspect-ratio:.86;min-height:0;padding:0 0 8px}.cards button:nth-child(3n+2){--c:#ffe0ea}.cards button:nth-child(3n){--c:#d9f0e6}.cards .sel{--c:#ffd766!important;transform:translateY(-6px) scale(1.06)}.cards .gone{opacity:0;pointer-events:none;transition:opacity .35s}
-.sent{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 9px;max-width:680px;font:700 34px/1.2 Andika,sans-serif;color:#3d2352}
-.sent button{--c:#fff3e4;color:#3d2352;font:inherit;padding:8px 15px 11px;min-height:62px}.sent .yes{--c:#c5ecb0}
-.sent span,.sent u{background:#fff3e4;padding:9px 13px 12px;clip-path:var(--k2);text-decoration:none}.sent .dot{min-width:44px;text-align:center;font-size:44px;line-height:.9}.sent .dot:empty{display:none}
-.sent.gaps{gap:12px 3px}.gaps button{min-width:46px;min-height:58px;padding:0;--c:#ffd766;font-size:44px;line-height:.6}.gaps button.no{opacity:.3}.gaps button:empty::after{content:"";}
-#arena .glow,.glow{animation:glowy .7s ease-in-out infinite alternate}#arena .L.glow{animation:none}.L.glow>svg{animation:glowy .6s ease-in-out infinite alternate}@keyframes glowy{to{filter:drop-shadow(0 0 14px #ffd23c) brightness(1.12)}}
-.oops{animation:nudge .4s}@keyframes nudge{25%{translate:-7px 0}75%{translate:7px 0}}
-#clue b{color:#c2305f}
-#arena .pad.gone,#arena .st.gone,#arena .bub.gone{opacity:.25;pointer-events:none}
-@media(min-width:700px){#arena.abc #ans button{font-size:62px;min-width:120px;height:124px}.pcard{width:min(48%,340px)}#arena.abc #ans.pics button{width:min(31%,230px)}.cards{grid-template-columns:repeat(5,1fr);gap:16px;max-width:720px}.cards button{font-size:66px}.sent{font-size:46px}.sent button{min-height:82px;padding:10px 20px 14px}.gaps button{min-width:56px}}
-@media(max-height:820px){.pcard{width:min(34%,170px)}#arena.abc #ans button{height:72px;font-size:38px}#arena.abc #ans.pics button{width:min(30%,150px);height:auto}.cards button{font-size:36px}.cards{max-width:420px;gap:9px}#arena.abc{padding:18px 12px 18px;gap:8px}.sent{font-size:29px}.sent button{min-height:52px}}
-#home footer #side{flex-wrap:nowrap}#home footer #side button{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}
-.pals{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:30%;min-height:0;pointer-events:none}.pals>*{height:100%;width:auto;min-width:0;object-fit:contain;animation:floaty2 3s ease-in-out infinite alternate}.pals>*:nth-child(2){animation-delay:-1s}.pals>*:nth-child(3){animation-delay:-2s}@keyframes floaty2{to{translate:0 -7px}}@media(max-height:640px){.pals{display:none}}@media(prefers-reduced-motion:reduce){.pals>*{animation:none}}
-
-#home footer #side{display:grid;grid-template-columns:repeat(3,1fr)}
-.pals>.dr{aspect-ratio:524/588;flex:none}.pals>.doll{aspect-ratio:428/880;flex:none;height:116%}
-@media(orientation:portrait){#arena.abc #ans.pics:has(>:nth-child(4)){max-width:min(100%,520px)}#arena.abc #ans.pics:has(>:nth-child(4)) button{width:min(40%,220px)}}
-@media(max-height:820px) and (orientation:portrait){#arena.abc #ans.pics:has(>:nth-child(4)) button{width:min(38%,150px)}}
-
-.pals{height:clamp(84px,19vh,230px)}
-.pcard{width:min(46%,25vh)!important}#arena.abc #ans.pics button{width:min(31%,19vh)!important}
-@media(orientation:portrait){#arena.abc #ans.pics:has(>:nth-child(4)) button{width:min(40%,20vh)!important}}
-@media(min-width:700px){#home footer #side button{font-size:23px}}@media(min-width:900px) and (orientation:landscape){#home footer #side button{font-size:20px}.pals{height:16vh}}
-#box .row{margin-top:4px}
-@media(max-width:699px){#home footer #side button{font-size:clamp(15px,4.6vw,19px);padding-left:2px;padding-right:2px;min-width:0}}
-@media(max-height:680px){.pcard{width:min(30%,19vh)!important;padding:9px}#arena.abc{gap:5px;padding:14px 10px 14px}#arena.abc #ans button{height:58px;font-size:31px}#arena.abc #ans.pics button{height:auto;width:min(28%,16vh)!important}}
-#brow{grid-template-columns:1fr 1fr}#brow #bgo{grid-column:1/-1}#brow button{min-height:58px}#bplay{--c:#a5dccd}#bplay svg{width:26px;height:26px;margin-left:5px;vertical-align:-5px}
-#brow:has(#bback[hidden]) {grid-template-columns:1fr}
-#home footer #side{width:100%;grid-column:1/-1;gap:10px}
 </style></head><body>
 
 <style>
@@ -100,7 +60,7 @@ main{max-width:640px;margin:auto;padding:16px 16px 28px}
 <main id="home"><img id="sky" alt="" draggable="false">
   <svg id="castle" role="group" aria-label="Castle with five towers"></svg>
   <header><button id="swap"></button><button id="snd"></button><i></i><button id="mine"></button><h1><span id="tn"></span><span id="tk"></span></h1><p id="lit"></p><div class="seg" id="grade"><button data-v="1">Grade 1</button><button data-v="2">Grade 2</button></div></header>
-  <footer><button id="farmb" class="pal" aria-label="Go to the unicorn meadow"></button><button id="pet" class="pal" aria-label="Dress up Crumpet"></button><button id="prb" class="pal" aria-label="Dress up the princess"></button>
+  <footer><button id="farmb" class="pal" aria-label="Go to the unicorn meadow"></button><button id="pet" class="pal" aria-label="Dress up Crumpet"></button><button id="prb" class="pal" aria-label="Dress up the princess"></button><button id="inb" class="pal" aria-label="Go inside the castle"></button>
     <div id="post"><button class="main" id="play">Play</button>
       <div class="seg" id="side"><button data-v="abc">Letters</button><button data-v="words">Words</button><button data-v="math">Numbers</button></div></div></footer>
 </main>
@@ -364,12 +324,91 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 .dr,.doll{overflow:visible}
 </style>
 <main id="farm" hidden><div class="top"><button id="fback">Castle</button><div id="love" aria-label="Unicorn love"></div><div id="purse"></div></div><div id="plot"></div><div class="bot"><div id="basket"></div><div id="stalls"><button id="toPlay"></button><button id="toMarket"></button><button id="toShop"></button><button id="toDress"></button></div></div></main>
+<main id="rooms" hidden><div class="top"><button id="rback">Castle</button><h2 id="rname"></h2><div id="rcoins"></div></div><div id="rm"></div><div id="rpan"></div></main>
 <main id="dress" hidden><img class="scene" id="droom" alt="" draggable="false"><div class="top"><button id="dback">Done</button><div id="dc"></div></div><div id="dollbox"></div><p id="dsay" aria-live="polite"></p><div id="closet"><div id="tabs"><button data-t="gown">Dresses</button><button data-t="head">Crowns</button><button data-t="doll">Princess</button></div><div id="rack"></div></div></main>
 <main id="fun" hidden><div class="top"><button id="fquit"><span></span>Castle</button><div id="fgoal"><div id="goal" aria-live="polite"></div><div id="bar2"><div id="fill"></div></div></div></div><div id="field"></div></main>
 <style>#gup{margin-top:16px;font-size:19px}#gsum{display:flex;align-items:center;justify-content:center;gap:14px;font:700 32px/1 Andika,sans-serif}#gn{width:110px;font:700 32px/1 Andika,sans-serif;text-align:center;padding:10px;border:0;border-bottom:4px solid var(--teal);background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
 #grown h3{font:400 25px/1.1 "Londrina Solid",sans-serif;margin:20px 0 6px;padding-top:14px;border-top:3px dotted #d9b98a}#gplay+h3,#gask h3{margin-top:14px}#gask h3{border:0;font-size:30px}#grown p{margin:4px 0 10px}#gnote:empty,#gmsg:empty{display:none}#gnote{color:#1d7268;font-weight:700}
 .gp{display:flex;align-items:center;gap:9px;padding:6px 0;text-align:left}.gp div{flex:1;min-width:0}.gp b{display:block;font:400 23px/1.1 "Londrina Solid",sans-serif}.gp small{font-size:15px}#pop .gp button{font-size:18px;min-height:46px;padding:4px 13px}.gp [data-u]{--c:#8cc2b0}
-#gnews{text-align:left;margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.45}#gdone{display:block;width:100%;margin-top:18px}#fresh{position:relative;z-index:4;grid-column:1/-1;justify-self:center;margin:4px 0 -60px;--c:#8cc2b0;font-size:20px;white-space:nowrap}#fresh:not([hidden]){display:block}#ren+#nm+#gup{margin-left:12px}</style>
+#gnews{text-align:left;margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.45}#gdone{display:block;width:100%;margin-top:18px}#fresh{position:relative;z-index:4;grid-column:1/-1;justify-self:center;margin:4px 0 -60px;--c:#8cc2b0;font-size:20px;white-space:nowrap}#fresh:not([hidden]){display:block}#ren+#nm+#gup{margin-left:12px}
+/* the letter castle */
+#home.abc #sky{filter:none}
+#arena.abc{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:24px 14px 26px;background:center/cover no-repeat var(--bgi);touch-action:manipulation}
+#arena.abc>*{position:relative;z-index:1}
+#arena .st>svg,#arena .pad>svg{overflow:visible}
+.pcard{--c:#fff8ea;width:min(46%,250px);aspect-ratio:1;padding:14px;flex:0 1 auto;min-height:0}.pcard img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#arena.abc #ans button{font-size:42px;min-width:84px;height:88px;padding:2px 18px 8px;--c:#fff3e4;color:#3d2352}
+#arena.abc #ans button:nth-child(3n+2){--c:#ffe0ea}#arena.abc #ans button:nth-child(3n){--c:#d9f0e6}
+#arena.abc #ans.pics{gap:14px}#arena.abc #ans.pics button{width:min(44%,190px);height:auto;aspect-ratio:1;padding:12px}#ans.pics img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#arena.abc .marks button{font-size:62px!important;min-width:96px!important;height:104px!important}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:640px}.cards button{--c:#fff3e4;color:#3d2352;font:700 44px/1 Andika,sans-serif;aspect-ratio:.86;min-height:0;padding:0 0 8px}.cards button:nth-child(3n+2){--c:#ffe0ea}.cards button:nth-child(3n){--c:#d9f0e6}.cards .sel{--c:#ffd766!important;transform:translateY(-6px) scale(1.06)}.cards .gone{opacity:0;pointer-events:none;transition:opacity .35s}
+.sent{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 9px;max-width:680px;font:700 34px/1.2 Andika,sans-serif;color:#3d2352}
+.sent button{--c:#fff3e4;color:#3d2352;font:inherit;padding:8px 15px 11px;min-height:62px}.sent .yes{--c:#c5ecb0}
+.sent span,.sent u{background:#fff3e4;padding:9px 13px 12px;clip-path:var(--k2);text-decoration:none}.sent .dot{min-width:44px;text-align:center;font-size:44px;line-height:.9}.sent .dot:empty{display:none}
+.sent.gaps{gap:12px 3px}.gaps button{min-width:46px;min-height:58px;padding:0;--c:#ffd766;font-size:44px;line-height:.6}.gaps button.no{opacity:.3}.gaps button:empty::after{content:"";}
+#arena .glow,.glow{animation:glowy .7s ease-in-out infinite alternate}#arena .L.glow{animation:none}.L.glow>svg{animation:glowy .6s ease-in-out infinite alternate}@keyframes glowy{to{filter:drop-shadow(0 0 14px #ffd23c) brightness(1.12)}}
+.oops{animation:nudge .4s}@keyframes nudge{25%{translate:-7px 0}75%{translate:7px 0}}
+#clue b{color:#c2305f}
+#arena .pad.gone,#arena .st.gone,#arena .bub.gone{opacity:.25;pointer-events:none}
+@media(min-width:700px){#arena.abc #ans button{font-size:62px;min-width:120px;height:124px}.pcard{width:min(48%,340px)}#arena.abc #ans.pics button{width:min(31%,230px)}.cards{grid-template-columns:repeat(5,1fr);gap:16px;max-width:720px}.cards button{font-size:66px}.sent{font-size:46px}.sent button{min-height:82px;padding:10px 20px 14px}.gaps button{min-width:56px}}
+@media(max-height:820px){.pcard{width:min(34%,170px)}#arena.abc #ans button{height:72px;font-size:38px}#arena.abc #ans.pics button{width:min(30%,150px);height:auto}.cards button{font-size:36px}.cards{max-width:420px;gap:9px}#arena.abc{padding:18px 12px 18px;gap:8px}.sent{font-size:29px}.sent button{min-height:52px}}
+#home footer #side{flex-wrap:nowrap}#home footer #side button{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}
+.pals{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:30%;min-height:0;pointer-events:none}.pals>*{height:100%;width:auto;min-width:0;object-fit:contain;animation:floaty2 3s ease-in-out infinite alternate}.pals>*:nth-child(2){animation-delay:-1s}.pals>*:nth-child(3){animation-delay:-2s}@keyframes floaty2{to{translate:0 -7px}}@media(max-height:640px){.pals{display:none}}@media(prefers-reduced-motion:reduce){.pals>*{animation:none}}
+
+#home footer #side{display:grid;grid-template-columns:repeat(3,1fr)}
+.pals>.dr{aspect-ratio:524/588;flex:none}.pals>.doll{aspect-ratio:428/880;flex:none;height:116%}
+@media(orientation:portrait){#arena.abc #ans.pics:has(>:nth-child(4)){max-width:min(100%,520px)}#arena.abc #ans.pics:has(>:nth-child(4)) button{width:min(40%,220px)}}
+@media(max-height:820px) and (orientation:portrait){#arena.abc #ans.pics:has(>:nth-child(4)) button{width:min(38%,150px)}}
+
+.pals{height:clamp(84px,19vh,230px)}
+.pcard{width:min(46%,25vh)!important}#arena.abc #ans.pics button{width:min(31%,19vh)!important}
+@media(orientation:portrait){#arena.abc #ans.pics:has(>:nth-child(4)) button{width:min(40%,20vh)!important}}
+@media(min-width:700px){#home footer #side button{font-size:23px}}@media(min-width:900px) and (orientation:landscape){#home footer #side button{font-size:20px}.pals{height:16vh}}
+#box .row{margin-top:4px}
+@media(max-width:699px){#home footer #side button{font-size:clamp(15px,4.6vw,19px);padding-left:2px;padding-right:2px;min-width:0}}
+@media(max-height:680px){.pcard{width:min(30%,19vh)!important;padding:9px}#arena.abc{gap:5px;padding:14px 10px 14px}#arena.abc #ans button{height:58px;font-size:31px}#arena.abc #ans.pics button{height:auto;width:min(28%,16vh)!important}}
+#brow{grid-template-columns:1fr 1fr}#brow #bgo{grid-column:1/-1}#brow button{min-height:58px}#bplay{--c:#a5dccd}#bplay svg{width:26px;height:26px;margin-left:5px;vertical-align:-5px}
+#brow:has(#bback[hidden]) {grid-template-columns:1fr}
+#home footer #side{width:100%;grid-column:1/-1;gap:10px}
+
+/* the vault's combination lock */
+#vault .abring,#vault .knob{transform-origin:100px 100px;transition:transform .72s cubic-bezier(.2,.7,.25,1.06)}
+#vault .bolt{transition:transform .25s cubic-bezier(.5,0,.6,1.4)}#vault .bolt.back{transform:translateY(17px)}
+#vault .rays{transform-origin:100px 100px;animation:raysp 14s linear infinite;opacity:.8}@keyframes raysp{to{transform:rotate(360deg)}}
+#vault.oops{animation:nudge .35s}
+
+/* inside the castle */
+#rooms{max-width:none;height:100dvh;padding:0;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#5d3f8c,#8a62b0);overflow:hidden}
+#rooms .top{width:100%}#rname{margin:0;font-size:clamp(26px,5vw,40px);color:#fff3e4}#rcoins{display:flex;align-items:center;gap:6px;font:400 24px/1 "Londrina Solid",sans-serif;color:#fff3e4;min-width:74px;justify-content:flex-end}#rcoins svg{width:28px;height:28px}
+#rm{position:relative;width:min(100vw,calc(100dvh - 262px));aspect-ratio:1;flex:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;clip-path:polygon(0 .6%,24% 0,50% .7%,76% .1%,100% .6%,99.6% 50%,100% 99.5%,70% 100%,42% 99.4%,18% 100%,0 99.4%,.5% 48%)}
+#rm .wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#rm.dirty .wall{filter:saturate(.75) brightness(.82)}#rm .wall{transition:filter 1s}
+#rm canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;transition:opacity .9s}#rm canvas.fade{opacity:0}
+.web{position:absolute;z-index:7;pointer-events:none;transition:opacity .4s,transform .5s}.web img{width:100%;display:block;filter:drop-shadow(0 2px 2px #2a144055)}.web.flip img{transform:scaleX(-1)}.web.shk{animation:nudge .22s}.web.off{opacity:0;transform:translateY(40%) scale(.6) rotate(12deg)}
+.bun{position:absolute;width:16%;z-index:6;pointer-events:none;transition:left .9s ease-in .35s,opacity .3s 1.1s}.bun img{width:100%;display:block}.bun>div{animation:hopp 1.6s infinite}.bun.runl{left:-22%!important;opacity:0}.bun.runr{left:108%!important;opacity:0}.bun.runl>div,.bun.runr>div{animation:hopp .3s infinite}
+#duster{position:absolute;width:20%;z-index:9;pointer-events:none;transform:translate(-62%,-24%)}#duster img{width:100%;display:block;transform:scaleX(-1);filter:drop-shadow(0 6px 5px #2a144066)}
+.puff{position:absolute;z-index:8;width:7%;aspect-ratio:1;border-radius:50%;background:#e8ddd0;pointer-events:none;animation:puffy .6s ease-out forwards}@keyframes puffy{from{opacity:.7;transform:scale(.4)}to{opacity:0;transform:translateY(-60%) scale(1.5)}}
+.spid{position:absolute;width:7%;z-index:8;pointer-events:none}.spid img{width:100%}
+#rm button{all:unset;box-sizing:border-box;position:absolute;cursor:pointer}#rm button:focus-visible{outline:3px solid #ffd766}
+#rm .furn img{width:100%;display:block;filter:drop-shadow(0 5px 4px #2a144044);pointer-events:none}#rm .furn.drop{animation:dropin .55s cubic-bezier(.3,1.5,.6,1)}@keyframes dropin{from{transform:translateY(-60px) scale(.7);opacity:0}}#rm .pickd img{filter:drop-shadow(0 0 12px #ffd23c) brightness(1.06)}
+#rm .spotb{width:13%;transform:translate(-50%,-50%);z-index:300}#rm .spotb img{width:100%;display:block;animation:twk 1s ease-in-out infinite alternate;filter:drop-shadow(0 3px 5px #2a144088)}@keyframes twk{to{transform:scale(1.16) rotate(8deg)}}
+.guest{position:absolute;touch-action:none;cursor:grab}.guest img,.guest svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}.guest>div{transform-origin:50% 100%}.guest.up{filter:drop-shadow(0 14px 8px #2a144055);z-index:280!important}
+.guest .hopp,.guest .land{animation:hopp .5s}.guest .jump{animation:jump .7s}.guest .spin{animation:spinn .8s;transform-origin:50% 55%}
+#rm .says{position:absolute;z-index:400}
+#rpan{flex:1;width:100%;max-width:820px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}#rpan p{margin:0;font:700 clamp(16px,3.4vw,23px)/1.25 Andika,sans-serif;color:#fff3e4;text-align:center}
+#rpan>div:not(#dbar){display:flex;justify-content:center;gap:9px;width:100%}#rpan.doors>div button{flex:1 1 0;min-width:0;max-width:150px;padding:6px 6px 8px;font-size:clamp(14px,2.7vw,20px);display:flex;flex-direction:column;gap:4px;align-items:center;--c:#fff3e4;color:#3d2352}#rpan.doors .on{--c:#ffd766}#rpan.doors .lk{--c:#c9b7dd}
+#rpan.doors i{display:grid;place-items:center;width:100%;aspect-ratio:1.25;max-height:11vh;background:center/cover;border-radius:3px;overflow:hidden}#rpan.doors .lk i{filter:grayscale(.6) brightness(.75)}#rpan.doors .new i{background-blend-mode:multiply;background-color:#a89a90}#rpan.doors i>*{height:62%;width:auto;max-width:80%}#rpan.doors .new{animation:breathe2 1.2s ease-in-out infinite alternate}@keyframes breathe2{to{transform:scale(1.05)}}
+#rpan.styles>div button{flex:1 1 0;min-width:0;max-width:190px;height:clamp(104px,15vh,168px);padding:8px 8px 6px;--c:#fff3e4;color:#3d2352;display:flex;flex-direction:column;align-items:center;gap:3px}#rpan.styles img{flex:1;min-height:0;width:100%;object-fit:contain}#rpan.styles b{display:flex;align-items:center;gap:4px;font-weight:400;font-size:20px}#rpan.styles b svg{width:21px;height:21px}#rpan.styles .on{--c:#ffd766}#rpan.styles .lk{--c:#e2d6e6}#rpan.styles .lk img{opacity:.55}#rok{min-height:46px;padding:2px 34px 6px;font-size:23px}
+#dbar{width:min(86%,520px);height:26px;background:#3f2769;clip-path:var(--k1);padding:5px}#dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2849e,#fbe08a,#a9d8a0,#8fc7e8);transition:width .25s}
+@media(min-width:900px) and (orientation:landscape){#rooms:not([hidden]){display:grid;grid-template:auto 1fr/auto minmax(330px,1fr);align-items:center;justify-items:center}#rooms .top{grid-column:1/3}#rm{width:min(calc(100dvh - 74px),62vw);margin-left:10px}#rpan.doors>div{flex-wrap:wrap}#rpan.doors>div button{flex:0 0 30%}#rpan.styles>div{flex-direction:row}}
+/* the way in, from the hill */
+#inb b{background-color:#f3c77a}#home footer{grid-template-columns:repeat(4,1fr)}.pal i{height:min(15vh,22vw)}#inb.new i{animation:breathe2 .8s ease-in-out infinite alternate}
+@media(max-width:480px){.pal{font-size:17px}.pal b,#pet b{padding:5px 9px 7px}}
+@media(min-width:900px) and (orientation:landscape){#home footer{grid-template-columns:.9fr .9fr 2.4fr .8fr .8fr}#inb{grid-column:5;grid-row:1}}
+.earn{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:400 24px/1 "Londrina Solid",sans-serif;color:#8a5a1c;margin:6px 0 0}.earn svg{width:26px;height:26px}
+#rm button::before,#rm button::after{content:none!important}#rm button{background:none!important;filter:none!important}
+#home>footer{grid-template-columns:repeat(4,1fr)}
+@media(min-width:900px) and (orientation:landscape){#home>footer{grid-template-columns:.9fr .9fr 2.4fr .8fr .8fr}}
+</style>
 <button id="fresh" hidden>Tap to update</button>
 <section id="pop" hidden>
   <div id="play4" hidden><h2>Games</h2><div id="games"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="pdone">Done</button></div></div>
@@ -629,9 +668,9 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!
 const pane=id=>{for(const k of['grown','play4','box','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
 const pen='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-5L16 4.500l3.500 3.500L9 18.500z"/><path d="M13.500 7l3.500 3.500"/></svg>';
 function home(){
-  dressed=false;for(const k of['game','farm','fun','dress'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=mt?ROOMS.reduce((a,r,i)=>a+Lit(i),0):total();$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].textContent=abc()?'First letters':'Grade 1';gb[1].textContent=abc()?'Word detective':'Grade 2';
+  dressed=false;for(const k of['game','farm','fun','dress','rooms'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=mt?ROOMS.reduce((a,r,i)=>a+Lit(i),0):total();$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].textContent=abc()?'First letters':'Grade 1';gb[1].textContent=abc()?'Word detective':'Grade 2';
   $('tn').textContent=(nameOf(player)||'Crumpet')+"'s";$('tk').textContent=abc()?'letter castle':mt?'number castle':'spelling castle';$('swap').innerHTML=pic('heart')+'<span>Switch</span>';$('swap').setAttribute('aria-label','Switch player');
-  $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=!mt;$('pet').innerHTML=`<i>${dragon()}</i><b>Crumpet</b>`;$('farmb').innerHTML=`<i>${img(farm().love>=LOVE[1]?'un_wing':'un')}</i><b>Meadow</b>`;$('prb').innerHTML=`<i>${doll()}</i><b>Princess</b>`;
+  $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=!mt;$('pet').innerHTML=`<i>${dragon()}</i><b>Crumpet</b>`;$('farmb').innerHTML=`<i>${img(farm().love>=LOVE[1]?'un_wing':'un')}</i><b>Meadow</b>`;$('prb').innerHTML=`<i>${doll()}</i><b>Princess</b>`;$('inb').innerHTML=`<i>${img('door')}</i><b>Inside</b>`;$('inb').classList.toggle('new',roomNew());
   document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.id;const kk=k==='grade'&&abc()?'al':k;b.setAttribute('aria-pressed',String(S[kk])===b.dataset.v);b.onclick=()=>{S[kk]=k==='grade'?+b.dataset.v:b.dataset.v;tone(480,.07,560);local();home()}});
   $('lit').textContent=won()?'You saved the castle! Play any tower again.':Lit(here())===10?`${foeName()} is waiting. Time for a face-off!`:n?`${n} of 50 windows are lit.`:'Help Crumpet light up the castle.';
   castle();music('castle');
@@ -718,7 +757,7 @@ async function win(){
   const id=run,good=()=>[...cur.w].map(()=>'good'),star=misses<=(arcade()?1:0)&&!peeked;lock=true;slots(good());if(star)S.stars[cur.w]=1;else S.miss[cur.w]=(S.miss[cur.w]||0)+1;save();clue(true);
   await wait(calm?200:420);if(id!==run)return;mood('eat');
   if(!calm)for(const x of [...document.querySelectorAll('#slots button')]){if(id!==run)return;x.classList.add('ate');tone(190,.07,120,0,'square',.06);await wait(100)}
-  if(id!==run)return;await wait(200);if(id!==run)return;slots(good());mood('yum');[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08,'triangle',.07));confetti();wordOnly();
+  if(id!==run)return;await wait(200);if(id!==run)return;slots(good());mood('yum');[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08,'triangle',.07));confetti();wordOnly();if(kind==='vault'){await wait(1000);if(id!==run)return}
   const last=star||cur.again||kind==='boss';if(last){results.push([cur.w,star?1:0]);done++}else queue.push({...cur,again:true});
   if(kind==='boss'){say(['A lantern is free!','Two lanterns back!','Three! Dr. Inkorekt is wobbling.','One more to go!','You did it!'][done-1]);$('dots').children[done-1]?.classList.add('on');await wait(2500);if(id!==run)return;queue.length?word():finish();return}
   say(!last?'You worked it out! It will come back once more.':star?['A window lights up!','Yum! You did it all by yourself.','Crunchy and correct!','Scrumptious spelling!'][rand(4)]:'You worked it out!');
@@ -801,12 +840,17 @@ const PLAY={
  },
  vault(A,id){
   A.style.background='';A.innerHTML=''+SCENE.vault(A)+'<div id="vault"></div><div id="keys">'+ROWS+'</div>';
-  const v=$('vault'),n=cur.w.length,gem=['#f2608c','#2fb39d','#9a6be0','#4a9de0'];
-  const paint=()=>v.innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="#ffe27a"/><image href="${A_('giftopen')}" x="45" y="45" width="110" height="110"/><g class="door"><image href="${A_('dial')}" width="200" height="200"/>${[...cur.w].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return `<circle cx="${100+48*Math.cos(a)}" cy="${100+48*Math.sin(a)}" r="${n>8?7:8.5}" fill="${i<pos?gem[i%4]:'#d9c7b4'}" stroke="#fff" stroke-width="2"/>`}).join('')}<image href="${A_('star')}" x="74" y="74" width="52" height="52" transform="rotate(${pos*72} 100 100)"/></g></svg>`;
-  paint();const tap=l=>{const ok=hit(l);if(ok)paint();else if(ok===false){v.classList.remove('oops');void v.offsetWidth}};
+  /* a combination lock: every right letter spins the ring round to that letter, and one gold bolt slides back */
+  const v=$('vault'),n=cur.w.length,AB='abcdefghijklmnopqrstuvwxyz',st=360/26;let turn=0,dir=1;
+  v.innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="74" fill="#ffe27a"/><g class="rays">${each(12,i=>`<path d="M100 100L92 22h16z" fill="#fff6cf" transform="rotate(${i*30} 100 100)"/>`)}</g><image href="${A_('giftopen')}" x="45" y="45" width="110" height="110"/><g class="door">${each(n,i=>`<g transform="rotate(${360/n*i+180/n} 100 100)"><rect class="bolt" x="92" y="-9" width="16" height="22" rx="4" fill="#e0a93b" stroke="#8a5a1c" stroke-width="2"/></g>`)}<image href="${A_('dial')}" width="200" height="200"/>
+   <g class="abring">${[...AB].map((l,i)=>`<g transform="rotate(${i*st} 100 100)"><path d="M100 43v4" stroke="#b9791a" stroke-width="1.500"/><text x="100" y="59" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" style="font:700 13px Andika,sans-serif" fill="#3d2352">${l}</text></g>`).join('')}</g>
+   <path d="M100 49L92 35h16z" fill="#c2305f" stroke="#fff" stroke-width="1.500"/><g class="knob"><circle cx="100" cy="100" r="33" fill="#e0a93b" stroke="#b9791a" stroke-width="2"/>${each(20,i=>`<path d="M100 68v5" stroke="#8a5a1c" stroke-width="2" transform="rotate(${i*18} 100 100)"/>`)}<image href="${A_('star')}" x="74" y="73" width="52" height="52"/></g></g></svg>`;
+  const ring=v.querySelector('.abring'),knob=v.querySelector('.knob'),bolts=v.querySelectorAll('.bolt'),click_=(k,t)=>tone(1500,.02,900,t,'square',.03);
+  const spin=l=>{const want=-AB.indexOf(l)*st,now=((turn-want)%360+360)%360;turn+=dir>0?360-now+(360-now<120?360:0):-now-(now<120?360:0);dir=-dir;ring.style.transform=`rotate(${turn}deg)`;knob.style.transform=`rotate(${turn*1.500}deg)`;for(let k=0;k<11;k++)click_(k,.62*(1-Math.sqrt(1-k/11)));tone(150,.12,90,.66,'square',.09);const b=bolts[pos-1];if(b)setTimeout(()=>b.classList.add('back'),calm?0:600)};
+  const tap=l=>{const ok=hit(l);if(ok)spin(l);else if(ok===false){v.classList.remove('oops');void v.offsetWidth;v.classList.add('oops')}};
   A.querySelectorAll('#keys button').forEach(b=>press(b,()=>tap(b.dataset.l)));
-  lock=true;const w=document.createElement('p');w.textContent=cur.w;v.append(w);say('Look carefully and remember...');setTimeout(()=>{if(id!==run)return;w.remove();lock=false;say('Now crack the lock!')},2600+cur.w.length*130);
-  return{key:tap,end(){v.classList.add('open');tone(120,.5,300,0,'sawtooth',.06)}};
+  lock=true;const w=document.createElement('p');w.textContent=cur.w;v.append(w);say('Look carefully and remember...');setTimeout(()=>{if(id!==run)return;w.remove();lock=false;say('Now spin the lock!')},2600+cur.w.length*130);
+  return{key:tap,end(){const g=()=>{if(id!==run)return;v.classList.add('open');tone(120,.5,300,0,'sawtooth',.06);[784,988,1175,1568].forEach((f,i)=>tone(f,.2,f,.25+i*.07,'sine',.07));confettiAt(v,30)};knob.style.transform=`rotate(${turn*1.500+(dir>0?540:-540)}deg)`;for(let k=0;k<8;k++)click_(k,k*.055);setTimeout(g,calm?0:620)}};
  },
  storm(A,id){
   A.innerHTML=''+SCENE.storm(A)+'';
@@ -842,7 +886,7 @@ function finish(){
   say2(boss?(won()?'saved':'key'):full&&!S.keys[room]?'tower':'round');gifted();
 }
 /* every finished round and every key earns a present */
-function gifted(){const next=after,label=$('more').textContent;$('more').textContent='Open your present!';$('got').insertAdjacentHTML('beforeend',img('gift','jig'));const last_=next===home||label==='Hooray!';after=()=>present(()=>{after=next;next();if(label==='Keep going'&&!$('card').hidden&&$('cgo').textContent==='Go!')$('cgo').click()},last_?'':label);$('more').focus({preventScroll:true})}
+function gifted(){const big=kind==='math'?mboss:kind==='boss',pay_=big?40:15,nk=keysWon();farm().c+=pay_;farmSave();$('ep').insertAdjacentHTML('beforeend',`<br><span class="earn">${coin}+${pay_} coins</span>`);if(big&&!S.open&&ROOMS_IN.some(q=>q.need===nk))$('ep').insertAdjacentHTML('beforeend','<br>A new room is open inside the castle!');const next=after,label=$('more').textContent;$('more').textContent='Open your present!';$('got').insertAdjacentHTML('beforeend',img('gift','jig'));const last_=next===home||label==='Hooray!';after=()=>present(()=>{after=next;next();if(label==='Keep going'&&!$('card').hidden&&$('cgo').textContent==='Go!')$('cgo').click()},last_?'':label);$('more').focus({preventScroll:true})}
 $('more').onclick=()=>{$('fun').hidden=true;after()};$('back').onclick=()=>{$('fun').hidden=true;present(home,'')};
 
 /* ================= the numbers wing: BC grade 1 and grade 2 ================= */
@@ -1356,6 +1400,81 @@ function arcadeF(){const f=farm();pane('play4');$('games').innerHTML=Object.entr
     card(k==='match'?`Harvest match, level ${f.lv||1}`:FUN[k].n,k==='match'?HOWTO:k==='race'?img('duckrace'):k==='ride'?img('un_run1'):dragon(),FUN[k].d,S.open?'Play':'Use 1 ticket',()=>{if(!S.open){f.t--;farmSave()}fun(k)})})}
 $('toMarket').onclick=market;$('toShop').onclick=shopF;$('toPlay').onclick=arcadeF;$('toDress').onclick=()=>dressUp(farmHome);$('mdone').onclick=$('ddone').onclick=$('pdone').onclick=()=>farmHome();$('fback').onclick=()=>home();$('farmb').onclick=farmHome;
 
+/* ---------- inside the castle: clean a dusty room, then make it lovely ---------- */
+/* each spot: [x, y, width, height for its width, kind] in percent of the room; y is the bottom, or the top for things that hang */
+const ROOMS_IN=[
+ {k:'hall',n:'Great hall',need:0,s:[[50,0,27,1.4,'t'],[25,87,40,.65],[53,81,13,2.67],[47,99,52,.48,'r']]},
+ {k:'kitchen',n:'Kitchen',need:1,s:[[18,20,29,.8,'t'],[20,86,28,1.33],[84,85,27,1.61],[53,97,35,.97]]},
+ {k:'bedroom',n:'Bedroom',need:2,s:[[27,93,49,1.15],[87,89,25,1.49],[63,90,23,1.3],[80,99,23,.9]]},
+ {k:'library',n:'Library',need:3,s:[[19,88,33,1.25],[76,93,30,1.08],[50,91,17,1.41],[93,87,13,1.51]]},
+ {k:'throne',n:'Ballroom',need:5,s:[[50,87,25,1.65],[81,95,36,1.22],[50,0,24,1.34,'t'],[14,94,24,1.3]]}];
+const PRICE=[20,30,40], keysWon=()=>Object.keys(S.keys).length+Object.keys(S.mk).length, roomOpen=r=>S.open||keysWon()>=r.need;
+const rmOf=k=>{const f=farm();if(!f.rm||typeof f.rm!=='object')f.rm={};const r=f.rm[k]=f.rm[k]&&typeof f.rm[k]==='object'?f.rm[k]:{};if(!Array.isArray(r.f)||r.f.length!==4)r.f=[-1,-1,-1,-1];if(!Array.isArray(r.o))r.o=[];if(!r.p||typeof r.p!=='object')r.p={};return r};
+const roomFull=r=>rmOf(r.k).f.every(x=>x>=0), roomNew=()=>ROOMS_IN.some(r=>roomOpen(r)&&!rmOf(r.k).c);
+let inRoom=0,spot=-1,rid=0;
+function goIn(i){
+  const pick_=ROOMS_IN.findIndex(r=>roomOpen(r)&&!roomFull(r));inRoom=i??(pick_<0?inRoom:pick_);spot=-1;run++;fid++;const id=++rid;hushAll();dressed=false;for(const s of['home','game','fun','dress','farm'])$(s).hidden=true;pane('');$('rooms').hidden=false;music('castle');
+  const r=ROOMS_IN[inRoom],d=rmOf(r.k),R=$('rm');$('rname').textContent=r.n;purse2();
+  R.className='';R.innerHTML=`<img class="wall" src="${A_('rm_'+r.k)}" alt="" draggable="false">`;
+  if(!d.c){dusty(r,d,R,id);return}
+  furnish(r,d,R);people(r,d,R);panel(r,d);
+}
+const purse2=()=>{$('rcoins').innerHTML=coin+farm().c};
+const spotAt=(e,s)=>{const[x,y,w,h,t]=s;e.style.cssText+=`left:${x-w/2}%;width:${w}%;${t==='t'?`top:${y}%`:`bottom:${100-y}%`};z-index:${t==='r'?2:t==='t'?4:10+Math.round(y)}`};
+function furnish(r,d,R,fresh_=-1){
+  R.querySelectorAll('.furn,.spotb').forEach(e=>e.remove());
+  r.s.forEach((s,i)=>{const v=d.f[i];if(v>=0){const e=document.createElement('button');e.className='furn'+(i===fresh_?' drop':'')+(i===spot?' pickd':'');e.innerHTML=img(`f_${r.k}${i}${v}`);e.setAttribute('aria-label','Change this');spotAt(e,s);R.append(e);e.onclick=()=>choose(r,d,R,i)}
+    else{const e=document.createElement('button');e.className='spotb'+(i===spot?' pickd':'');e.innerHTML=img('star');e.setAttribute('aria-label','Choose something for this spot');const h=s[2]*s[3];e.style.cssText=`left:${s[0]}%;top:${s[4]==='t'?s[1]+h*.5:s[1]-h*.5}%`;R.append(e);e.onclick=()=>choose(r,d,R,i)}});
+}
+/* who has come to visit: tap for a giggle, drag anywhere */
+function people(r,d,R){
+  R.querySelectorAll('.guest').forEach(e=>e.remove());const f=farm(),L=[['un',18,.83],['crumpet',14.5,1.1],['princess',11,2],...f.pets.slice(-3).map(k=>[k,9.5,1])];
+  L.forEach(([k,w,h],i)=>{const e=document.createElement('div'),q=d.p[k]||[[36,99],[52,100],[63,99],[7,100],[94,100],[22,100]][i];e.className='guest';e.innerHTML=`<div>${spr(k)}</div>`;let x=q[0],y=q[1];const at=()=>{e.style.cssText=`width:${w}%;left:${x-w/2}%;bottom:${100-y}%;z-index:${11+Math.round(y)}`};at();R.append(e);
+    e.onpointerdown=v=>{v.preventDefault();const b=R.getBoundingClientRect(),sx=v.clientX,sy=v.clientY,ox=x,oy=y;let far=false;try{e.setPointerCapture(v.pointerId)}catch(z){}
+      e.onpointermove=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!far&&Math.hypot(dx,dy)<9)return;if(!far){far=true;e.classList.add('up');tone(420,.08,620,0,'sine',.06)}x=Math.max(5,Math.min(95,ox+dx/b.width*100));y=Math.max(48,Math.min(100,oy+dy/b.height*100));at();e.classList.add('up')};
+      e.onpointerup=e.onpointercancel=()=>{e.onpointermove=e.onpointerup=e.onpointercancel=null;const t=e.firstChild;t.className='';void t.offsetWidth;if(far){at();e.classList.remove('up');t.className='land';tone(300,.1,190,0,'sine',.08);d.p[k]=[Math.round(x),Math.round(y)];farmSave()}else{t.className=one(['jump','spin','hopp']);const n=380+i*60;tune([n,n*1.250,n*1.500],.09);say3(e,k==='un'?'Neigh!':k==='crumpet'?one(['I love it here!','So shiny!','Rawr!']):k==='princess'?one(['Welcome home!','How lovely!','Shall we dance?']):one(CHAT))}}}});
+}
+const say3=(e,t)=>{const R=$('rm');R.querySelector('.says')?.remove();const p=document.createElement('p');p.className='says';p.textContent=t;R.append(p);const a=e.getBoundingClientRect(),b=R.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(4,Math.min(b.width-w-4,a.left-b.left+a.width/2-w/2))+'px';p.style.top=Math.max(4,a.top-b.top-p.offsetHeight-4)+'px';setTimeout(()=>p.remove(),1600)};
+/* the strip of doors */
+function panel(r,d){
+  const P=$('rpan'),left=d.f.filter(x=>x<0).length;P.className='doors';P.innerHTML=`<p>${left?left===4?'Tap a gold star to decorate!':`${left} gold ${left===1?'star':'stars'} left in this room.`:'All done! Tap anything to change it, or drag your friends around.'}</p><div>${ROOMS_IN.map((q,i)=>{const o=roomOpen(q),e=rmOf(q.k);return `<button data-i="${i}" class="${i===inRoom?'on':''}${o?'':' lk'}${o&&!e.c?' new':''}"><i style="background-image:url(${A_('rm_'+q.k)})">${o?e.c?roomFull(q)?img('star'):'':img('web1'):'<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="#6b4a9a" stroke="#fff3e4" stroke-width="3"/><path d="M19 24v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#ffd166" stroke-width="3.500"/><rect x="15" y="23" width="20" height="14" rx="2" fill="#ffd166"/></svg>'}</i>${q.n}</button>`}).join('')}</div>`;
+  P.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=ROOMS_IN[i],n=q.need-keysWon();if(!roomOpen(q)){tone(220,.2,150);P.querySelector('p').textContent=`Win ${n} more ${n===1?'key':'keys'} to open the ${q.n.toLowerCase()}.`;seq(['r_lock']);return}if(i!==inRoom){tone(520,.1,780);goIn(i)}});
+}
+function choose(r,d,R,i){
+  spot=i;tone(620,.08,820,0,'sine',.08);furnish(r,d,R);const P=$('rpan'),f=farm();P.className='styles';
+  P.innerHTML=`<p>Which one do you like?</p><div>${[0,1,2].map(v=>{const own=d.o.includes(i+''+v),free=own||f.rm.gift===undefined,c=PRICE[v];return `<button data-v="${v}" class="${d.f[i]===v?'on':''}${!free&&f.c<c?' lk':''}">${img(`f_${r.k}${i}${v}`)}<b>${own?'Yours':free?'Free!':coin+c}</b></button>`}).join('')}</div><button class="main" id="rok">Done</button>`;
+  $('rok').onclick=()=>{spot=-1;furnish(r,d,R);panel(r,d)};
+  P.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,id=i+''+v,first=d.f[i]<0;if(!d.o.includes(id)){if(f.rm.gift===undefined)f.rm.gift=1;else{if(f.c<PRICE[v]){tone(220,.2,150);P.querySelector('p').textContent=`You need ${PRICE[v]-f.c} more coins. Finish a round, or sell treats at the market.`;return}f.c-=PRICE[v]}d.o.push(id)}
+    d.f[i]=v;farmSave();purse2();tune([523,659,784,1047],.07);furnish(r,d,R,i);const e=R.querySelector('.drop');if(e)confettiAt(e,18);
+    if(first&&d.f.every(x=>x>=0)&&!d.done){d.done=1;farmSave();spot=-1;const id=rid;setTimeout(()=>{if(id!==rid||$('rooms').hidden)return;const all=ROOMS_IN.every(roomFull);seq([all?'r_all':'r_done']);furnish(r,d,R);panel(r,d);R.classList.add('party');confettiAt(R,60);R.querySelectorAll('.guest>div').forEach((t,j)=>setTimeout(()=>{t.className='jump'},j*120));setTimeout(()=>{if(id===rid&&!$('rooms').hidden)present(()=>goIn(inRoom))},3400)},900)}else choose(r,d,R,i)});
+}
+/* ---------- rubbing away the dust ---------- */
+function dusty(r,d,R,id){
+  R.className='dirty';const c=document.createElement('canvas'),N=420,g=(c.width=c.height=N,c.getContext('2d')),G=22,seen=new Uint8Array(G*G);let clean=0,over=false,last=null,hum=0;
+  g.fillStyle='#8b7c74';g.globalAlpha=.86;g.fillRect(0,0,N,N);g.globalAlpha=1;
+  for(let k=0;k<150;k++){const x=Math.random()*N,y=Math.random()*N,s=14+Math.random()*52,q=g.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,k%3?'#6f635d55':'#b5a79a55');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(x-s,y-s,s*2,s*2)}
+  g.fillStyle='#d8cbbd66';for(let k=0;k<420;k++)g.fillRect(Math.random()*N,Math.random()*N,1+Math.random()*2.500,1+Math.random()*2);
+  R.append(c);const webs=[['web0',0,0,34],['web0 flip',66,0,34],['web2',36,0,30],['web1',8,44,30],['web1',62,48,28]].map(([n,x,y,w])=>{const e=document.createElement('div');e.className='web '+(n.split(' ')[1]||'');e.innerHTML=img(n.split(' ')[0]);e.style.cssText=`left:${x}%;top:${y}%;width:${w}%`;R.append(e);return{e,x:x+w/2,y:y+w*.4,w:w*.42,hp:3,t:0}});
+  const buns=[[20,86],[52,92],[82,84]].map(([x,y])=>{const e=document.createElement('div');e.className='bun';e.innerHTML=`<div>${img('dbun')}</div>`;e.style.cssText=`left:${x-8}%;top:${y-15}%`;R.append(e);return{e,x,y:y-7,gone:false}});
+  const tool=document.createElement('div');tool.id='duster';tool.innerHTML=img('duster');tool.style.cssText='left:50%;top:52%';R.append(tool);
+  const P=$('rpan');P.className='meter';P.innerHTML=`<p>Rub the dust away with your finger!</p><div id="dbar"><i></i></div>`;seq(['r_dust']);
+  const bar=()=>{$('dbar').firstChild.style.width=Math.min(100,Math.round((clean/(G*G)*.86+webs.filter(w=>w.hp<=0).length/webs.length*.14)*104))+'%'};
+  const sweep=(x,y)=>{ /* in percent */
+    const px=x/100*N,py=y/100*N,rad=N*.082;g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=rad*2;g.beginPath();const o=last||[px,py];g.moveTo(o[0],o[1]);g.lineTo(px+.01,py);g.stroke();
+    const steps=Math.max(1,Math.ceil(Math.hypot(px-o[0],py-o[1])/10));for(let s=0;s<=steps;s++){const cx=(o[0]+(px-o[0])*s/steps)/N*G,cy=(o[1]+(py-o[1])*s/steps)/N*G,q=.09*G;for(let j=Math.max(0,Math.floor(cy-q));j<Math.min(G,cy+q);j++)for(let i=Math.max(0,Math.floor(cx-q));i<Math.min(G,cx+q);i++)if(!seen[j*G+i]&&Math.hypot(i+.5-cx,j+.5-cy)<q){seen[j*G+i]=1;clean++}}
+    last=[px,py];tool.style.left=x+'%';tool.style.top=y+'%';const now=performance.now();if(now-hum>130){hum=now;tone(900+rand(500),.05,500,0,'triangle',.025);if(!calm&&rand(2))puff(R,x,y)}
+    for(const w of webs)if(w.hp>0&&now-w.t>140&&Math.abs(x-w.x)<w.w&&Math.abs(y-w.y)<w.w){w.t=now;w.hp--;w.e.classList.remove('shk');void w.e.offsetWidth;if(w.hp>0)w.e.classList.add('shk');else{w.e.classList.add('off');tone(700,.18,1300,0,'sine',.08);spider(R,w)}}
+    for(const b of buns)if(!b.gone&&Math.abs(x-b.x)<9&&Math.abs(y-b.y)<10)hop(b);
+    bar();if(!over&&clean>G*G*.9){if(webs.every(w=>w.hp<=0))finish_();else webs.filter(w=>w.hp>0).forEach(w=>w.e.classList.add('glow'))}};
+  const hop=b=>{b.gone=true;b.e.firstChild.innerHTML=img('dbun_oh');b.e.classList.add(b.x<50?'runl':'runr');tune([700,900,1200],.07,'triangle');farm().c+=5;farmSave();purse2();say3(b.e,'Eek! +5 coins')};
+  const finish_=()=>{over=true;c.classList.add('fade');tool.remove();webs.forEach(w=>w.e.classList.add('off'));buns.forEach(b=>{if(!b.gone)hop(b)});R.classList.remove('dirty');d.c=1;farmSave();tune([523,659,784,1047,1319,1568],.09);confettiAt(R,50);seq(['r_clean']);setTimeout(()=>{if(id!==rid||$('rooms').hidden)return;R.onpointerdown=R.onpointermove=null;c.remove();webs.forEach(w=>w.e.remove());buns.forEach(b=>b.e.remove());furnish(r,d,R);people(r,d,R);panel(r,d)},1500)};
+  const at=e=>{const b=R.getBoundingClientRect();return[(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100]};let down=false;
+  R.onpointerdown=e=>{if(over)return;e.preventDefault();down=true;last=null;try{R.setPointerCapture(e.pointerId)}catch(z){}sweep(...at(e))};R.onpointermove=e=>{if(!down||over||id!==rid)return;for(const q of e.getCoalescedEvents?.()||[e])if(!over)sweep(...at(q))};R.onpointerup=R.onpointercancel=()=>{down=false;last=null};R.sweep=(x,y)=>{if(!over)sweep(x,y)};
+}
+const puff=(R,x,y)=>{const e=document.createElement('i');e.className='puff';e.style.cssText=`left:${x+rand(8)-4}%;top:${y+rand(8)-4}%`;R.append(e);setTimeout(()=>e.remove(),600)};
+const spider=(R,w)=>{if(calm)return;const e=document.createElement('div');e.className='spid';e.innerHTML=img('p_spider');e.style.cssText=`left:${w.x-3.500}%;top:${w.y}%`;R.append(e);const s=w.x<50?-1:1;e.animate([{transform:'none'},{transform:`translate(${s*60}%,180%) rotate(${s*20}deg)`,offset:.35},{transform:`translate(${s*1500}%,420%) rotate(${s*-20}deg)`}],{duration:1500,easing:'ease-in'}).onfinish=()=>e.remove()};
+$('inb').onclick=()=>goIn();$('rback').onclick=()=>{rid++;home()};
+
 /* ---------- the princess: a paper doll with real paper dresses ---------- */
 const GOWNS=[['Rose',0],['Starlight',0],['Snowflake',60],['Daisy',80],['Rainbow',100],['Mermaid',120],['Midnight',150],['Forest',180]];
 /* [name, x, y, width, height, turn] on the doll */
@@ -1376,7 +1495,7 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=10,WHEN='December 26, 2026',APP=true,NEWS=['A third castle: Letters.','First letters: hear a letter and find it, big and small pairs, first and last sounds, rhymes, and letter teams like sh and ch.','Word detective: blends, vowel teams, capital letters, end marks, commas and short forms.','Letters she mixes up come back more often, and are listed here for you.'];
+const VER=11,WHEN='December 26, 2026',APP=true,NEWS=['Go inside the castle: rub away the dust and cobwebs, then decorate five rooms.','The vault has a spinning combination lock.','Coins for every round, and more for every key.','A third castle: Letters.','First letters: hear a letter and find it, big and small pairs, first and last sounds, rhymes, and letter teams like sh and ch.','Word detective: blends, vowel teams, capital letters, end marks, commas and short forms.','Letters she mixes up come back more often, and are listed here for you.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
