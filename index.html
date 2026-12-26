@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8">
-<title>Crumpet's castle</title>
+<title>Princess castle</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6b4a9a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Crumpet">
+<meta name="apple-mobile-web-app-title" content="Castle">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -170,7 +170,7 @@ main{max-width:640px;margin:auto;padding:16px 16px 28px}
 @keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}
 </style>
 <main id="game" hidden>
-  <div id="bar"><button id="quit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2.500-3L9 9V6.500L12 3l3 3.500V9l2.500-3L20 9v12z"/><path d="M10 21v-5q2-2.500 4 0v5"/></svg>Castle</button><div id="dots" aria-hidden="true"></div><button id="mode"></button></div>
+  <div id="bar"><button id="quit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2.500-3L9 9V6.500L12 3l3 3.500V9l2.500-3L20 9v12z"/><path d="M10 21v-5q2-2.500 4 0v5"/></svg>Castle</button><div id="dots" aria-hidden="true"></div><div id="hearts" hidden></div><button id="mode"></button></div>
   <div id="drag"></div>
   <div id="sheet"><div id="clue"></div>
     <div id="help"><button id="hear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/></svg><span>Hear it</span></button><button id="slow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.500h14q3.500 0 3.500-4V9"/><path d="M20.500 9l-2-3M20.500 9l1.500-3.500"/><circle cx="10" cy="12.500" r="5.500"/><path d="M10 12.500a2 2 0 1 1 2 2"/></svg><span>Slowly</span></button><button id="peek"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12Q12 3.500 21.500 12Q12 20.500 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Peek</span></button></div></div>
@@ -190,7 +190,6 @@ main{max-width:640px;margin:auto;padding:16px 16px 28px}
 #pop button{--c:var(--must)}#pop .main{--c:var(--coral)}
 #got,#cp,#fit{height:180px;display:flex;justify-content:center}#got svg,#cp svg,#fit svg{height:100%;width:auto;max-width:50%}#fit svg{max-width:100%}
 #card .main{width:100%;font-size:27px;font-weight:900;min-height:62px}
-#ren{margin-top:16px;font-size:19px}#nm{display:grid;gap:12px;margin-top:14px;text-align:left}#nm input{display:block;width:100%;font:20px Andika,sans-serif;padding:9px 12px;border:0;border-bottom:4px solid var(--teal);background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
 #faces{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}#faces button{padding:14px 8px 16px;font-size:30px;--c:#8cc2b0}#faces button:first-child{--c:var(--must)}#faces svg{display:block;width:100%;height:130px}#faces small{display:block;font:400 15px/1.3 Andika,sans-serif;margin-top:3px}
 #doors{width:100%;margin-top:14px;font-size:19px}
 #list{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}
@@ -325,7 +324,7 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 </style>
 <main id="farm" hidden><div class="top"><button id="fback">Castle</button><div id="love" aria-label="Unicorn love"></div><div id="purse"></div></div><div id="plot"></div><div class="bot"><div id="basket"></div><div id="stalls"><button id="toPlay"></button><button id="toMarket"></button><button id="toShop"></button><button id="toDress"></button></div></div></main>
 <main id="rooms" hidden><div class="top"><button id="rback">Castle</button><h2 id="rname"></h2><div id="rcoins"></div></div><div id="rm"></div><div id="rpan"></div></main>
-<main id="dress" hidden><img class="scene" id="droom" alt="" draggable="false"><div class="top"><button id="dback">Done</button><div id="dc"></div></div><div id="dollbox"></div><p id="dsay" aria-live="polite"></p><div id="closet"><div id="tabs"><button data-t="gown">Dresses</button><button data-t="head">Crowns</button><button data-t="doll">Princess</button></div><div id="rack"></div></div></main>
+<main id="dress" hidden><img class="scene" id="droom" alt="" draggable="false"><div class="top"><button id="dback">Done</button><div id="dc"></div></div><div id="dollbox"></div><p id="dsay" aria-live="polite"></p><div id="closet"><div id="tabs"><button data-t="gown">Dresses</button><button data-t="head">Crowns</button><button data-t="extra">Extras</button><button data-t="doll">Princess</button></div><div id="rack"></div></div></main>
 <main id="fun" hidden><div class="top"><button id="fquit"><span></span>Castle</button><div id="fgoal"><div id="goal" aria-live="polite"></div><div id="bar2"><div id="fill"></div></div></div></div><div id="field"></div></main>
 <style>#gup{margin-top:16px;font-size:19px}#gsum{display:flex;align-items:center;justify-content:center;gap:14px;font:700 32px/1 Andika,sans-serif}#gn{width:110px;font:700 32px/1 Andika,sans-serif;text-align:center;padding:10px;border:0;border-bottom:4px solid var(--teal);background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
 #grown h3{font:400 25px/1.1 "Londrina Solid",sans-serif;margin:20px 0 6px;padding-top:14px;border-top:3px dotted #d9b98a}#gplay+h3,#gask h3{margin-top:14px}#gask h3{border:0;font-size:30px}#grown p{margin:4px 0 10px}#gnote:empty,#gmsg:empty{display:none}#gnote{color:#1d7268;font-weight:700}
@@ -408,21 +407,47 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 #rm button::before,#rm button::after{content:none!important}#rm button{background:none!important;filter:none!important}
 #home>footer{grid-template-columns:repeat(4,1fr)}
 @media(min-width:900px) and (orientation:landscape){#home>footer{grid-template-columns:.9fr .9fr 2.4fr .8fr .8fr}}
+
+/* profiles, the locked door, castle levels */
+#kid label{display:block;text-align:left;font:700 18px Andika,sans-serif;margin-top:12px}#kn{display:block;width:100%;font:26px Andika,sans-serif;padding:10px 12px;margin-top:4px;border:0;border-bottom:4px solid #a5dccd;background:#fff8e6;color:var(--ink);user-select:text;-webkit-user-select:text}
+#kst{display:grid;gap:8px;margin-top:6px}#kst button{text-align:left;--c:#ffe3d3;padding:8px 16px 10px;min-height:0}#kst small{display:block;font:400 15px/1.3 Andika,sans-serif}#kst [aria-pressed=true],#kdl [aria-pressed=true]{--c:#ffcf5c}#kdl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}#kdl button{padding:6px;--c:#ffe0ea;min-height:0}#kdl svg{width:100%;display:block;overflow:hidden}#kmsg{color:#b3234f;font-weight:700;min-height:0}#kmsg:empty{display:none}
+#faces button:nth-child(4n+3){--c:#a5dccd}#faces button:nth-child(4n){--c:#ffd9a0}#faces span{display:block}#kadd{margin-top:16px;font-size:19px}#kadd+#gup{margin-left:12px}
+#home #lit{display:none!important}#home #inb.lk i{filter:saturate(.55) brightness(.86)}#inb i{position:relative}#inb.lk i::after{content:"";position:absolute;left:50%;top:44%;width:34%;aspect-ratio:1;transform:translate(-50%,0);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='22' fill='%236b4a9a' stroke='%23fff3e4' stroke-width='3'/%3E%3Cpath d='M18 24v-5a7 7 0 0 1 14 0v5' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Crect x='14' y='23' width='22' height='15' rx='2' fill='%23ffd166'/%3E%3C/svg%3E") center/contain no-repeat}#inb b{white-space:nowrap}
+#rm .wall{filter:hue-rotate(var(--hue,0deg))}#rm.dirty .wall{filter:hue-rotate(var(--hue,0deg)) saturate(.75) brightness(.82)}
+#hearts{display:flex;gap:3px}#hearts svg{width:30px;height:30px}#hearts[hidden]{display:none!important}@media(max-width:480px){#hearts svg{width:24px;height:24px}}
+#rm .spotb b{position:absolute;right:-6%;bottom:-8%;min-width:44%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#c2305f;border:2px solid #fff3e4;font:900 clamp(13px,2.4vw,21px)/1 "Londrina Solid",sans-serif;color:#fff;pointer-events:none}#rm .spotb:not(.nx) img{animation:none;filter:saturate(.5) brightness(.95) drop-shadow(0 3px 4px #2a144066)}#rm .spotb:not(.nx){opacity:.75;width:10%}
+#rpan.level>div:first-child{background:#fff3e4 var(--grain);clip-path:var(--k1);align-items:center;gap:14px;padding:12px 20px 16px;max-width:520px;text-align:left}#rpan.level p{color:var(--ink);text-align:left;font-weight:400}#rpan.level p b{display:block;font:400 30px/1.1 "Londrina Solid",sans-serif}#rpan.level i{flex:0 0 84px;height:84px}#rpan.level i>*{width:100%;height:100%;object-fit:contain}.lbtn button{min-height:52px;font-size:24px;padding:4px 26px 8px}
+#dsay{display:flex;align-items:center;justify-content:center;gap:12px}#dbuy{display:flex;align-items:center;gap:7px;font-size:21px;min-height:46px;padding:3px 16px 6px}#dbuy svg{width:24px;height:24px}#rack .gem{--c:#fdeec4}#rack .gem b{color:#8a4a10}
+#mhow{display:flex;align-items:center;gap:12px;text-align:left;margin:10px 0 4px;font-size:16px;line-height:1.35}#mhow p{margin:0;flex:1}#mhow button{flex:none;font-size:19px;min-height:48px;--c:#a5dccd}
+.nextgift{display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;margin-top:4px}.nextgift svg{width:26px;height:26px}#end .row:has(#eplay:not([hidden])){grid-template-columns:1fr 1fr}#end .row:has(#eplay:not([hidden])) #more{grid-column:1/-1}#eplay{--c:#a5dccd}
+
+/* the princess is the star; Crumpet trots along beside her */
+.duo{display:flex;align-items:flex-end;justify-content:center;height:100%}.duo>.doll{height:100%!important;width:auto!important;max-width:none!important;aspect-ratio:428/880;flex:none}.duo>.dr{height:52%!important;width:auto!important;max-width:none!important;aspect-ratio:524/588;flex:none;margin-left:-7%}
+#cp .duo,#got .duo{height:180px}#cp:has(.duo){align-items:flex-end}#drag.boss .duo{height:100%}#pic .duo{height:min(26vh,230px)}
+#arena .me:has(.duo),#field .me:has(.duo){width:calc(110px*var(--s,1));height:calc(130px*var(--s,1));left:calc(-55px*var(--s,1));top:calc(-84px*var(--s,1))}
+#game.done #drag .pl.star{height:100%;order:0}#game.done #drag>.dr{height:52%}#game.done #drag .pl{height:66%}
+#home>footer>#prb{order:2}#home>footer>#farmb{order:1}#home>footer>#pet{order:3}#home>footer>#inb{order:4}#home>footer>#post{order:5}
+@media(orientation:portrait),(max-width:899px){#home>footer{grid-template-columns:1fr 1.15fr .85fr 1fr}#prb i{height:min(21vh,31vw)}#pet i{height:min(11vh,17vw)}}
+@media(min-width:900px) and (orientation:landscape){#home>footer>#pet{grid-column:2}#home>footer>#prb{grid-column:1}#home>footer>#farmb{grid-column:4}#prb i{height:30vh}#pet i{height:17vh}}
+.rider{position:absolute;left:24%;bottom:38%;height:96%;pointer-events:none}.rider .doll{height:100%;width:auto}#uni img{position:absolute}
+.pals>.dr{height:62%}.pals>.doll{height:125%!important}
+@media(max-width:480px){.gp{flex-wrap:wrap}.gp div{flex-basis:100%}}
 </style>
 <button id="fresh" hidden>Tap to update</button>
 <section id="pop" hidden>
   <div id="play4" hidden><h2>Games</h2><div id="games"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="pdone">Done</button></div></div>
   <div id="box" hidden><h2 id="bh"></h2><div id="bx" role="button" aria-label="Open the present"></div><p id="bp" aria-live="polite"></p><div class="row" id="brow"><button class="main" id="bgo">Hooray!</button><button id="bplay"></button><button id="bback">Back to castle</button></div></div>
-  <div id="market" hidden><h2>Market day</h2><div id="mcoins"></div><div id="orders"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="mdone">Done</button></div></div>
+  <div id="market" hidden><h2>Market day</h2><div id="mcoins"></div><div id="orders"></div><div id="mhow"><p>Need more treats? Win them in Harvest match and Star catch, then sell them here for coins. Playing a round in the castle earns a game ticket.</p><button id="mplay">Get treats</button></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="mdone">Done</button></div></div>
   <div id="decor" hidden><h2>Meadow shop</h2><div id="dcoins"></div><div id="goods"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="ddone">Done</button></div></div>
   <div id="ward" hidden><h2>Crumpet's wardrobe</h2><div id="fit"></div><p id="nextwear"></p><div id="wear"></div><div class="row" style="grid-template-columns:1fr"><button class="main" id="wdone">Done</button></div></div>
-  <div id="who" hidden><h2>Who's playing?</h2><div id="faces"></div><button id="ren">Add names</button><div id="nm" hidden><label>Big words player<input id="nbig" maxlength="14" autocomplete="off"></label><label>Starter words player<input id="nsmall" maxlength="14" autocomplete="off"></label><button class="main" id="nsave">Save names</button></div><button id="gup">Grown-ups</button></div>
+  <div id="who" hidden><h2>Who's playing?</h2><div id="faces"></div><button id="kadd">Add a child</button><button id="gup">Grown-ups</button></div>
+  <div id="kid" hidden><h2 id="kh"></h2><label>Name<input id="kn" maxlength="14" autocomplete="off" autocapitalize="words"></label><p id="kmsg" aria-live="polite"></p><div id="kstart"><label>Where should she start?</label><div id="kst"></div></div><label>Pick a princess</label><div id="kdl"></div><div class="row"><button class="main" id="ksave">Save</button><button id="kcancel">Back</button></div></div>
   <div id="card"><h2 id="ch"></h2><div id="cp"></div><p id="cd"></p><button class="main" id="cgo"></button></div>
-  <div id="end"><h2 id="eh"></h2><div id="got"></div><p id="ep"></p><div id="list"></div><div class="row"><button class="main" id="more">Play again</button><button id="back">Castle</button></div></div>
+  <div id="end"><h2 id="eh"></h2><div id="got"></div><p id="ep"></p><div id="list"></div><div class="row"><button class="main" id="more">Play again</button><button id="eplay" hidden>Play a game</button><button id="back">Castle</button></div></div>
   <div id="grown" hidden><h2>Grown-ups</h2>
     <div id="gate"><p>Answer this to come in.</p><div id="gsum"><label for="gn" id="gq"></label><input id="gn" inputmode="numeric" maxlength="3" autocomplete="off"></div><p id="gmsg" aria-live="polite"></p><div class="row"><button class="main" id="gok">Go in</button><button id="gback">Castle</button></div></div>
     <div id="gmain" hidden><p id="gnote" aria-live="polite"></p>
-      <h3>Start over</h3><div id="gplay"></div>
+      <h3>Children</h3><div id="gplay"></div>
       <h3>Test player</h3><p>Try things out without touching the girls' castles. It starts clean every time.</p><div class="row"><button id="gnew">Beginning</button><button id="gface">Face-offs</button></div>
       <h3>Towers</h3><button id="gopen"></button>
       <h3>This version</h3><p id="gver"></p><ul id="gnews"></ul><button id="gcheck">Check for an update</button>
@@ -544,28 +569,34 @@ look|Come and * at this!|Two o's in the middle.
 play|Let us * a game.|It ends with ay.`}];
 for(const set of[BIG,SMALL])set.forEach(r=>r.w=r.w.split('\n').map(l=>{const[w,c,t]=l.split('|');return{w,c,t}}));
 /* players: each has their own words, windows, keys and outfits */
-const PLAYERS={big:{n:'Big words',set:BIG,key:'spell-castle',doc:'spelling'},small:{n:'Starter words',set:SMALL,key:'spell-castle-small',doc:'spelling-small'},test:{n:'Test',set:BIG,key:'spell-castle-test'}};
-/* names are typed in the game and stay on this device only */
-let names={};try{names=JSON.parse(localStorage.getItem('castle-names')||'{}')||{}}catch(e){}
-const nameOf=k=>k==='test'?'Test player':String(names[k]||'');
-let player='big',ROOMS=BIG;
+/* ---------- one profile for each child. Names are typed in here and never leave this device ---------- */
+const PLAYERS={}, STARTS=[['a1','First letters','Hears a letter and finds it'],['w1','Starter words','Spells short words like sun'],['w2','Big words','Spells words like castle']];
+let KIDS=null;try{KIDS=JSON.parse(localStorage.getItem('castle-kids')||'null')}catch(e){}
+if(!Array.isArray(KIDS)){KIDS=[];try{const nm=JSON.parse(localStorage.getItem('castle-names')||'{}')||{};for(const[id,key,st]of[['big','spell-castle','w2'],['small','spell-castle-small','a1']])if(nm[id]||localStorage.getItem(key))KIDS.push({id,n:String(nm[id]||''),st})}catch(e){}}
+KIDS=KIDS.filter(k=>k&&/^[a-z0-9]+$/.test(k.id));
+const keyOf=id=>id==='big'?'spell-castle':'spell-castle-'+id;
+function kidsUp(){for(const k in PLAYERS)delete PLAYERS[k];for(const k of KIDS)PLAYERS[k.id]={n:k.n||'New friend',named:!!k.n,key:keyOf(k.id),young:k.st!=='w2',st:k.st};PLAYERS.test={n:'Test',named:true,key:'spell-castle-test',st:'w2'};PLAYERS.none={n:'Crumpet',named:true,key:'',st:'a1'};try{localStorage.setItem('castle-kids',JSON.stringify(KIDS))}catch(e){}}
+kidsUp();
+let player=KIDS[0]?.id||'none',ROOMS=BIG;
 
 /* dress-up pieces, unlocked by lit windows */
-const WEAR=[['bow','Bow',3],['specs','Glasses',8],['scarf','Scarf',14],['crown','Crown',22],['cape','Cape',32],['wand','Magic wand',42],['boots','Rain boots',55],['spots','Party hat',70]];
+const WEAR=[['bow','Bow',5],['specs','Glasses',15],['scarf','Scarf',30],['crown','Crown',50],['cape','Cape',75],['wand','Magic wand',105],['boots','Rain boots',140],['spots','Party hat',180]];
 
 /* ---------- saving: this device first, then the player's own account ---------- */
-const fresh=()=>({stars:{},miss:{},mine:[],mt:0,wear:['none'],wt:0,mode:'tiles',keys:{},open:false,ot:0,intro:0,side:'words',grade:1,m:{},mk:{},mi:0,ai:0,al:0,lt:{},lw:{},farm:null,ftm:0,rt:0});let S=fresh();
+const fresh=()=>({stars:{},miss:{},mine:[],mt:0,wear:['none'],wt:0,mode:'tiles',keys:{},open:false,ot:0,intro:0,side:'words',grade:1,m:{},mk:{},mi:0,ai:0,al:0,wl:0,lt:{},lw:{},wo:null,farm:null,ftm:0,rt:0});let S=fresh();
 const stored=p=>{try{const d=JSON.parse(localStorage.getItem(PLAYERS[p].key)||'null');return d&&typeof d==='object'?d:{}}catch(e){return{}}};
 const clean=t=>[...new Set(String(t).toLowerCase().replace(/[’']/g,'').split(/[^a-z]+/).filter(w=>w.length>1&&w.length<15))].slice(0,20);
-function read(){S={...fresh(),...stored(player)};for(const k of['keys','m','mk'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.grade=S.grade===2?2:1;for(const k of['lt','lw'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(S.al!==1&&S.al!==2){const s=PLAYERS[player].set===SMALL;S.al=s?1:2;if(s)S.side='abc'}if(!Array.isArray(S.mine))S.mine=[];if(!Array.isArray(S.wear))S.wear=[];for(const k of['stars','miss'])if(!S[k]||typeof S[k]!=='object')S[k]={}}
+function read(){S={...fresh(),...stored(player)};for(const k of['keys','m','mk'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.grade=S.grade===2?2:1;for(const k of['lt','lw'])if(!S[k]||typeof S[k]!=='object')S[k]={};{const p=PLAYERS[player]||PLAYERS.none,had=S.al||S.intro||S.mi||Object.keys(S.stars||{}).length;if(S.al!==1&&S.al!==2)S.al=p.young?1:2;if(S.wl!==1&&S.wl!==2){S.wl=p.young?1:2;if(!had){S.side=p.st==='a1'?'abc':'words';S.al=p.st==='w2'?2:1}else if(p.st==='a1'&&!S.ai&&!Object.keys(S.lt).length)S.side='abc'}}
+  /* keys for the word castles used to be kept apart */
+  for(const i in S.keys)S.mk['w'+S.wl+'-'+i]=1;S.keys={};ROOMS=S.wl===2?BIG:SMALL;if(!Array.isArray(S.mine))S.mine=[];if(!Array.isArray(S.wear))S.wear=[];for(const k of['stars','miss'])if(!S[k]||typeof S[k]!=='object')S[k]={}}
 read();
 let cloud=null,timer=0,busy=false,last='';
-const local=()=>{try{localStorage.setItem(PLAYERS[player].key,JSON.stringify(S))}catch(e){}};
+const local=()=>{if(player==='none')return;try{localStorage.setItem(PLAYERS[player].key,JSON.stringify(S))}catch(e){}};
 function save(){local();if(cloud){clearTimeout(timer);timer=setTimeout(push,900)}}
 /* rt is when this player last started over: an older save never brings old progress back */
 function merge(d){const a=+d.rt||0;if(a>S.rt)S={...fresh(),mode:S.mode,side:S.side,grade:S.grade,al:S.al,mine:S.mine,mt:S.mt,rt:a};if((+d.mt||0)>S.mt){S.mine=clean((d.mine||[]).join(' '));S.mt=+d.mt}if(a<S.rt)return;
   for(const k in d.stars||{})if(/^[a-z]+$/.test(k))S.stars[k]=1;for(const k in d.miss||{})if(/^[a-z]+$/.test(k))S.miss[k]=Math.max(S.miss[k]||0,+d.miss[k]||0);
-  for(let i=0;i<5;i++)if(d.keys?.[i])S.keys[i]=1;if(d.intro)S.intro=1;if(d.mi)S.mi=1;if(d.ai)S.ai=1;for(const k in d.lt||{})if(/^[a-z]$/.test(k))S.lt[k]=Math.max(S.lt[k]||0,+d.lt[k]||0);for(const k in d.m||{})if(/^a?[12]-[0-4]$/.test(k))S.m[k]=Math.min(10,Math.max(S.m[k]||0,+d.m[k]||0));for(const k in d.mk||{})if(/^a?[12]-[0-4]$/.test(k))S.mk[k]=1;if((+d.ot||0)>S.ot){S.open=!!d.open;S.ot=+d.ot}
+  for(let i=0;i<5;i++)if(d.keys?.[i])S.mk['w'+S.wl+'-'+i]=1;if(d.intro)S.intro=1;if(d.mi)S.mi=1;if(d.ai)S.ai=1;for(const k in d.lt||{})if(/^[a-z]$/.test(k))S.lt[k]=Math.max(S.lt[k]||0,+d.lt[k]||0);for(const k in d.m||{})if(/^[aw]?[12]-[0-4]$/.test(k))S.m[k]=Math.min(10,Math.max(S.m[k]||0,+d.m[k]||0));for(const k in d.mk||{})if(/^[aw]?[12]-[0-4]$/.test(k))S.mk[k]=1;if((+d.ot||0)>S.ot){S.open=!!d.open;S.ot=+d.ot}
   if((+d.ftm||0)>(S.ftm||0)&&d.farm&&typeof d.farm==='object'){S.farm=JSON.parse(JSON.stringify(d.farm));S.ftm=+d.ftm}
   if((+d.wt||0)>S.wt&&Array.isArray(d.wear)){S.wear=d.wear.map(String);S.wt=+d.wt}}
 async function push(){if(busy){save();return}busy=true;const P=player,doc=cloud;
@@ -573,7 +604,7 @@ async function push(){if(busy){save();return}busy=true;const P=player,doc=cloud;
 let docFor=null;
 /* join this player's account save, unless the player changes while it loads */
 async function link(){if(!docFor||!PLAYERS[player].doc)return;const P=player,doc=docFor(P);try{const n=await doc.get();if(P!==player)return;if(n.exists)merge(n.data());cloud=doc;save();if(!$('home').hidden&&$('pop').hidden)home()}catch(e){}}
-function setPlayer(p){clearTimeout(timer);cloud=null;last='';player=p;ROOMS=PLAYERS[p].set;read();link()}
+function setPlayer(p){clearTimeout(timer);cloud=null;last='';player=p;read();link()}
 let tts=null;
 async function connect(){if(!window.claude?.use)return;
   claude.use('tts').then(t=>{tts=t;voice()}).catch(()=>{});
@@ -582,8 +613,8 @@ async function connect(){if(!window.claude?.use)return;
 /* ---------- voice and little noises ---------- */
 const synth=()=>'speechSynthesis'in window&&typeof SpeechSynthesisUtterance==='function';
 /* recorded clips for the built-in words, one file per tower: voice-1.json holds {word: mp3 in base64, word-slow: ...} */
-const recorded=w=>PLAYERS[player].set.some(r=>r.w.some(x=>x.w===w)), clips={};let playing=null,asked=0;
-const load=n=>{const S_=PLAYERS[player].set,i=(S_===SMALL?'s':'')+(S_.findIndex(r=>r.w.some(x=>x.w===n.replace('-slow','')))+1);clips[i]=clips[i]||fetch(`voice-${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete clips[i];throw e});return clips[i].then(d=>Uint8Array.from(atob(d[n]),c=>c.charCodeAt(0)).buffer)};
+const recorded=w=>[...BIG,...SMALL].some(r=>r.w.some(x=>x.w===w)), clips={};let playing=null,asked=0;
+const load=n=>{const S_=SMALL.some(r=>r.w.some(x=>x.w===n.replace('-slow','')))?SMALL:BIG,i=(S_===SMALL?'s':'')+(S_.findIndex(r=>r.w.some(x=>x.w===n.replace('-slow','')))+1);clips[i]=clips[i]||fetch(`voice-${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete clips[i];throw e});return clips[i].then(d=>Uint8Array.from(atob(d[n]),c=>c.charCodeAt(0)).buffer)};
 function hushClip(){asked++;try{playing?.stop()}catch(e){}playing=null}
 async function playClip(n,backup){hushAll();const id=asked;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const b=await ac.decodeAudioData(await load(n));if(id!==asked)return;playing=ac.createBufferSource();playing.buffer=b;playing.connect(ac.destination);playing.start();duck(b.duration*1000)}catch(e){if(id===asked)backup()}}
 /* every letter name in the same recorded voice: voice-letters.json holds {a: mp3 in base64, ...} */
@@ -630,25 +661,27 @@ ${on('cape')?im('w_cape',2,262,480,300):''}
 ${on('boots')?im('w_boots',112,432,258,150):''}${on('scarf')?`<svg x="112" y="222" width="250" height="250" viewBox="0 78 260 182" preserveAspectRatio="xMidYMin meet">${im('w_scarf',0,0,260,260)}</svg>`:''}${on('specs')?im('w_specs',83,103,304,122):''}${hats(on,250,52,1,4)}
 ${on('wand')?`<g transform="translate(70 372) scale(-.92 .92)">${im('w_wand',-14,-246,178,260)}</g>`:''}</g>
 ${plain?`<g class="open">${im('cr_fire',-8,0,540,560)}</g><g class="cheer">${im('cr_yay',12,0,500,560)}</g>`:''}</svg>`}
-const flyer=()=>{const on=k=>S.wear.includes(k);return `<svg class="dr" viewBox="0 -30 520 470" role="img" aria-label="Crumpet flying">${im('cr_fly',0,0,520,431)}${on('specs')?im('w_specs',352,88,150,60,'transform="rotate(8 420 120)"'):''}${hats(on,392,34,.62,12)}</svg>`};
+/* the princess with her pet dragon at her side */
+const star=()=>`<div class="duo">${doll()}${dragon()}</div>`, pname=()=>PLAYERS[player].named&&player!=='none'?'Princess '+PLAYERS[player].n:'Princess';
+const flyer=()=>{const on=k=>S.wear.includes(k);return `<svg class="dr" viewBox="0 -165 520 605" role="img" aria-label="The princess flying on Crumpet">${doll().replace('<svg class="doll"','<svg class="doll" x="108" y="-160" width="225" height="463"')}${im('cr_fly',0,0,520,431)}${on('specs')?im('w_specs',352,88,150,60,'transform="rotate(8 420 120)"'):''}${hats(on,392,34,.62,12)}</svg>`};
 
 /* ---------- home: the castle ---------- */
 const NAMES=['Garden','Kitchen','Animal','Royal','Tricky'];
 /* numbers and letters share one engine; words have their own */
-const math=()=>S.side!=='words', abc=()=>S.side==='abc', num=()=>S.side==='math', RM=()=>abc()?LR[S.al-1]:MROOMS, BOOK=()=>abc()?ABC[S.al-1]:MAKE[S.grade-1], id_=i=>(abc()?'a'+S.al:S.grade)+'-'+i, K=i=>!!(math()?S.mk[id_(i)]:S.keys[i]), Lit=i=>math()?S.m[id_(i)]||0:litIn(ROOMS[i]);
+const math=()=>S.side!=='words', abc=()=>S.side==='abc', num=()=>S.side==='math', RM=()=>abc()?LR[S.al-1]:MROOMS, BOOK=()=>abc()?ABC[S.al-1]:MAKE[S.grade-1], cid=()=>abc()?'a'+S.al:num()?''+S.grade:'w'+S.wl, id_=i=>cid()+'-'+i, K=i=>!!S.mk[id_(i)], Lit=i=>math()?S.m[id_(i)]||0:litIn(ROOMS[i]);
 const mathTotal=()=>Object.values(S.m).reduce((a,b)=>a+b,0);
 const opened=i=>i===0||S.open||K(i-1)||K(i)||Lit(i)>0;
 const here=()=>{const i=ROOMS.findIndex((r,j)=>!K(j)&&opened(j));return i<0?4:i};
 const won=()=>ROOMS.every((r,i)=>K(i));
 /* Dr. Inkorekt mixes up words; his cousin Squiggle mixes up numbers */
 const muddle=h=>num()?`<svg class="mu" viewBox="0 0 480 462" role="img" aria-label="Squiggle">${im('sq',0,0,480,462)}</svg>`:`<svg class="mu" viewBox="0 0 446 480" role="img" aria-label="Dr. Inkorekt">${im(h==='oops'?'ink_oops':h?'ink_happy':'ink',h===true?42:0,0,h===true?361:446,480)}</svg>`;
-const litIn=r=>r.w.filter(x=>S.stars[x.w]).length, total=()=>ROOMS.reduce((a,r)=>a+litIn(r),0);
+const litIn=r=>r.w.filter(x=>S.stars[x.w]).length, total=()=>[...BIG,...SMALL].reduce((a,r)=>a+litIn(r),0);
 const PP=(d,f,dx=3,dy=5)=>`<path d="${d}" transform="translate(${dx} ${dy})" fill="#0a1a24" opacity=".3"/><path d="${d}" fill="${f}"/>`;
 const puffy=(x,y,k,f)=>PP(`M${x} ${y}q${-4*k} ${-13*k} ${13*k} ${-14*k}q${7*k} ${-15*k} ${25*k} ${-7*k}q${17*k} ${-7*k} ${21*k} ${8*k}q${15*k} ${1*k} ${10*k} ${13*k}z`,f);
 /* five paper towers on the hill: [picture, width, height, middle of the wall, wall top, wall bottom, wall width] */
 const TW=[['t0',300,876,160,424,862,196],['t1',270,900,146,392,884,170],['t2',300,827,156,404,812,180],['t3',290,900,131,392,884,196],['t4',298,900,134,438,884,196]];
 function castle(){
-  const m=math(),W=innerWidth,H=Math.max(560,innerHeight),wide=W>H*1.05,F_=document.querySelector('#home footer').offsetHeight||240,E_=$(m?'grade':'lit'),top=(E_.offsetTop||120)+(E_.offsetHeight||0)+(m?16:6),base=Math.max(top+190,H-F_-(wide?-26:2));
+  const m=math(),W=innerWidth,H=Math.max(560,innerHeight),wide=W>H*1.05,F_=document.querySelector('#home footer').offsetHeight||240,E_=$('grade'),top=(E_.offsetTop||120)+(E_.offsetHeight||0)+16,base=Math.max(top+190,H-F_-(wide?-26:2));
   /* the painting is placed so that its hill is always right under the castle */
   const[iw,ih,f]=wide?[1700,956,.585]:[1000,1778,.6],s=Math.max(W/iw,base/(f*ih),(H-base)/((1-f)*ih)),b=$('sky');b.src=A_(wide?'bg_home_l':'bg_home_p');b.style.cssText=`width:${iw*s}px;height:${ih*s}px;left:${(W-iw*s)/2}px;top:${base-f*ih*s}px`;
   const V=$('castle'),k=Math.min(W*.985/400,(base-top)/352);V.style.cssText=`width:${400*k}px;height:${372*k}px;left:${(W-400*k)/2}px;top:${base-358*k}px`;V.setAttribute('viewBox','0 -36 400 372');
@@ -665,36 +698,46 @@ function castle(){
   V.innerHTML=h;ROOMS.forEach((r,i)=>{const g=$('room'+i);g.onclick=()=>enter(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter(i)}}});
 }
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('home').hidden)castle()},120)});
-const pane=id=>{for(const k of['grown','play4','box','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
+const pane=id=>{for(const k of['kid','grown','play4','box','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
 const pen='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-5L16 4.500l3.500 3.500L9 18.500z"/><path d="M13.500 7l3.500 3.500"/></svg>';
 function home(){
-  dressed=false;for(const k of['game','farm','fun','dress','rooms'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=mt?ROOMS.reduce((a,r,i)=>a+Lit(i),0):total();$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].textContent=abc()?'First letters':'Grade 1';gb[1].textContent=abc()?'Word detective':'Grade 2';
-  $('tn').textContent=(nameOf(player)||'Crumpet')+"'s";$('tk').textContent=abc()?'letter castle':mt?'number castle':'spelling castle';$('swap').innerHTML=pic('heart')+'<span>Switch</span>';$('swap').setAttribute('aria-label','Switch player');
-  $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=!mt;$('pet').innerHTML=`<i>${dragon()}</i><b>Crumpet</b>`;$('farmb').innerHTML=`<i>${img(farm().love>=LOVE[1]?'un_wing':'un')}</i><b>Meadow</b>`;$('prb').innerHTML=`<i>${doll()}</i><b>Princess</b>`;$('inb').innerHTML=`<i>${img('door')}</i><b>Inside</b>`;$('inb').classList.toggle('new',roomNew());
-  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.id;const kk=k==='grade'&&abc()?'al':k;b.setAttribute('aria-pressed',String(S[kk])===b.dataset.v);b.onclick=()=>{S[kk]=k==='grade'?+b.dataset.v:b.dataset.v;tone(480,.07,560);local();home()}});
+  quest=null;hearts();  dressed=false;for(const k of['game','farm','fun','dress','rooms'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=litAll();ROOMS=S.wl===2?BIG:SMALL;$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].textContent=abc()?'First letters':mt?'Grade 1':'Starter words';gb[1].textContent=abc()?'Word detective':mt?'Grade 2':'Big words';
+  $('tn').textContent=pname()+"'s";$('tk').textContent=abc()?'letter castle':mt?'number castle':'spelling castle';$('swap').innerHTML=pic('heart')+'<span>Switch</span>';$('swap').setAttribute('aria-label','Switch player');
+  $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=false;$('pet').innerHTML=`<i>${dragon()}</i><b>Crumpet</b>`;$('farmb').innerHTML=`<i>${img(farm().love>=LOVE[1]?'un_wing':'un')}</i><b>Meadow</b>`;$('prb').innerHTML=`<i>${doll()}</i><b>Princess</b>`;$('inb').innerHTML=`<i>${img('door')}</i><b>${insideOpen()?'Inside':litAll()+'/50 lit'}</b>`;$('inb').classList.toggle('lk',!insideOpen());$('inb').classList.toggle('new',roomNew());
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.id;const kk=k!=='grade'?k:abc()?'al':mt?k:'wl';b.setAttribute('aria-pressed',String(S[kk])===b.dataset.v);b.onclick=()=>{S[kk]=k==='grade'?+b.dataset.v:b.dataset.v;tone(480,.07,560);local();home()}});
   $('lit').textContent=won()?'You saved the castle! Play any tower again.':Lit(here())===10?`${foeName()} is waiting. Time for a face-off!`:n?`${n} of 50 windows are lit.`:'Help Crumpet light up the castle.';
   castle();music('castle');
 }
+const worn=()=>{if(!Array.isArray(S.wo)){const n=total()+mathTotal();S.wo=WEAR.filter((w,i)=>[3,8,14,22,32,42,55,70][i]<=n&&(S.farm||S.wt)).map(w=>w[0])}return S.wo};
 function ward(){
-  pane('ward');const all=total()+mathTotal(),nx=WEAR.find(w=>w[2]>all);$('fit').innerHTML=dragon();$('nextwear').textContent=nx?`Light ${nx[2]-all} more ${nx[2]-all===1?'window':'windows'} to unlock the ${nx[1].toLowerCase()}.`:'You have unlocked everything!';
-  $('wear').innerHTML=WEAR.map(([k,l,q])=>`<button data-k="${k}" ${q>all?'disabled':''} aria-pressed="${S.wear.includes(k)}">${pic('w_'+k)}${q>all?q+' windows':l}</button>`).join('');
+  pane('ward');const all=total()+mathTotal(),nx=WEAR.find(w=>w[2]>all&&!worn().includes(w[0]));$('fit').innerHTML=dragon();$('nextwear').textContent=nx?`Light ${nx[2]-all} more ${nx[2]-all===1?'window':'windows'} to unlock the ${nx[1].toLowerCase()}.`:'You have unlocked everything!';
+  $('wear').innerHTML=WEAR.map(([k,l,q])=>`<button data-k="${k}" ${q>all&&!worn().includes(k)?'disabled':''} aria-pressed="${S.wear.includes(k)}">${pic('w_'+k)}${q>all&&!worn().includes(k)?q+' windows':l}</button>`).join('');
   document.querySelectorAll('#wear button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.wear=S.wear.includes(k)?S.wear.filter(x=>x!==k):[...S.wear,k];S.wt=Date.now();tone(520,.1,780);save();ward()});
 }
 $('pet').onclick=ward;$('wdone').onclick=()=>home();
 $('play').onclick=()=>math()?((abc()?S.ai:S.mi)?menter(won()?rand(5):here()):abc()?lstory():mstory()):S.intro?enter(won()?rand(5):here()):story();
-function who(){hushAll();run++;pane('who');save();
-  $('faces').innerHTML=Object.entries(PLAYERS).filter(([k])=>k!=='test'||player==='test').map(([k,v])=>{const d=k===player?S:stored(k),n=Object.keys(d.stars||{}).filter(w=>v.set.some(r=>r.w.some(x=>x.w===w))).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0);return `<button data-p="${k}">${doll({doll:d.farm?.doll??(v.set===SMALL?2:0),gown:d.farm?.gown??(v.set===SMALL?1:0),head:d.farm?.head===undefined?1:d.farm.head})}<span></span><small>${nameOf(k)?v.n+', ':''}${n} ${n===1?'window':'windows'} lit</small></button>`}).join('');
-  document.querySelectorAll('#faces button').forEach(b=>b.querySelector('span').textContent=nameOf(b.dataset.p)||PLAYERS[b.dataset.p].n);
-  document.querySelectorAll('#faces button').forEach(b=>b.onclick=()=>{tone(520,.1,780);$('who').hidden=true;if(b.dataset.p!==player)setPlayer(b.dataset.p);home()})}
-$('swap').onclick=who;
-$('ren').onclick=()=>{$('nm').hidden=false;$('ren').hidden=true;for(const k of['big','small'])$('n'+k).value=nameOf(k)};
-$('nsave').onclick=()=>{for(const k of['big','small'])names[k]=$('n'+k).value.trim().slice(0,14);try{localStorage.setItem('castle-names',JSON.stringify(names))}catch(e){}$('nm').hidden=true;$('ren').hidden=false;$('ren').textContent='Change names';who()};
-if(names.big||names.small)$('ren').textContent='Change names';
-if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
-navigator.storage?.persist?.().catch(()=>{});$('droom').src=A_('bg_room');$('toPlay').innerHTML=pic('ball')+'Games';$('toMarket').innerHTML=pic('coin')+'Market';$('toShop').innerHTML=pic('mushroom')+'Shop';$('toDress').innerHTML=pic('g1')+'Dress up';snd();
+/* ---------- choosing and adding children ---------- */
+const lights=d=>{const c={a:0,w:Object.keys(d.stars||{}).length,n:0};for(const k in d.m||{})c[k[0]==='a'?'a':'n']+=+d.m[k]||0;return c};
+function who(){hushAll();run++;if(!KIDS.length&&player!=='test'){kidForm(null);return}pane('who');save();
+  const L=[...KIDS.map(k=>k.id),...(player==='test'?['test']:[])];
+  $('faces').innerHTML=L.map(k=>{const v=PLAYERS[k],d=k===player?S:stored(k),c=lights(d);return `<button data-p="${k}">${doll({doll:d.farm?.doll??(v.young?2:0),gown:d.farm?.gown??(v.young?1:0),head:d.farm?.head===undefined?1:d.farm.head,acc:d.farm?.acc||{}})}<span></span><small>${v.named?`Letters ${c.a}, words ${c.w}, numbers ${c.n}`:'Tap to add a name'}</small></button>`}).join('');
+  document.querySelectorAll('#faces button').forEach(b=>{const p=b.dataset.p;b.querySelector('span').textContent=PLAYERS[p].named?PLAYERS[p].n:PLAYERS[p].st==='w2'?'Big words':'First letters';b.onclick=()=>{tone(520,.1,780);if(!PLAYERS[p].named){kidForm(p);return}$('who').hidden=true;if(p!==player)setPlayer(p);worn();home()}});$('kadd').hidden=KIDS.length>7}
+let kidBack=null;
+function kidForm(id,back){kidBack=back||null;pane('kid');const k=KIDS.find(k=>k.id===id),d=k?(id===player?S:stored(id)):{};let st=k?.st||'a1',dl=d.farm?.doll??(k?(st==='w2'?0:2):rand(4));
+  $('kh').textContent=k?(k.n?'Change this profile':'What is her name?'):KIDS.length?'Add a child':'Who is playing?';$('kn').value=k?.n||'';$('kmsg').textContent='';$('kstart').hidden=!!k;$('kcancel').hidden=!KIDS.length;
+  const draw=()=>{$('kst').innerHTML=STARTS.map(([v,n,t])=>`<button data-v="${v}" aria-pressed="${st===v}">${n}<small>${t}</small></button>`).join('');$('kst').querySelectorAll('button').forEach(b=>b.onclick=()=>{st=b.dataset.v;tone(480,.07,560);draw()});
+    $('kdl').innerHTML=[0,1,2,3].map(i=>`<button data-i="${i}" aria-pressed="${dl===i}" aria-label="Princess ${i+1}"><svg viewBox="0 0 428 330">${im('d'+i,0,0,428,760)}</svg></button>`).join('');$('kdl').querySelectorAll('button').forEach(b=>b.onclick=()=>{dl=+b.dataset.i;tone(480,.07,560);draw()})};draw();
+  $('ksave').onclick=()=>{const n=$('kn').value.trim().slice(0,14);if(!n){$('kmsg').textContent='Type a name first.';$('kn').focus();return}$('kn').blur();
+    if(k){k.n=n;kidsUp();if(id!==player)setPlayer(id);farm().doll=dl;farmSave()}
+    else{const nid='k'+Date.now().toString(36);KIDS.push({id:nid,n,st});kidsUp();setPlayer(nid);farm().doll=dl;farmSave()}
+    if(kidBack)kidBack();else{home();tune([523,659,784,1047],.09)}};
+  $('kcancel').onclick=()=>kidBack?kidBack():who()}
+$('kadd').onclick=()=>kidForm(null);
+$('swap').onclick=who;$('droom').src=A_('bg_room');$('toPlay').innerHTML=pic('ball')+'Games';$('toMarket').innerHTML=pic('coin')+'Market';$('toShop').innerHTML=pic('mushroom')+'Shop';$('toDress').innerHTML=pic('g1')+'Dress up';snd();
 function card(h,art,d,go,f){say2('',d);pane('card');$('ch').textContent=h;$('cp').innerHTML=art;$('cd').textContent=d;$('cgo').textContent=go;$('cgo').onclick=()=>{tone(520,.1,780);f()};$('cgo').focus({preventScroll:true})}
 function story(){card('Who put out the lights?',muddle(),'Dr. Inkorekt, a giggly blob of ink, has mixed up all the words and borrowed the light from every window in the castle!','Oh no!',()=>
-  card('Crumpet needs you',dragon(),'Spell words to light the windows. Win a key in each tower, then climb higher to find out what Dr. Inkorekt really wants.','Let\'s go!',()=>{S.intro=1;save();enter(here())}))}
+  card(pname()+' to the rescue!',star(),'Spell words to light the windows. Win a key in each tower, then climb higher to find out what Dr. Inkorekt really wants.','Let\'s go!',()=>{S.intro=1;save();enter(here())}))}
+const k_star=k=>k==='storm'?flyer():star();
 const GAMES=[
  {k:'pond',t:'Lily pad hop',d:'Tap the lily pads in spelling order to hop Crumpet across the pond.'},
  {k:'soup',t:'Bubbling soup',d:'Letters are floating out of the soup. Pop the bubbles in spelling order.'},
@@ -704,8 +747,8 @@ const GAMES=[
 function enter(i){
   if(math()){menter(i);return}
   if(!opened(i)){tone(220,.2,150);card('This tower is locked',muddle(),`Win the key in the ${NAMES[i-1]} tower to open it.`,'Okay',home);return}
-  if(litIn(ROOMS[i])===10&&!S.keys[i]){card('Face-off!',dragon()+muddle(),`Dr. Inkorekt is on the roof with 5 stolen lanterns, flinging inky letters! Tap them in spelling order to blast him and win the ${NAMES[i]} key.`,'I\'m ready!',()=>start(i,'boss'));if(FACE[i])faceOff(i);return}
-  const g=GAMES[i];card(g.t,dragon(),g.d,'Go!',()=>start(i,g.k));
+  if(litIn(ROOMS[i])===10&&!K(i)){card('Face-off!',star()+muddle(),`Dr. Inkorekt is on the roof with 5 stolen lanterns, flinging inky letters! Tap them in spelling order to blast him and win the ${NAMES[i]} key.`,'I\'m ready!',()=>start(i,'boss'));if(FACE[i])faceOff(i);return}
+  const g=GAMES[i];card(g.t,k_star(g.k),g.d,'Go!',()=>start(i,g.k));
 }
 
 /* ---------- a round: five words, tricky ones come back once ---------- */
@@ -713,7 +756,7 @@ let room=0,kind='tiles',queue=[],done=0,size=5,cur=null,put=[],tiles=[],misses=0
 const pool=()=>room==='mine'?S.mine.map(w=>({w,c:'',t:''})):ROOMS[room].w, arcade=()=>kind!=='tiles';
 function start(r,k='tiles'){loadLetters();room=r;kind=k;const p=pool(),fresh=p.filter(x=>!S.stars[x.w]),old=p.filter(x=>S.stars[x.w]);
   queue=k==='boss'?mix(p).sort((a,b)=>(S.miss[b.w]||0)-(S.miss[a.w]||0)).slice(0,5):[...(r==='mine'?mix(fresh):fresh.slice(0,5)),...mix(old)].slice(0,5);queue=mix(queue);size=queue.length;done=0;results=[];before=total()+mathTotal();
-  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className='';$('drag').innerHTML=`<div class="pl">${img(farm().love>=LOVE[1]?'un_wing':'un')}</div>${dragon()}<div class="pl">${doll()}</div>`;scrollTo(0,0);music('castle');level();voice();word()}
+  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className='';$('drag').innerHTML=`<div class="pl">${img(farm().love>=LOVE[1]?'un_wing':'un')}</div><div class="pl star">${doll()}</div>${dragon()}`;scrollTo(0,0);music('castle');level();voice();word()}
 function word(){
   run++;cur=queue.shift();put=[];pos=0;misses=0;peeked=false;lock=false;$('next').hidden=true;helpers(true);say(cur.again?'This one is back for another go.':'');
   $('dots').innerHTML=Array.from({length:size},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('');
@@ -751,21 +794,21 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function hit(l){
   if(lock)return null;sayLetter(l);
   if(l===cur.w[pos]){put[pos]={l,i:-2};pos++;tone(392*2**([0,2,4,5,7,9,11,12,14,16,17,19,21,23][pos-1]/12),.16,undefined,0,'sine',.05);slots();if(pos===cur.w.length){lock=true;const id=run;setTimeout(()=>{if(id===run){G?.end?.();win()}},380)}return true}
-  misses++;tone(220,.22,140);mood('no');say(misses>1&&cur.t?'Hint: '+cur.t:['Oops, not that one.','Try a different letter.','Splat! Have another go.'][misses%3]);return false;
+  misses=oopsie();tone(220,.22,140);mood('no');say(misses>1&&cur.t?'Hint: '+cur.t:['Oops, not that one.','Try a different letter.','Splat! Have another go.'][misses%3]);return false;
 }
 async function win(){
-  const id=run,good=()=>[...cur.w].map(()=>'good'),star=misses<=(arcade()?1:0)&&!peeked;lock=true;slots(good());if(star)S.stars[cur.w]=1;else S.miss[cur.w]=(S.miss[cur.w]||0)+1;save();clue(true);
+  const id=run,good=()=>[...cur.w].map(()=>'good'),star=misses<=(arcade()?1:0)&&!peeked;lock=true;slots(good());if(star)S.stars[cur.w]=1;else if(!quest) S.miss[cur.w]=(S.miss[cur.w]||0)+1;save();clue(true);
   await wait(calm?200:420);if(id!==run)return;mood('eat');
   if(!calm)for(const x of [...document.querySelectorAll('#slots button')]){if(id!==run)return;x.classList.add('ate');tone(190,.07,120,0,'square',.06);await wait(100)}
   if(id!==run)return;await wait(200);if(id!==run)return;slots(good());mood('yum');[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08,'triangle',.07));confetti();wordOnly();if(kind==='vault'){await wait(1000);if(id!==run)return}
-  const last=star||cur.again||kind==='boss';if(last){results.push([cur.w,star?1:0]);done++}else queue.push({...cur,again:true});
+  const last=star||cur.again||kind==='boss'||quest;if(last){results.push([cur.w,star?1:0]);done++}else queue.push({...cur,again:true});
   if(kind==='boss'){say(['A lantern is free!','Two lanterns back!','Three! Dr. Inkorekt is wobbling.','One more to go!','You did it!'][done-1]);$('dots').children[done-1]?.classList.add('on');await wait(2500);if(id!==run)return;queue.length?word():finish();return}
-  say(!last?'You worked it out! It will come back once more.':star?['A window lights up!','Yum! You did it all by yourself.','Crunchy and correct!','Scrumptious spelling!'][rand(4)]:'You worked it out!');
+  say(!last?'You worked it out! It will come back once more.':star?[quest?'Crunch!':'A window lights up!','Yum! You did it all by yourself.','Crunchy and correct!','Scrumptious spelling!'][rand(4)]:'You worked it out!');
   $('tiles').hidden=true;helpers(false);$('next').hidden=false;if(arcade()){$('arena').hidden=true;$('drag').hidden=false}$('next').textContent=queue.length?'Next word':'Finish';$('next').focus({preventScroll:true});
 }
 async function check(){
   const id=run,ok=[...cur.w].map((l,i)=>put[i].l===l);if(ok.every(Boolean)){win();return}
-  lock=true;misses++;slots(ok.map(o=>o?'good':'bad'));mood('no');tone(240,.25,150);const right=ok.filter(Boolean).length;
+  lock=true;misses=oopsie();slots(ok.map(o=>o?'good':'bad'));mood('no');tone(240,.25,150);const right=ok.filter(Boolean).length;
   say(misses>1&&cur.t?'Hint: '+cur.t:right?`Nearly! ${right} ${right===1?'letter is':'letters are'} in the right place.`:'Achoo! Crumpet sneezed that one out. Try again.');
   await wait(1100);if(id!==run)return;ok.forEach((o,i)=>{if(!o){if(put[i].i>=0)tiles[put[i].i].used=false;put[i]=null}});lock=false;slots(ok.map(o=>o?'good':''));
 }
@@ -778,7 +821,7 @@ function make(A,l,html,cls){const b=document.createElement('button');b.className
 const relabel=(b,l)=>{b.dataset.l=l;b.lastElementChild.textContent=l;b.setAttribute('aria-label',l)};
 const press=(b,f)=>{b.onpointerdown=e=>{e.preventDefault();f()};b.onclick=e=>{if(e.detail===0)f()}};
 const go=(b,x,y,e='')=>b.style.transform=`translate(${x}px,${y}px) ${e}`;
-const me=(A,h=dragon())=>{const d=document.createElement('div');d.className='me';d.innerHTML=h;A.append(d);return d};
+const me=(A,h=star())=>{const d=document.createElement('div');d.className='me';d.innerHTML=h;A.append(d);return d};
 const shake=b=>{const t=b.lastElementChild;t.classList.remove('oops');void t.offsetWidth;t.classList.add('oops')};
 function loop(id,f){let t0=0;const tick=t=>{if(id!==run||$('arena').hidden)return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;if(!document.hidden)f(lock&&pos<cur.w.length?0:dt,t/1000);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 /* keeps the next letter on screen, then fills up with others */
@@ -865,7 +908,7 @@ const PLAY={
 };
 $('peek').onclick=()=>kind==='math'?mhelp():peek(false);$('hear').onclick=()=>kind==='math'?(abc()?(Q.again||askQ)():speak(Q.s)):read1();$('slow').onclick=()=>{const f=()=>speak(cur.w+'.',.7);recorded(cur.w)?playClip(cur.w+'-slow',f):f()};
 $('mode').onclick=()=>{if(lock)return;S.mode=S.mode==='keys'?'tiles':'keys';local();put=[];deal();slots()};
-$('next').onclick=()=>kind==='math'?(queue.length?mask():mfinish()):queue.length?word():finish();$('quit').onclick=()=>{run++;hushAll();home()};
+$('next').onclick=()=>kind==='math'?(queue.length?mask():mfinish()):queue.length?word():finish();$('quit').onclick=()=>{run++;hushAll();if(quest){quest=null;hearts();$('game').hidden=true;goIn(inRoom)}else home()};
 const hushAll=()=>{hushClip();try{tts?.stop();if(synth())speechSynthesis.cancel()}catch(e){}};
 const confetti=()=>confettiAt($(arcade()&&$('drag').hidden?'arena':'drag'),26);
 function confettiAt(el,n){if(calm)return;const r=el.getBoundingClientRect(),cols=['#f2608c','#a5dccd','#ffcf5c','#fff3e4','#9a6be0'],k=n<10?.45:1;for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${cols[i%5]};--x:${(rand(320)-160)*k}px;--y:${(rand(260)-110)*k}px`;document.body.append(b);setTimeout(()=>b.remove(),1400)}}
@@ -873,27 +916,32 @@ function fire(from,to,big){if(calm||!from||!to)return;const a=from.getBoundingCl
   for(let i=0;i<(big?16:4);i++){const e=document.createElement('i');e.className='flame';const z=(big?46:24)-i%4*5;e.style.cssText=`left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px;background:${['#ffcf5c','#f2608c','#fff3e4','#f9b27c','#9a6be0'][i%5]}`;document.body.append(e);
     const w=big?rand(70)-35:0;e.animate([{transform:'scale(.4) rotate(0)'},{transform:`translate(${(X-x)*.5+w}px,${(Y-y)*.5}px) scale(1.2) rotate(200deg)`,offset:.5},{transform:`translate(${X-x+w*.4}px,${Y-y}px) scale(.6) rotate(420deg)`,opacity:.9}],{duration:big?520:330,delay:i*(big?45:22),easing:'ease-in',fill:'backwards'}).onfinish=()=>e.remove()}}
 let after=home;
-function finish(){
-  run++;hushAll();const n=total(),got=WEAR.filter(w=>w[2]>before&&w[2]<=n+mathTotal()),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}
-  const boss=kind==='boss';if(boss)S.keys[room]=1;else farm().t++;farmSave();
+function finish(){if(questWon())return;
+  run++;hushAll();const n=total(),got=WEAR.filter(w=>!worn().includes(w[0])&&w[2]>before&&w[2]<=n+mathTotal()),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}
+  const boss=kind==='boss';if(boss)S.mk[id_(room)]=1;else farm().t++;farmSave();
   pane('end');$('list').textContent='';for(const[w,s]of results){const e=document.createElement('span');e.textContent=w;if(s)e.className='star';$('list').append(e)}
   const full=room!=='mine'&&litIn(ROOMS[room])===10;
-  if(boss&&won()){$('got').innerHTML=dragon()+muddle(true);$('eh').textContent='You saved the castle!';$('ep').textContent='Dr. Inkorekt only took the lights because he is afraid of the dark. Crumpet gave him a night light, and now they are best friends!';$('more').textContent='Hooray!';after=home}
-  else if(boss){$('got').innerHTML=dragon();$('eh').textContent=`You won the ${NAMES[room]} key!`;$('ep').textContent=['Dr. Inkorekt squelched away up the stairs, giggling.','Dr. Inkorekt dived out of the window with a cookie in each hand.','Dr. Inkorekt rode off on the biggest duck.','Dr. Inkorekt ran off wearing a crown on his foot.','Dr. Inkorekt waved a tiny white flag.'][room];const nx=Math.min(4,room+1);$('more').textContent=room<4&&!S.keys[nx]?`Open the ${NAMES[nx]} tower`:'Back to the castle';after=room<4&&!S.keys[nx]?()=>enter(nx):home}
-  else{$('got').innerHTML=dragon();$('eh').textContent=got.length?`New: ${got.map(g=>g[1].toLowerCase()).join(' and ')}!`:first===size?'Every word right!':'Crumpet is full!';
-    $('ep').textContent=room==='mine'||S.keys[room]?`${first} of ${size} words spelled with no help.`:full?'The whole tower is glowing, and Dr. Inkorekt has noticed!':`${litIn(ROOMS[room])} of 10 windows lit in this tower.`;
-    const face=full&&!S.keys[room];$('more').textContent=face?'Face Dr. Inkorekt':'Keep going';after=room==='mine'?()=>start('mine'):()=>enter(room)}
-  say2(boss?(won()?'saved':'key'):full&&!S.keys[room]?'tower':'round');gifted();
+  if(boss&&won()){$('got').innerHTML=star()+muddle(true);$('eh').textContent=`${pname()}, you saved your castle!`;$('ep').textContent='Dr. Inkorekt only took the lights because he is afraid of the dark. Crumpet gave him a night light, and now they are best friends!';$('more').textContent='Hooray!';after=home}
+  else if(boss){$('got').innerHTML=star();$('eh').textContent=`You won the ${NAMES[room]} key!`;$('ep').textContent=['Dr. Inkorekt squelched away up the stairs, giggling.','Dr. Inkorekt dived out of the window with a cookie in each hand.','Dr. Inkorekt rode off on the biggest duck.','Dr. Inkorekt ran off wearing a crown on his foot.','Dr. Inkorekt waved a tiny white flag.'][room];const nx=Math.min(4,room+1);$('more').textContent=room<4&&!K(nx)?`Open the ${NAMES[nx]} tower`:'Back to the castle';after=room<4&&!K(nx)?()=>enter(nx):home}
+  else{$('got').innerHTML=star();$('eh').textContent=got.length?`New: ${got.map(g=>g[1].toLowerCase()).join(' and ')}!`:first===size?'Every word right!':'Crumpet is full!';
+    $('ep').textContent=room==='mine'||(room!=='mine'&&K(room))?`${first} of ${size} words spelled with no help.`:full?'The whole tower is glowing, and Dr. Inkorekt has noticed!':`${litIn(ROOMS[room])} of 10 windows lit in this tower.`;
+    const face=full&&!(room!=='mine'&&K(room));$('more').textContent=face?'Face Dr. Inkorekt':'Keep going';after=room==='mine'?()=>start('mine'):()=>enter(room)}
+  say2(boss?(won()?'saved':'key'):full&&!(room!=='mine'&&K(room))?'tower':'round');gifted();
 }
 /* every finished round and every key earns a present */
-function gifted(){const big=kind==='math'?mboss:kind==='boss',pay_=big?40:15,nk=keysWon();farm().c+=pay_;farmSave();$('ep').insertAdjacentHTML('beforeend',`<br><span class="earn">${coin}+${pay_} coins</span>`);if(big&&!S.open&&ROOMS_IN.some(q=>q.need===nk))$('ep').insertAdjacentHTML('beforeend','<br>A new room is open inside the castle!');const next=after,label=$('more').textContent;$('more').textContent='Open your present!';$('got').insertAdjacentHTML('beforeend',img('gift','jig'));const last_=next===home||label==='Hooray!';after=()=>present(()=>{after=next;next();if(label==='Keep going'&&!$('card').hidden&&$('cgo').textContent==='Go!')$('cgo').click()},last_?'':label);$('more').focus({preventScroll:true})}
-$('more').onclick=()=>{$('fun').hidden=true;after()};$('back').onclick=()=>{$('fun').hidden=true;present(home,'')};
+function gifted(){const f=farm(),big=kind==='math'?mboss:kind==='boss',pay_=big?40:15,add=t=>$('ep').insertAdjacentHTML('beforeend',t);f.c+=pay_;f.rp=(f.rp===undefined?2:+f.rp||0)+1;const gift=big||f.rp>2;if(gift)f.rp=0;
+  add(`<br><span class="earn">${coin}+${pay_} coins</span>`);if(litAll()>=50&&!S.open){if(!f.dn||typeof f.dn!=='object')f.dn={};if(!f.dn[cid()]){f.dn[cid()]=1;add('<br><b>Every light is on! The castle door is open!</b>')}}farmSave();
+  const next=after,label=$('more').textContent,end_=next===home||label==='Hooray!',on=()=>{after=next;next();if(label==='Keep going'&&!$('card').hidden&&$('cgo').textContent==='Go!')$('cgo').click()};$('eplay').hidden=gift||end_;$('back').textContent=gift?'Castle':'Back to castle';giftDue=gift;
+  if(gift){$('more').textContent='Open your present!';$('got').insertAdjacentHTML('beforeend',img('gift','jig'));after=()=>present(on,end_?'':label)}
+  else{add(`<span class="nextgift">${pic('gift')}Present in ${3-f.rp} more ${f.rp===2?'round':'rounds'}</span>`);after=on}$('more').focus({preventScroll:true})}
+let giftDue=false;const playNow=()=>{const f=farm(),h=f.hi;$('fun').hidden=true;f.hi=1;farmHome();f.hi=h;arcadeF()};
+$('more').onclick=()=>{$('fun').hidden=true;after()};$('back').onclick=()=>{$('fun').hidden=true;giftDue?present(home,''):home()};$('eplay').onclick=playNow;
 
 /* ================= the numbers wing: BC grade 1 and grade 2 ================= */
 const ri=(a,b)=>a+rand(b-a+1), one=a=>a[rand(a.length)], svg=(w,h,x)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${x}</svg>`;
 const MROOMS=[{n:'Garden',k:'Garden',t:'Pumpkin patch sums',d:['Add up the pumpkins, make tens and find what is missing.','Add bigger numbers, make 100 and count in jumps.']},
  {n:'Jumps',k:'Jumps',t:'Dragon jumps',d:['Hop Crumpet along the number line to 20, then land on the answer.','Jump by tens and ones on the number line to 100, then land on the answer.']},
- {n:'Market',k:'Market',t:'Crumpet goes shopping',d:['Learn your coins and pay for snacks.','Mix your coins to pay the exact price.']},
+ {n:'Market',k:'Market',t:'The royal shopping trip',d:['Learn your coins and pay for snacks.','Mix your coins to pay the exact price.']},
  {n:'Balance',k:'Balance',t:'The great balance',d:['Make both sides of the scale equal.','Make both sides equal with bigger numbers.']},
  {n:'Puzzles',k:'Puzzles',t:'Puzzle attic',d:['Patterns, shapes, measuring and graphs.','Growing patterns, centimetres, shapes and graphs.']}];
 const near=(n,lo=0,hi=100,step=1)=>{const o=new Set([n]),c=mix([n-step,n+step,n-2*step,n+2*step,...(n>20?[n-10,n+10]:[n+3,n-3])]).filter(x=>x>=lo&&x<=hi);for(const x of c)if(o.size<4)o.add(x);return mix([...o])};
@@ -964,15 +1012,15 @@ const MAKE=[[ // ---- grade 1
 ]];
 /* rounds */
 let Q=null,kindIx=[],mboss=false,mrun=0;
-function mstory(){card('More trouble upstairs!',muddle(),'Dr. Inkorekt has a cousin called Squiggle, who has scrambled every number in the castle!','Not again!',()=>card('Crumpet is on the case',dragon(),'Solve number puzzles to light the windows and win a key in each tower. You can switch between grade 1 and grade 2 any time.','Let\'s go!',()=>{S.mi=1;save();menter(here())}))}
+function mstory(){card('More trouble upstairs!',muddle(),'Dr. Inkorekt has a cousin called Squiggle, who has scrambled every number in the castle!','Not again!',()=>card(pname()+' is on the case',star(),'Solve number puzzles to light the windows and win a key in each tower. You can switch between grade 1 and grade 2 any time.','Let\'s go!',()=>{S.mi=1;save();menter(here())}))}
 function menter(i){
   if(!opened(i)){tone(220,.2,150);card('This tower is locked',muddle(),`Win the key in the ${RM()[i-1].k} tower to open it.`,'Okay',home);return}
-  if(Lit(i)===10&&!K(i)){card('Face-off!',dragon()+muddle(),`Every window is lit, and ${abc()?'Dr. Inkorekt is wobbling mad! Answer 5 puzzles to blast him':'Squiggle is hopping mad. Solve 5 puzzles to blast him down to size'} and win the ${RM()[i].k} key.`,'I\'m ready!',()=>mstart(i,true));if(FACE[i])faceOff(i);return}
-  card(RM()[i].t,dragon(),RM()[i].d[S.grade-1],'Go!',()=>mstart(i,false));
+  if(Lit(i)===10&&!K(i)){card('Face-off!',star()+muddle(),`Every window is lit, and ${abc()?'Dr. Inkorekt is wobbling mad! Answer 5 puzzles to blast him':'Squiggle is hopping mad. Solve 5 puzzles to blast him down to size'} and win the ${RM()[i].k} key.`,'I\'m ready!',()=>mstart(i,true));if(FACE[i])faceOff(i);return}
+  card(RM()[i].t,star(),RM()[i].d[S.grade-1],'Go!',()=>mstart(i,false));
 }
 function mstart(i,b){room=i;kind='math';mboss=b;before=total()+mathTotal();results=[];done=0;size=5;const g=BOOK()[i],ix=mix([...g.keys()]);let last='';
   queue=Array.from({length:5},(_,j)=>{const f=ix[j%ix.length];let q,t=0;do q=g[f]();while(q.q+q.pic===last&&t++<8);last=q.q+q.pic;return{f,q}});
-  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className=b?'boss':'';$('drag').innerHTML=b?dragon()+muddle():`<div class="pl">${img(farm().love>=LOVE[1]?'un_wing':'un')}</div>${dragon()}<div class="pl">${doll()}</div>`;scrollTo(0,0);music('castle');level();mask()}
+  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className=b?'boss':'';$('drag').innerHTML=b?star()+muddle():`<div class="pl">${img(farm().love>=LOVE[1]?'un_wing':'un')}</div><div class="pl star">${doll()}</div>${dragon()}`;scrollTo(0,0);music('castle');level();mask()}
 function mask(){
   run++;mrun=run;const it=queue.shift();cur={w:'',f:it.f,again:it.again};Q=it.q;misses=0;peeked=false;lock=false;pos=0;
   $('next').hidden=true;helpers(true);$('slots').hidden=$('tiles').hidden=$('slow').hidden=true;$('mode').style.visibility='hidden';$('hear').hidden=!(Q.v||Q.t==='hunt'||tts||synth());$('peek').lastElementChild.textContent='Help me';
@@ -981,10 +1029,10 @@ function mask(){
   SHOW[Q.t]($('arena'));if(abc())(Q.again||askQ)();else{hushClip();speak(Q.s);duck(3500)}
 }
 const mood2=(D,c)=>D.querySelector('.dr')?.setAttribute('class','dr '+c);
-const no=t=>{misses++;tone(220,.22,140);mood('no');say(misses>1?'Hint: '+Q.h:t)};
+const no=t=>{misses=oopsie();tone(220,.22,140);mood('no');say(misses>1?'Hint: '+Q.h:t)};
 function mhelp(){if(lock)return;peeked=true;say(Q.h);if(abc()){Q.point?.()?.classList.add('glow');(Q.again||askQ)()}}
 const SHOW={
- pick(A){A.innerHTML=`<div id="pic" class="${Q.pic?'':'plain'}">${Q.pic||dragon()}</div><div id="ans"></div>`;for(const o of Q.o){const b=document.createElement('button');if(SH[o]){b.innerHTML=icon(o);b.setAttribute('aria-label',o)}else{b.textContent=o;if(Q.o.some(x=>String(x).length>4))b.style.fontSize=innerWidth>=700?'30px':'21px'}
+ pick(A){A.innerHTML=`<div id="pic" class="${Q.pic?'':'plain'}">${Q.pic||star()}</div><div id="ans"></div>`;for(const o of Q.o){const b=document.createElement('button');if(SH[o]){b.innerHTML=icon(o);b.setAttribute('aria-label',o)}else{b.textContent=o;if(Q.o.some(x=>String(x).length>4))b.style.fontSize=innerWidth>=700?'30px':'21px'}
    b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;if(o===Q.a){b.classList.add('yes');mwin()}else{b.classList.add('no');no('Not quite. Try another one.')}};$('ans').append(b)}},
  bal(A){const draw=(x,t)=>$('pic').innerHTML=scale(Q.l,`${Q.f} + ${x}`,t);A.innerHTML='<div id="pic"></div><div id="ans"></div>';draw('?',-1.6);
    for(const o of Q.o){const b=document.createElement('button');b.textContent=o;b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;const d=Q.f+o-Q.L;draw(o,Math.sign(d)*1.6);if(!d){b.classList.add('yes');mwin()}else{b.classList.add('no');no(d>0?'Too heavy! The right side dropped.':'Too light! The right side floated up.')}};$('ans').append(b)}},
@@ -997,17 +1045,17 @@ const SHOW={
    const l=document.createElement('button');l.id='land';l.textContent='Pay';l.style.cssText='--c:#f2b134;font-size:24px';l.onclick=()=>{if(lock)return;const n=sum();if(n===Q.a)mwin();else no(!n?'Put some coins in first.':n<Q.a?`That is ${money(n)}. You need a bit more.`:`That is ${money(n)}. That is too much.`)};$('ans').append(l)}
 };
 async function mwin(){
-  lock=true;const id=run,star=misses<=(Q.L?.length>2?1:0)&&!peeked,last=star||cur.again;[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08));
+  lock=true;const id=run,star=misses<=(Q.L?.length>2?1:0)&&!peeked,last=star||cur.again||quest;[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08));
   const u=$('clue').querySelector('u');if(u&&u.textContent==='?')u.textContent=Q.a;confettiAt($('arena'),26);
   if(star&&!mboss)S.m[id_(room)]=Math.min(10,Lit(room)+1);if(last){results.push([Q.q.includes('<u>?</u>')?Q.q.replace('<u>?</u>',Q.a):RM()[room].k,star?1:0]);done++}else queue.push({f:cur.f,q:BOOK()[room][cur.f](),again:true});save();
-  say(!last?'You worked it out! Here comes one more like it soon.':mboss?(abc()?['Zap! Dr. Inkorekt shrinks.','Pow! He is getting smaller.','Dr. Inkorekt hiccups the letter z.']:['Zap! Squiggle shrinks.','Pow! It is getting smaller.','Squiggle hiccups a number five.'])[rand(3)]:star?['A window lights up!','Brilliant thinking!','Crumpet does a happy wiggle!','You cracked it!'][rand(4)]:'You worked it out!');
+  say(!last?'You worked it out! Here comes one more like it soon.':mboss?(abc()?['Zap! Dr. Inkorekt shrinks.','Pow! He is getting smaller.','Dr. Inkorekt hiccups the letter z.']:['Zap! Squiggle shrinks.','Pow! It is getting smaller.','Squiggle hiccups a number five.'])[rand(3)]:star?[quest?'Correct!':'A window lights up!','Brilliant thinking!','Crumpet does a happy wiggle!','You cracked it!'][rand(4)]:'You worked it out!');
   if(mboss){const D=$('drag'),m=D.querySelector('.mu');mood2(D,'eat');fire(D.querySelector('.dr'),m,true);tone(150,.7,620,.1,'sawtooth',.06);setTimeout(()=>{if(id===run){confettiAt(m,22);if(last)m.style.transform=`scale(${1-.15*done}) rotate(${done%2?14:-12}deg)`}},620);await wait(2100);if(id!==run)return;queue.length?mask():mfinish();return}
   await wait(calm?500:1100);if(id!==run)return;if(abc()){while(performance.now()<talkEnd&&id===run)await wait(80);if(id!==run)return;await wait(150);if(id===run)queue.length?mask():mfinish();return}$('arena').hidden=true;helpers(false);$('drag').hidden=false;mood('yum');$('next').hidden=false;$('next').textContent=queue.length?'Next puzzle':'Finish';$('next').focus({preventScroll:true});
 }
-function mfinish(){
-  run++;const n=total()+mathTotal(),got=WEAR.filter(w=>w[2]>before&&w[2]<=n),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}if(mboss)S.mk[id_(room)]=1;else farm().t++;farmSave();
+function mfinish(){if(questWon())return;
+  run++;const n=total()+mathTotal(),got=WEAR.filter(w=>!worn().includes(w[0])&&w[2]>before&&w[2]<=n),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}if(mboss)S.mk[id_(room)]=1;else farm().t++;farmSave();
   pane('end');$('list').textContent='';for(const[w,x]of results)if(/[=≠]/.test(w)){const e=document.createElement('span');e.textContent=w;if(x)e.className='star';$('list').append(e)}
-  const nx=room+1,full=Lit(room)===10&&!K(room);$('got').innerHTML=dragon()+(mboss&&won()?muddle(true):'');
+  const nx=room+1,full=Lit(room)===10&&!K(room);$('got').innerHTML=star()+(mboss&&won()?muddle(true):'');
   if(mboss&&won()&&abc()){$('eh').textContent=S.al===1?'You know your letters!':'Super word detective!';$('ep').textContent='Dr. Inkorekt only knocked the letters over because he was trying to write to you. His note says: I like you!';$('more').textContent='Hooray!';const up=S.al===1;after=()=>{if(up){S.al=2;save()}home()}}
   else if(mboss&&won()){$('eh').textContent=`Grade ${S.grade} castle saved!`;$('ep').textContent='Squiggle only scrambled the numbers because it could not count high enough for hide-and-seek. Now you can teach it!';$('more').textContent='Hooray!';after=home}
   else if(mboss){$('eh').textContent=`You won the ${RM()[room].k} key!`;$('ep').textContent=(abc()?['Dr. Inkorekt slipped on a lily pad. Splat!','Dr. Inkorekt ran off with one big sock and one small sock.','Dr. Inkorekt hid under a hat. Everyone can see him.','Dr. Inkorekt floated away on a balloon.','']:['Squiggle rolled away inside a pumpkin.','Squiggle hopped off, counting its toes.','Squiggle paid for a cookie with a button and ran.','Squiggle slid off the scale with a splat.','Squiggle folded itself into a triangle.'])[room];const go2=room<4&&!K(nx);$('more').textContent=go2?`Open the ${RM()[nx].k} tower`:'Back to the castle';after=go2?()=>menter(nx):home}
@@ -1089,7 +1137,7 @@ const ABC=[[ // ---- first letters
 ]];
 const LR=[[['Letters','Lily pad letters','Listen for the letter, then hop Crumpet onto it.'],['Pairs','Big and small','Every letter comes in big and small. Find the pairs!'],['Starts','First sounds','Say the picture\'s name. What letter does it start with?'],['Sounds','Ends, middles and rhymes','Listen for ends, middles and rhymes.'],['Teams','Letter teams','Some letters work as a team, like s and h in ship. Find the missing team!']],
  [['Blends','Letter slides','Letters can slide together, like s and t in star. Find the pair!'],['Vowels','Vowel teams','Vowels team up too, like o and a in boat. Find the team!'],['Capitals','Capital letters','Names, days, months and the start of a sentence all need a big letter.'],['Marks','Tell, ask or shout','Does it tell, ask or shout? Pick the mark that goes at the end.'],['Fix it','Sentence repair shop','Dr. Inkorekt splattered these sentences. Fix them all!']]].map(a=>a.map(([n,t,d],i)=>({n,k:NAMES[i],t,d:[d,d]})));
-function lstory(){card('Runaway letters!',muddle(),'Dr. Inkorekt has knocked over the alphabet, and the letters have tumbled all over the castle!','Oh no!',()=>card('Crumpet can catch them',dragon(),'Help Crumpet catch the letters and put them back. Every tower has a new trick to learn!','Let\'s go!',()=>{S.ai=1;save();menter(here())}))}
+function lstory(){card('Runaway letters!',muddle(),'Dr. Inkorekt has knocked over the alphabet, and the letters have tumbled all over the castle!','Oh no!',()=>card(pname()+' and Crumpet can help!',star(),'Help Crumpet catch the letters and put them back. Every tower has a new trick to learn!','Let\'s go!',()=>{S.ai=1;save();menter(here())}))}
 const pals=()=>mboss?'':`<div class="pals">${img('un')}${dragon()}${doll()}</div>`;
 const yes=()=>one(['p_yes','p_found','p_great']);
 const askQ=()=>seq(Q.v,Q.s);
@@ -1106,7 +1154,7 @@ Object.assign(SHOW,{
   const ask=()=>seq(at||!Q.v?[Q.up?'p_fbig':'p_letter','@'+Q.L[at]]:Q.show?[...Q.v]:Q.v,`Find the letter ${Q.L[at]}`);Q.again=ask;Q.point=()=>all.find(o=>o.l===Q.L[at])?.b;Q.h=Q.show?'Look for the letter with the same name.':'Tap Hear it to listen again.';
   const tap=o=>{if(lock||o.gone)return;if(o.l===Q.L[at]){o.gone=true;knew(o.l,!slip);slip=0;o.b.classList.add('gone');o.b.lastElementChild.textContent='';go(d,o.x,o.y-10);confettiAt(o.b,10);tone(560,.12,880);const u=$('clue').querySelectorAll('u')[at];if(u)u.textContent=up(o.l);at++;all.forEach(q=>q.b.classList.remove('glow'));
      if(at===Q.L.length){Q.av=['@'+o.l];wins()}else setTimeout(()=>{if(id===run)ask()},420)}
-    else{slip++;knew(Q.L[at],false);shake(o.b);misses++;tone(220,.18,150);say(`That is ${up(o.l)}. ${misses>1?'Tap Help me for a clue.':'Listen again.'}`);seq(['@'+o.l,...(Q.show?['p_try']:[Q.up?'p_fbig':'p_letter','@'+Q.L[at]])])}};
+    else{slip++;knew(Q.L[at],false);shake(o.b);misses=oopsie();tone(220,.18,150);say(`That is ${up(o.l)}. ${misses>1?'Tap Help me for a clue.':'Listen again.'}`);seq(['@'+o.l,...(Q.show?['p_try']:[Q.up?'p_fbig':'p_letter','@'+Q.L[at]])])}};
   const k=Q.skin==='pad'?3:9;loop(id,(dt,t)=>{for(const o of all)if(!calm)go(o.b,o.x+(Q.skin==='bubble'?Math.sin(t*.9+o.p)*7:0),o.y+Math.sin(t*1.5+o.p)*k)});if(calm)all.forEach(o=>go(o.b,o.x,o.y))},
  /* tap a big letter and its small partner */
  pairs(A){
@@ -1136,20 +1184,20 @@ function marks(B,R_,a,o,done_){const g=document.createElement('u');g.className='
   for(const c of o){const b=document.createElement('button');b.textContent=c;b.dataset.o=c;b.setAttribute('aria-label',{'.':'Period','?':'Question mark','!':'Exclamation mark',',':'Comma'}[c]);b.onclick=()=>{if(lock||b.classList.contains('no'))return;if(c===a){b.classList.add('yes');g.textContent=c;say(MARK[a]);done_()}else{b.classList.add('no');no(c===','?'A comma is for the middle, not the end.':'Listen to how it sounds.');seq(['p_try'])}};B.append(b)}}
 /* everything a player owns in the meadow, with older farms brought along */
 const LOVE=[8,25];
-const farm=()=>{if(!S.farm||typeof S.farm!=='object')S.farm={c:0,t:2};const f=S.farm;for(const k of['crops','un','pos'])if(!f[k]||typeof f[k]!=='object'||Array.isArray(f[k]))f[k]={};for(const k of['own','ord','pets','gowns','heads'])if(!Array.isArray(f[k]))f[k]=[];
-  if(f.doll===undefined&&PLAYERS[player].set===SMALL){f.doll=2;f.gown??=1}
+const farm=()=>{if(!S.farm||typeof S.farm!=='object')S.farm={c:0,t:2};const f=S.farm;for(const k of['crops','un','pos'])if(!f[k]||typeof f[k]!=='object'||Array.isArray(f[k]))f[k]={};if(!f.acc||typeof f.acc!=='object')f.acc={};if(!f.on||typeof f.on!=='object')f.on={};for(const k of['own','ord','pets','gowns','heads','accs'])if(!Array.isArray(f[k]))f[k]=[];
+  if(f.doll===undefined&&PLAYERS[player].young){f.doll=2;f.gown??=1}
   for(const k of['c','t','love','doll','gown','gifts'])f[k]=+f[k]||0;f.lv=+f.lv||1;if(f.head===undefined)f.head=1;for(const g of[0,1])if(!f.gowns.includes(g))f.gowns.push(g);for(const g of[0,1])if(!f.heads.includes(g))f.heads.push(g);
   if(!f.v){f.v=6;for(const[a,b]of[['plum','grape'],['carrot','blue']])if(f.crops[a]){f.crops[b]=(f.crops[b]||0)+f.crops[a];delete f.crops[a]}f.own=f.own.map(k=>({crow:'swing',hens:'mushroom',pond:'pond_d'})[k]||k);f.ord=[]}
   f.own=f.own.filter(k=>DECO.some(d=>d[0]===k));f.pets=f.pets.filter(k=>PETS[k]);return f};
 const farmSave=()=>{S.ftm=Date.now();save()};
 const foeName=()=>num()?'Squiggle':'Dr. Inkorekt';
 let fid=0,dressed=false;
-function faceOff(i){const k=FACE[i];card('Face-off!',k==='match'?muddle()+HOWTO:k==='ride'?img('un_run1')+muddle():dragon()+muddle(),FUN[k].boss.replaceAll('Dr. Inkorekt',foeName()),'I\'m ready!',()=>fun(k,{boss:i}))}
+function faceOff(i){const k=FACE[i];card('Face-off!',k==='match'?muddle()+HOWTO:k==='ride'?img('un_run1')+muddle():star()+muddle(),FUN[k].boss.replaceAll('Dr. Inkorekt',foeName()),'I\'m ready!',()=>fun(k,{boss:i}))}
 function fun(k,o={}){
-  const id=++fid;run++;hushAll();loadLetters();for(const s of['home','game','farm','dress'])$(s).hidden=true;pane('');$('fun').hidden=false;$('fun').className=k+(o.boss===undefined?'':' vs');const F=$('field');F.innerHTML='';F.onpointerdown=F.onpointermove=null;scrollTo(0,0);music('game');
-  $('fquit').lastChild.textContent=o.boss===undefined?'Meadow':'Castle';$('fquit').onclick=()=>{fid++;o.boss===undefined?farmHome():home()};
+  const id=++fid;run++;hushAll();loadLetters();for(const s of['home','game','farm','dress','rooms'])$(s).hidden=true;pane('');$('fun').hidden=false;$('fun').className=k+(o.boss===undefined||o.room&&k==='match'?'':' vs');const F=$('field');F.innerHTML='';F.onpointerdown=F.onpointermove=null;scrollTo(0,0);music('game');
+  $('fquit').lastChild.textContent=o.room?'Back':o.boss===undefined?'Meadow':'Castle';$('fquit').onclick=()=>{fid++;o.room?goIn(inRoom):o.boss===undefined?farmHome():home()};
   const live=()=>id===fid&&!$('fun').hidden, tell=t=>{$('goal').textContent=t}, meter=p=>{$('fill').style.width=Math.max(0,Math.min(100,p*100))+'%'};
-  const end=(ok,haul={},title='')=>{if(!live())return;fid++;o.boss===undefined?reap(k,haul,title):ok?beat(o.boss,k):card('So close!',muddle(true),`${foeName()} just got there first. Ready for another go?`,'Try again',()=>fun(k,{...o,ease:Math.min(2.800,(o.ease||0)+.8)}))};
+  const end=(ok,haul={},title='')=>{if(!live())return;fid++;if(o.room){$('fun').hidden=true;o.room.done(ok);return}o.boss===undefined?reap(k,haul,title):ok?beat(o.boss,k):card('So close!',muddle(true),`${foeName()} just got there first. Ready for another go?`,'Try again',()=>fun(k,{...o,ease:Math.min(2.800,(o.ease||0)+.8)}))};
   RUN[k](F,o,{live,tell,meter,end});
 }
 const ticks=(live,f)=>{let t0=0;const go=t=>{if(!live())return;const dt=Math.min(.05,(t-t0)/1000||0);t0=t;if(!document.hidden)f(dt,t/1000);requestAnimationFrame(go)};requestAnimationFrame(go)};
@@ -1157,24 +1205,25 @@ const ticks=(live,f)=>{let t0=0;const go=t=>{if(!live())return;const dt=Math.min
 function beat(i,k){const f=farm(),fresh_=!has(k);f.un[k]=1;f.t+=2;farmSave();room=i;results=[];size=0;before=total()+mathTotal();if(math()){mboss=true;kind='math';mfinish()}else{kind='boss';finish()}
   if(fresh_)$('ep').textContent+=` You can now play ${FUN[k].n} in the meadow!`;[523,659,784,1047].forEach((q,j)=>tone(q,.2,q,j*.09))}
 function reap(k,haul,title){const f=farm();let n=0,c=haul.coins||0;delete haul.coins;f.c+=c;for(const c in haul){f.crops[c]=(f.crops[c]||0)+haul[c];n+=haul[c]}farmSave();
-  card(title||(n?'What a harvest!':'Good try!'),dragon(),n?`You brought home ${n} treats${c?` and ${c} coins`:''}. Feed them to your unicorn, or sell them at the market.`:'The meadow is always happy to see you.','To the meadow',farmHome);
+  card(title||(n?'What a harvest!':'Good try!'),star(),n?`You brought home ${n} treats${c?` and ${c} coins`:''}. Feed them to your unicorn, or sell them at the market.`:'The meadow is always happy to see you.','To the meadow',farmHome);
   if(n)$('cp').insertAdjacentHTML('beforeend',`<div class="haul">${Object.entries(haul).map(([c,q])=>`<span>${crop(c)}${q}</span>`).join('')}</div>`)}
 const RUN={
  /* gallop, jump and float */
  ride(F,o,{live,tell,meter,end}){
-  const vs=o.boss!==undefined,W=F.clientWidth,H=F.clientHeight,Q=Math.max(.72,Math.min(1.500,Math.min(W/560,H/560)*1.150)),G=H*.86,goal=20,uw=190*Q,uh=uw*.826,ux=W*(W>H?.2:.27),bw=Math.ceil(H*2.333);let y=0,vy=0,jumps=0,sc_=0,sp=0,n=0,left=40,next_=1.200,trip=0,over=false,kind_=0,fr=0;const got={},it=[],trail=[];
-  F.innerHTML=`<div id="strip" style="width:${bw*2}px">${img('bg_ride')}${img('bg_ride','flip')}</div><canvas id="bow" width="${Math.ceil(W/2)}" height="${Math.ceil(H/2)}"></canvas>${vs?`<div class="foe" style="--s:${Q}"><div>${muddle()}</div></div>`:''}<div id="uni" style="width:${uw}px;height:${uh}px;margin:${-uh}px 0 0 ${-uw/2}px">${img('un_run1')}${img('un_run2')}</div>`;
+  const vs=o.boss!==undefined,W=F.clientWidth,H=F.clientHeight,Q=Math.max(.72,Math.min(1.500,Math.min(W/560,H/560)*1.150)),G=H*.86,goal=o.room?.goal||20,uw=190*Q,uh=uw*.826,ux=W*(W>H?.2:.27),bw=Math.ceil(H*2.333);let y=0,vy=0,jumps=0,sc_=0,sp=0,n=0,left=o.room?50+o.room.ease*8:40,next_=1.200,trip=0,over=false,kind_=0,fr=0;const got={},it=[],trail=[];
+  F.innerHTML=`<div id="strip" style="width:${bw*2}px">${img('bg_ride')}${img('bg_ride','flip')}</div><canvas id="bow" width="${Math.ceil(W/2)}" height="${Math.ceil(H/2)}"></canvas>${vs?`<div class="foe" style="--s:${Q}"><div>${muddle()}</div></div>`:''}<div id="uni" style="width:${uw}px;height:${uh}px;margin:${-uh}px 0 0 ${-uw/2}px"><div class="rider">${doll()}</div>${img('un_run1')}${img('un_run2')}</div>`;
   const u=$('uni'),land=$('strip'),foe=F.querySelector('.foe'),cx=$('bow').getContext('2d'),COL=['#f2849e','#f9b27c','#fbe08a','#a9d8a0','#8fc7e8','#c3a6e6'];land.querySelectorAll('img').forEach(i=>i.style.width=bw+'px');
   const jump=e=>{e?.preventDefault?.();if(over)return;if(jumps===0){vy=-Math.sqrt(2*2300*Q*H*.3/Math.max(.7,Q)*.72);jumps=1;tone(330,.22,700,0,'sine',.08)}else if(jumps===1){vy=-Math.sqrt(2*2300*Q*H*.2/Math.max(.7,Q)*.72);jumps=2;tone(500,.22,980,0,'sine',.08);puff(ux,G-y-uh*.4)}};F.onpointerdown=jump;F.tapJump=jump;
   const key=e=>{if(!live()){removeEventListener('keydown',key);return}if(e.key===' '||e.key==='ArrowUp')jump(e)};addEventListener('keydown',key);
   const puff=(x,yy)=>{if(calm)return;for(let i=0;i<5;i++){const e=document.createElement('i');e.className='crumb';e.style.cssText=`left:${x}px;top:${yy}px;background:${COL[i]}`;F.append(e);const a=Math.random()*6.283;e.animate([{transform:'scale(1.300)'},{transform:`translate(${Math.cos(a)*46}px,${Math.sin(a)*46}px) scale(.2)`,opacity:.3}],{duration:420}).onfinish=()=>e.remove()}};
   const add=(k,x,h,z=54)=>{const e=document.createElement('div');e.className='drop';const s=z*Q;e.style.cssText=`width:${s}px;height:${s*(k==='fence'?.736:1)}px;margin:${k==='fence'||k==='splat'?-s*(k==='fence'?.736:.62):-s/2}px 0 0 ${-s/2}px`;e.innerHTML=img(k);F.append(e);it.push({k,e,x,h,z:s})};
   const wave=()=>{const x=W+90*Q,p=kind_++%5;if(p===0)for(let i=0;i<4;i++)add('star',x+i*62*Q,70*Q);else if(p===1){add('fence',x+90*Q,0,128);for(let i=0;i<4;i++)add('star',x+i*60*Q,(130+Math.sin(i/3*Math.PI)*70)*Q)}else if(p===2)for(let i=0;i<4;i++)add(one(CK),x+i*64*Q,(i%2?210:120)*Q,50);else if(p===3){add('splat',x+80*Q,0,112);for(let i=0;i<3;i++)add('star',x+(20+i*60)*Q,190*Q)}else{for(let i=0;i<6;i++)add(i===5?'heart':'star',x+i*58*Q,(80+i*38)*Q,i===5?66:54)}};
-  const show=()=>{tell(vs?`${Math.max(0,goal-n)} stars to go`:`${Math.ceil(left)} seconds, ${n} stars`);meter(vs?n/goal:left/40)};show();
+  const show=()=>{tell(o.room?`${Math.max(0,goal-n)} stars to go, ${Math.max(0,Math.ceil(left))} seconds`:vs?`${Math.max(0,goal-n)} stars to go`:`${Math.ceil(left)} seconds, ${n} stars`);meter(vs?n/goal:left/40)};show();
   ticks(live,(dt,t)=>{if(!over||vs){sp+=((over?120:250*Q+Math.min(90,sc_*.01))-sp)*Math.min(1,dt*(trip>0?.8:2.500))}if(over)sp*=.97;sc_+=sp*dt;trip-=dt;vy+=2300*Q*dt*(jumps===2&&vy>0?.42:1);y=Math.max(0,y-vy*dt);if(y===0&&vy>0){vy=0;jumps=0}
     land.style.transform=`translate(${-(sc_*.55)%(bw*2)}px,0)`;if((sc_*.55)%(bw*2)>bw*2-W)land.style.transform=`translate(${-(sc_*.55)%(bw*2)+0}px,0)`;fr+=dt*(sp/(70*Q));u.className=(y>0?jumps===2:Math.floor(fr)%2)?'b':'';u.style.transform=`translate(${ux}px,${G-y+(y?0:Math.sin(t*16)*4)}px) rotate(${Math.max(-16,Math.min(16,vy*.018))}deg)`;u.style.opacity=trip>0&&Math.floor(t*12)%2?.45:1;
     trail.push([sc_,G-y-uh*.36]);while(trail.length&&sc_-trail[0][0]>W*.7)trail.shift();cx.clearRect(0,0,W,H);if(!calm){cx.lineWidth=5.500*Q;for(let c=0;c<6;c++){cx.strokeStyle=COL[c];cx.beginPath();for(let i=0;i<trail.length;i+=2){const p=trail[i],X=(ux-uw*.3-(sc_-p[0])*.62)/2,Y=(p[1]+(c-2.500)*11*Q*.95+Math.sin((p[0])*.02)*4)/2;i?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.stroke()}}
     if(foe)foe.style.transform=`translate(${W*.8+Math.sin(t*1.300)*W*.07}px,${H*.24+Math.sin(t*2.700)*14}px)`;
+    if(!over&&o.room){left-=dt;show();if(left<=0){over=true;shoutF('Out of time!');setTimeout(()=>end(false),1300)}}
     if(!over){if(!vs){left-=dt;if(left<=0){over=true;show();shoutF('Yay!');const haul={...got,coins:n};setTimeout(()=>end(true,haul,`${n} stars!`),1300);return}show()}if((next_-=dt)<=0){wave();next_=1.900}}
     for(let i=it.length-1;i>=0;i--){const z=it[i];z.x-=sp*dt;const yy=G-z.h;z.e.style.transform=`translate(${z.x}px,${yy+(z.h?Math.sin(t*4+z.x*.01)*5:6)}px)`;if(z.x<-140*Q){z.e.remove();it.splice(i,1);continue}if(over)continue;
       const bad=z.k==='fence'||z.k==='splat',dx=Math.abs(z.x-(ux+uw*.12)),my=G-y-uh*.45;if(bad){if(dx<uw*.2&&y<z.z*(z.k==='fence'?.42:.2)&&trip<=0){trip=1.300;sp*=.35;tone(200,.3,90,0,'sawtooth',.06);shoutF(z.k==='fence'?'Bonk!':'Splat!')}}
@@ -1185,9 +1234,10 @@ const RUN={
 
  /* line up crops; bigger matches make rockets, planes, bombs and rainbow balls */
  match(F,o,{live,meter,end}){
-  const vs=o.boss!==undefined,wide=F.clientWidth>=600,C=wide?7:6,R=wide?8:7,lv=vs?0:(farm().lv||1),KS=PLAYERS[player].set===SMALL?CK.slice(0,4):CK;
-  const goal=vs?(o.lvl>1?130:85):0,B=[];let sel=null,busy=true,n=0,moves=20,turns=0,drag=null,idle=0,over=false;const got={},want={};
+  const rm_=o.room,vs=o.boss!==undefined&&!rm_,wide=F.clientWidth>=600,C=wide?7:6,R=wide?8:7,lv=vs?0:rm_?rm_.n:(farm().lv||1),KS=PLAYERS[player].young?CK.slice(0,4):CK;
+  const goal=vs?(o.lvl>1?130:85):0,B=[];let sel=null,busy=true,n=0,moves=rm_?22-Math.floor(rm_.n/6)+rm_.ease*3:20,turns=0,drag=null,idle=0,over=false;const got={},want={};
   if(!vs){for(const k of mix(KS).slice(0,lv<3?2:3))want[k]=Math.min(24,(lv<3?15:11)+lv);if(lv>3&&lv%2===0)want.ink=Math.min(12,4+lv)}
+  if(rm_){for(const k in want)delete want[k];for(const k of mix(KS).slice(0,lv<6?2:3))want[k]=Math.min(24,11+Math.floor(lv*.45));if(lv>7)want.ink=Math.min(12,3+Math.floor(lv/3))}
   F.innerHTML='<div id="board"></div>'+(vs?`<div id="rival">${muddle()}</div>`:'');const bd=$('board'),cell=Math.floor(Math.min((F.clientWidth-20)/C,(F.clientHeight-(vs?Math.min(150,F.clientHeight*.2):20)-20)/R));
   bd.style.cssText=`width:${cell*C}px;height:${cell*R}px`;
   const at=(r,c)=>B[r]?.[c], all=()=>B.flat().filter(Boolean), cx=c=>(c+.5)*cell;
@@ -1211,7 +1261,7 @@ const RUN={
     for(let r=0;r<R;r++)for(let c=0;c<C;c++)B[r][c]=mk(r,c,B[r][c].k,r-R)}
   const blot=(q=1)=>{for(const t of mix(all().filter(t=>t.k&&!t.ink)).slice(0,q)){t.ink=true;t.e.classList.add('inked')}};
   const left=()=>Object.values(want).reduce((a,b)=>a+b,0);
-  const show=()=>{const g=$('goal');if(vs){g.textContent=`Pelt ${foeName()}! ${Math.max(0,goal-n)} to go`;meter(n/goal)}else{g.innerHTML=Object.entries(want).map(([k,q])=>`<span class="wn">${k==='ink'?BLOT:crop(k)}${q||'✓'}</span>`).join('')+`<span class="mv">${moves} ${moves===1?'swap':'swaps'}</span>`;meter(moves/20)}};
+  const show=()=>{const g=$('goal');if(vs){g.textContent=`Pelt ${foeName()}! ${Math.max(0,goal-n)} to go`;meter(n/goal)}else{g.innerHTML=Object.entries(want).map(([k,q])=>`<span class="wn">${k==='ink'?BLOT:crop(k)}${q||'✓'}</span>`).join('')+`<span class="mv">${moves} ${moves===1?'swap':'swaps'}</span>`;meter(moves/(rm_?22-Math.floor(rm_.n/6)+rm_.ease*3:20))}};
   /* ---- bangs ---- */
   const fx=(cls,html,x,y,size)=>{const e=document.createElement('div');e.className='fx '+cls;e.style.cssText=`left:${x-size/2}px;top:${y-size/2}px;width:${size}px;height:${size}px`;e.innerHTML=html;bd.append(e);return e};
   const later=(ms,f)=>calm?f():setTimeout(()=>live()&&f(),ms);
@@ -1259,7 +1309,7 @@ const RUN={
       for(let z=0;z<4;z++){const ps=all().filter(t=>t.p&&!t.ink);if(!ps.length)break;const M=new Map();ps.forEach((t,i)=>{if(!M.has(t)){M.set(t,i*170);blast(t.p,t.r,t.c,i*170,M)}});if(!await clear(M)||!await cascade())return}}
     else{fire(bd,$('rival'),true);$('rival').firstElementChild.style.transform='scale(.05) rotate(500deg)';confettiAt($('rival'),26);await wait(1000)}
     finishUp(true)}
-  function finishUp(ok){if(!live())return;if(vs){end(true);return}const haul={};for(const k in got){const q=Math.round(got[k]/7)+(ok?1:0);if(q)haul[k]=q}if(ok){farm().lv=lv+1;farmSave()}end(true,haul,ok?`You beat level ${lv}!`:'So close! Try that level again.')}
+  function finishUp(ok){if(!live())return;if(vs||rm_){end(ok);return}const haul={};for(const k in got){const q=Math.round(got[k]/7)+(ok?1:0);if(q)haul[k]=q}if(ok){farm().lv=lv+1;farmSave()}end(true,haul,ok?`You beat level ${lv}!`:'So close! Try that level again.')}
   async function go_(M,extra){await wait(20);busy=true;moves--;turns++;if(extra)shout(extra);show();if(!await clear(M))return;if(vs&&turns%(o.lvl>1?3:4)===0){blot();tone(180,.25,90,0,'sawtooth',.05)}await settle()}
   /* two power-ups together */
   async function mixUp(a,b){busy=true;swap(a,b);await wait(calm?0:170);if(!live())return;const M=new Map([[a,0],[b,0]]),{r,c}=a,ps=[a.p,b.p],has_=p=>ps.includes(p),other=p=>ps[0]===p?ps[1]:ps[0],rk=p=>p==='h'||p==='v';
@@ -1300,13 +1350,13 @@ const RUN={
  },
  /* slide, catch, dodge */
  dodge(F,o,{live,tell,meter,end}){
-  const vs=o.boss!==undefined,W=F.clientWidth,H=F.clientHeight,Z2=Math.max(1,Math.min(1.500,W/420)),goal=12;let x=W/2,tx=W/2,n=0,left=30,next_=.6,stun=0,over=false;const got={},it=[];
-  F.innerHTML=SCENE.boss(F)+`<div class="foe" style="--s:${Z2}"><div>${muddle()}</div></div><div class="me" style="--s:${Z2}">${dragon()}</div>`;const foe=F.querySelector('.foe'),d=F.querySelector('.me');
+  const vs=o.boss!==undefined,W=F.clientWidth,H=F.clientHeight,Z2=Math.max(1,Math.min(1.500,W/420)),goal=o.room?.goal||12;let x=W/2,tx=W/2,n=0,left=o.room?34+o.room.ease*6:30,next_=.6,stun=0,over=false;const got={},it=[];
+  F.innerHTML=SCENE.boss(F)+`<div class="foe" style="--s:${Z2}"><div>${muddle()}</div></div><div class="me" style="--s:${Z2}">${star()}</div>`;const foe=F.querySelector('.foe'),d=F.querySelector('.me');
   const mv=e=>{tx=Math.max(40,Math.min(W-40,e.clientX-F.getBoundingClientRect().left))};F.onpointerdown=e=>{e.preventDefault();mv(e);try{F.setPointerCapture(e.pointerId)}catch(z){}};F.onpointermove=mv;F.state=()=>({x,it,W,H});F.steer=z=>tx=z;
   const key=e=>{if(!live()){removeEventListener('keydown',key);return}if(e.key==='ArrowLeft')tx=Math.max(40,tx-60);if(e.key==='ArrowRight')tx=Math.min(W-40,tx+60)};addEventListener('keydown',key);
-  const show=()=>{tell(vs?`${Math.max(0,goal-n)} lanterns to go`:`${Math.ceil(left)} seconds left, ${n} caught`);meter(vs?n/goal:left/30)};show();
+  const show=()=>{tell(o.room?`${Math.max(0,goal-n)} lanterns to go, ${Math.max(0,Math.ceil(left))} seconds`:vs?`${Math.max(0,goal-n)} lanterns to go`:`${Math.ceil(left)} seconds left, ${n} caught`);meter(vs?n/goal:left/30)};show();
   ticks(live,(dt,t)=>{const fx=W/2+Math.sin(t*1.100)*W*.34;foe.style.transform=`translate(${fx}px,${H*.12+Math.sin(t*3)*7}px)`;stun-=dt;x+=(tx-x)*Math.min(1,dt*(stun>0?2.500:9));d.style.transform=`translate(${x}px,${H*.87}px) rotate(${Math.max(-14,Math.min(14,(tx-x)*.12))}deg)`;d.style.opacity=stun>0&&Math.floor(t*12)%2?.5:1;
-    if(over)return;if(!vs){left-=dt;if(left<=0){over=true;show();setTimeout(()=>end(true,got),700);return}}
+    if(over)return;if(o.room){left-=dt;show();if(left<=0){over=true;tell('Out of time!');setTimeout(()=>end(false),1200);return}}if(!vs){left-=dt;if(left<=0){over=true;show();setTimeout(()=>end(true,got),700);return}}
     if((next_-=dt)<=0){next_=vs?.62:.5;const ink=Math.random()<(vs?.5:.42),k=ink?'ink':vs?'lamp':one(CK),e=document.createElement('div');e.className='drop';e.style.cssText=`width:${52*Z2}px;height:${52*Z2}px;margin:${-26*Z2}px`;e.innerHTML=ink?BLOT:vs?LAMP:crop(k);F.append(e);it.push({k,e,x:fx,y:H*.18,vx:rnd2(-46,46),v:(vs?118:112)*Math.max(1,H/560)*(1+rand(30)/100)})}
     for(let i=it.length-1;i>=0;i--){const z=it[i];z.y+=z.v*dt;z.x+=z.vx*dt;if(z.x<26||z.x>W-26)z.vx*=-1;z.e.style.transform=`translate(${z.x}px,${z.y}px) rotate(${Math.sin(t*3+i)*10}deg)`;
       if(Math.abs(z.x-x)<42*Z2&&Math.abs(z.y-H*.87)<38*Z2&&stun<=0){it.splice(i,1);z.e.remove();if(z.k==='ink'){stun=1.200;if(vs)n=Math.max(0,n-1);tone(180,.3,80,0,'sawtooth',.07);if(!calm){const s=document.createElement('div');s.className='splat';s.style.cssText=`left:${x}px;top:${H*.7}px`;s.innerHTML=SPLAT;F.append(s);setTimeout(()=>s.remove(),1500)}}else{n++;if(z.k!=='lamp')got[z.k]=(got[z.k]||0)+1;tone(660+n%5*70,.1,900,0,'sine',.08);confettiAt(d,5)}show();if(vs&&n>=goal){over=true;tell('All the lanterns are safe!');fire(d,foe,true);confettiAt(foe,26);setTimeout(()=>end(true),1400)}}
@@ -1317,11 +1367,11 @@ const rnd2=(a,b)=>a+Math.random()*(b-a);
 const DECO=[['picnic','Tea party',30],['lantern','Heart lamp',40],['arch','Flower arch',60],['swing','Swings',80],['mushroom','Mushroom house',110],['fountain','Fountain',140],['pond_d','Duck pond',170],['teacup','Teacup ride',200],['mill','Windmill',240],['balloon','Balloon',280],['treehouse','Tree house',340],['carousel','Carousel',420]];
 const PETS={kitten:'Marmalade',bunny:'Pebble',duckling:'Puddle',puppy:'Stardust',fox:'Maple',frog:'Prince Hop',hedgehog:'Bramble',owl:'Lavender',pinkdragon:'Rosie',narwhal:'Bubbles',redpanda:'Cinnamon',pony:'Clover'};
 /* [width as a share of the stage, home x, home y]: x and y are where its feet stand */
-const PUT={un:[.27,.5,.7],crumpet:[.2,.24,.86],princess:[.19,.79,.88],picnic:[.24,.5,.95],lantern:[.1,.93,.62],arch:[.25,.24,.56],swing:[.28,.72,.52],mushroom:[.24,.13,.7],fountain:[.22,.5,.5],pond_d:[.28,.84,.76],teacup:[.2,.32,.98],mill:[.2,.9,.46],balloon:[.17,.42,.34],treehouse:[.27,.1,.48],carousel:[.29,.62,.98]};
+const PUT={un:[.27,.5,.7],crumpet:[.155,.3,.88],princess:[.24,.79,.88],picnic:[.24,.5,.95],lantern:[.1,.93,.62],arch:[.25,.24,.56],swing:[.28,.72,.52],mushroom:[.24,.13,.7],fountain:[.22,.5,.5],pond_d:[.28,.84,.76],teacup:[.2,.32,.98],mill:[.2,.9,.46],balloon:[.17,.42,.34],treehouse:[.27,.1,.48],carousel:[.29,.62,.98]};
 const petSpot=i=>[.115,[.36,.62,.14,.88,.42,.7,.2,.55,.3,.8,.1,.48][i%12],[.78,.8,.96,.97,.9,.68,.8,.6,.66,.9,.6,.99][i%12]];
 const WHO=[['Bramble','hedgehog'],['Lavender','owl'],['Prince Hop','frog'],['Cinnamon','redpanda'],['Marmalade','kitten'],['Maple','fox']];
 const newOrder=()=>{const used=farm().ord.map(o=>o.w),free=WHO.map((_,i)=>i).filter(w=>!used.includes(w)),ks=mix(CK).slice(0,1+rand(2)),n={};let c=4;for(const k of ks){n[k]=2+rand(5);c+=n[k]*CROP[k][1]}return{w:one(free),n,c}};
-const has=k=>!!(k==='match'||S.open||farm().un[k]||FACE.some((g,i)=>g===k&&(S.keys[i]||['1-','2-','a1-','a2-'].some(g=>S.mk[g+i]))));/* towers won before the meadow existed count too */
+const has=k=>!!(k==='match'||S.open||farm().un[k]||FACE.some((g,i)=>g===k&&Object.keys(S.mk).some(x=>x.endsWith('-'+i))));/* towers won before the meadow existed count too */
 const spr=k=>k==='un'?img(farm().love>=LOVE[1]?'un_wing':'un'):k==='crumpet'?dragon():k==='princess'?doll():img(k);
 let night=false,wanderT=0;
 function farmHome(){
@@ -1330,20 +1380,36 @@ function farmHome(){
   const P=$('plot'),W=P.clientWidth,H=P.clientHeight,wide=W>H,base=Math.min(W,H*(wide?1.25:.95));P.className=night?'night':'';P.innerHTML=`<img class="scene" src="${A_(wide?'bg_meadow_l':'bg_meadow_p')}" alt="" draggable="false">`;
   const put=(k,def)=>{const s=f.pos[k]||def,e=document.createElement('div'),d=def[0];e.className='it '+(PETS[k]?'pet':PUT[k]&&!['un','crumpet','princess'].includes(k)?'dec':'who');e.dataset.k=k;e.innerHTML=`<div>${spr(k)}</div>`;const o={k,e,w:d*base,x:f.pos[k]?s[0]:def[1],y:f.pos[k]?s[1]:def[2]};place(o,P);P.append(e);hold(o,P);return o};
   things=[...f.own.map(k=>put(k,PUT[k])),...['un','crumpet','princess'].map(k=>put(k,PUT[k])),...f.pets.map((k,i)=>put(k,petSpot(i)))];
+  for(const o of things)if(!isDec(o)){const s=things.find(d=>d.k===f.on[o.k]);if(s&&f.pos[o.k])o.on=s;else{ground(o,P);tidy(o,P)}place(o,P)}
   loveBar();basket();if(!f.hi){f.hi=1;farmSave();card('Your unicorn meadow',spr('un'),'Tap everyone to say hello. Drag treats to your unicorn to make her happy, and move anything you like!','Let\'s play!',()=>f.pets.length?farmHome():present(farmHome))}
-  clearInterval(wanderT);wanderT=setInterval(()=>{if($('farm').hidden){clearInterval(wanderT);return}if(document.hidden||calm||!$('pop').hidden)return;const t=one(things.filter(o=>PETS[o.k]&&!o.held&&!o.on));if(!t)return;t.x=Math.max(.07,Math.min(.93,t.x+(Math.random()-.5)*.22));t.y=Math.max(.5,Math.min(.99,t.y+(Math.random()-.5)*.12));place(t,P);bounce(t,'hopp')},1700);
+  clearInterval(wanderT);wanderT=setInterval(()=>{if($('farm').hidden){clearInterval(wanderT);return}if(document.hidden||calm||!$('pop').hidden)return;const t=one(things.filter(o=>PETS[o.k]&&!o.held&&!o.on));if(!t)return;t.x=Math.max(.07,Math.min(.93,t.x+(Math.random()-.5)*.22));t.y=Math.max(.5,Math.min(.99,t.y+(Math.random()-.5)*.12));ground(t,P);tidy(t,P);place(t,P);bounce(t,'hopp')},1700);
 }
 let things=[];
 const place=(o,P)=>{const W=P.clientWidth,H=P.clientHeight,s=.72+.42*o.y,w=o.w*s;o.e.style.width=w+'px';o.e.style.left=o.x*W-w/2+'px';o.e.style.bottom=(1-o.y)*H+'px';o.e.style.zIndex=Math.round(o.y*100)+(o.on?60:0)};
 const bounce=(o,c)=>{const d=o.e.firstChild;d.className='';void d.offsetWidth;d.className=c};
 const spray=(o,n,set)=>{if(calm)return;const P=$('plot'),r=o.e.getBoundingClientRect(),q=P.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('div');e.className='bitty';e.innerHTML=set[0].length<3?set[i%set.length]:img(set[i%set.length]);const z=20+rand(18);e.style.cssText=`left:${r.left-q.left+r.width/2}px;top:${r.top-q.top+r.height*.4}px;width:${z}px;height:${z}px`;P.append(e);const a=-Math.PI*Math.random(),d=60+rand(90);e.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.100)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.200}px,${Math.sin(a)*d+60}px) scale(.6)`,opacity:0}],{duration:900+rand(400),easing:'ease-out'}).onfinish=()=>e.remove()}};
 const bubble=(o,t)=>{const P=$('plot');P.querySelector('.says')?.remove();const e=document.createElement('p');e.className='says';e.textContent=t;P.append(e);const r=o.e.getBoundingClientRect(),q=P.getBoundingClientRect(),w=e.offsetWidth;e.style.left=Math.max(6,Math.min(q.width-w-6,r.left-q.left+r.width/2-w/2))+'px';e.style.top=Math.max(6,r.top-q.top-e.offsetHeight-2)+'px';setTimeout(()=>e.remove(),1700)};
+/* ---------- where things may stand: nobody hovers in a tree or on top of anyone else ---------- */
+/* painted trees and barn: [left, top, right, bottom of the part that is not ground, foot x, foot y] as shares of the picture */
+const PAINT={p:{sky:.45,t:[[0,.38,.25,.675,.06,.71],[.78,.3,1,.47,.87,.5],[.05,.2,.3,.4,.22,.47]]},l:{sky:.5,t:[[0,0,.27,.52,.055,.58],[.71,0,1,.55,.93,.62],[.13,.18,.31,.46,.24,.53]]}};
+/* how wide each thing is at its foot, as a share of its width; 0 can be walked through */
+const FOOT={arch:0,balloon:0,lantern:.2,swing:.4,pond_d:.44,picnic:.4,treehouse:.3,mushroom:.36};
+const isDec=o=>o.e.classList.contains('dec');
+function ground(o,P){const W=P.clientWidth,H=P.clientHeight,w=W>H,M=PAINT[w?'l':'p'],[iw,ih]=w?[1700,956]:[1050,1400],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)/2,X=u=>(u*iw*s+ox)/W,Y=u=>(u*ih*s+oy)/H;let hit_=null;
+  if(o.k==='balloon'){o.y=Math.max(.2,o.y);return null}
+  for(const[a,b,c,d,fx,fy]of M.t)if(o.x>X(a)&&o.x<X(c)&&o.y>Y(b)&&o.y<Y(d)){hit_=1;const side=o.x<X(fx)&&X(fx)>.16?-1:1;o.x=X(fx)+side*(isDec(o)?.14:.085);o.y=Y(fy)}
+  o.y=Math.min(1,Math.max(o.y,Y(M.sky)));o.x=Math.max(.05,Math.min(.95,o.x));return hit_}
+const foot=(o,P)=>{const w=o.w*(.72+.42*o.y),k=isDec(o)?FOOT[o.k]??.36:.3;return[w*k/P.clientWidth,w*k*.42/P.clientHeight]};
+/* step aside until there is room to stand */
+function tidy(o,P){if(o.on)return;for(let n=0;n<16;n++){let moved=false;for(const t of things){if(t===o||t.on||t.held)continue;const a=foot(o,P),b=foot(t,P);if(!a[0]||!b[0])continue;const rx=a[0]+b[0],ry=a[1]+b[1];let dx=(o.x-t.x)/rx,dy=(o.y-t.y)/ry;if(Math.hypot(dx,dy)>=.98)continue;
+      if(Math.abs(dx)<.05)dx=o.x<.5?.3:-.3;const side=Math.sign(dx);let nx=t.x+side*rx*Math.sqrt(Math.max(.08,1-dy*dy))*1.03;if(nx<.05||nx>.95)nx=t.x-side*rx*1.03;if(nx<.05||nx>.95||n>9){nx=o.x;o.y=dy<0&&t.y-ry*1.05>.5?t.y-ry*1.05:Math.min(1,t.y+ry*1.05)}o.x=nx;moved=true}
+    ground(o,P);if(!moved)break}place(o,P)}
 /* pick up, drop, or tap */
 function hold(o,P){o.e.onpointerdown=e=>{e.preventDefault();e.stopPropagation();const q=P.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y;let far=false;o.held=true;const own=riders(o);try{o.e.setPointerCapture(e.pointerId)}catch(x){}
-    o.e.onpointermove=m=>{const dx=(m.clientX-sx)/q.width,dy=(m.clientY-sy)/q.height;if(!far&&Math.hypot(m.clientX-sx,m.clientY-sy)<9)return;if(!far){far=true;o.e.classList.add('up');tone(420,.08,620,0,'sine',.06)}const px=o.x,py=o.y;o.x=Math.max(.04,Math.min(.96,ox+dx));o.y=Math.max(o.k==='balloon'?.2:.36,Math.min(1,oy+dy));o.on=null;place(o,P);o.e.style.zIndex=300;own.forEach(r=>{r.x+=o.x-px;r.y+=o.y-py;place(r,P)})};
+    o.e.onpointermove=m=>{const dx=(m.clientX-sx)/q.width,dy=(m.clientY-sy)/q.height;if(!far&&Math.hypot(m.clientX-sx,m.clientY-sy)<9)return;if(!far){far=true;o.e.classList.add('up');tone(420,.08,620,0,'sine',.06)}const px=o.x,py=o.y;o.x=Math.max(.04,Math.min(.96,ox+dx));o.y=Math.max(.16,Math.min(1,oy+dy));o.on=null;place(o,P);o.e.style.zIndex=300;own.forEach(r=>{r.x+=o.x-px;r.y+=o.y-py;place(r,P)})};
     o.e.onpointerup=o.e.onpointercancel=()=>{o.e.onpointermove=o.e.onpointerup=o.e.onpointercancel=null;o.held=false;o.e.classList.remove('up');if(!far){poke(o);return}
-      if(!o.e.classList.contains('dec')){const seat=things.find(d=>d.e.classList.contains('dec')&&d!==o&&SEAT[d.k]&&(()=>{const a=d.e.getBoundingClientRect(),b=o.e.getBoundingClientRect(),x=b.left+b.width/2,y=b.bottom;return x>a.left+a.width*.12&&x<a.right-a.width*.12&&y>a.top+a.height*.2&&y<a.bottom+4})());if(seat){o.on=seat;poke(seat)}else bounce(o,'land')}else bounce(o,'land');
-      place(o,P);tone(300,.1,190,0,'sine',.08);const f=farm();f.pos[o.k]=[+o.x.toFixed(3),+o.y.toFixed(3)];own.forEach(r=>f.pos[r.k]=[+r.x.toFixed(3),+r.y.toFixed(3)]);farmSave()}}}
+      if(!o.e.classList.contains('dec')){const seat=things.find(d=>d.e.classList.contains('dec')&&d!==o&&SEAT[d.k]&&(()=>{const a=d.e.getBoundingClientRect(),b=o.e.getBoundingClientRect(),x=b.left+b.width/2,y=b.bottom;return x>a.left+a.width*.12&&x<a.right-a.width*.12&&y>a.top+a.height*.2&&y<a.bottom+4})());if(seat){o.on=seat;poke(seat)}else{const tree=ground(o,P);tidy(o,P);bounce(o,'land');if(tree){spray(o,8,['🌸']);setTimeout(()=>bubble(o,one(['I like it under here!','Shady spot!','Petals!'])),350)}}}else{ground(o,P);tidy(o,P);bounce(o,'land');for(const t of things)if(!isDec(t)&&!t.on)tidy(t,P)}
+      place(o,P);tone(300,.1,190,0,'sine',.08);const f=farm();if(o.on)f.on[o.k]=o.on.k;else delete f.on[o.k];things.forEach(t=>{if(!isDec(t)&&f.pos[t.k])f.pos[t.k]=[+t.x.toFixed(3),+t.y.toFixed(3)]});f.pos[o.k]=[+o.x.toFixed(3),+o.y.toFixed(3)];own.forEach(r=>f.pos[r.k]=[+r.x.toFixed(3),+r.y.toFixed(3)]);farmSave()}}}
 const SEAT={swing:1,teacup:1,carousel:1,balloon:1,picnic:1,treehouse:1,mushroom:1,pond_d:1};
 const riders=d=>things.filter(t=>t.on===d);
 const tune=(a,k=.13,ty='sine')=>a.forEach((f,i)=>f&&tone(f,.22,f,i*k,ty,.08));
@@ -1380,11 +1446,10 @@ function feed(k,o){const f=farm();if(!f.crops[k]||!o)return;f.crops[k]--;const w
 function loveBar(){const f=farm(),a=f.love<LOVE[0]?[0,LOVE[0]]:f.love<LOVE[1]?LOVE:[LOVE[1]+Math.floor((f.love-LOVE[1])/15)*15,LOVE[1]+Math.floor((f.love-LOVE[1])/15)*15+15];$('love').innerHTML=`${pic('heart')}<div id="lb"><i style="width:${Math.round((f.love-a[0])/(a[1]-a[0])*100)}%"></i></div><span>${f.love<LOVE[0]?pic('star'):f.love<LOVE[1]?pic('un_wing'):pic('gift')}</span>`}
 /* ---------- presents: always something new ---------- */
 const eggFor=k=>'egg'+Object.keys(PETS).indexOf(k)%6;
-function prize(){const f=farm(),pets=Object.keys(PETS).filter(k=>!f.pets.includes(k)),hs=HEADS.map((_,i)=>i).filter(i=>!f.heads.includes(i)),n=f.gifts++;
-  if(pets.length&&(n%2===0||!hs.length)){const k=pets[0];f.pets.push(k);return{t:`${PETS[k]} the ${({pinkdragon:'baby dragon',redpanda:'red panda'})[k]||k}!`,d:'A new friend has moved into your meadow.',a:k,egg:eggFor(k)}}
-  if(hs.length){const i=hs[0];f.heads.push(i);return{t:HEADS[i][0]+'!',d:'Try it on your princess.',a:'h'+i}}
-  const c=30+rand(4)*10;f.c+=c;return{t:`${c} coins!`,d:'Spend them in the meadow shop.',a:'coin'}}
-function present(next,label){$('bgo').textContent=label===undefined?'Hooray!':label||'Back to castle';$('bback').hidden=!label;$('bback').onclick=()=>home();$('bplay').hidden=!label;$('bplay').innerHTML='Play a game';$('bplay').onclick=()=>{const f=farm(),h=f.hi;f.hi=1;farmHome();f.hi=h;arcadeF()};const p=prize();farmSave();pane('box');const b=$('bx');$('bh').textContent='A present for you!';$('bp').textContent='Tap it to open.';$('brow').hidden=true;b.innerHTML=img('gift','jig');say2('present');let step=0;
+function prize(){const f=farm(),pets=Object.keys(PETS).filter(k=>!f.pets.includes(k)),n=f.gifts++;
+  if(pets.length&&n%2===0){const k=pets[0];f.pets.push(k);return{t:`${PETS[k]} the ${({pinkdragon:'baby dragon',redpanda:'red panda'})[k]||k}!`,d:'A new friend has moved into your meadow.',a:k,egg:eggFor(k)}}
+  const c=30+rand(4)*10;f.c+=c;return{t:`${c} coins!`,d:'Spend them on dresses, the meadow or the castle.',a:'coin'}}
+function present(next,label){$('bgo').textContent=label===undefined?'Hooray!':label||'Back to castle';$('bback').hidden=!label;$('bback').onclick=()=>home();$('bplay').hidden=!label;$('bplay').innerHTML='Play a game';$('bplay').onclick=playNow;const p=prize();farmSave();pane('box');const b=$('bx');$('bh').textContent='A present for you!';$('bp').textContent='Tap it to open.';$('brow').hidden=true;b.innerHTML=img('gift','jig');say2('present');let step=0;
   b.onclick=()=>{step++;if(step===1){tune([392,523,659,784],.07);b.innerHTML=img('giftopen','pop1');confettiAt(b,20);setTimeout(()=>{if(p.egg){b.innerHTML=img(p.egg,'jig');$('bh').textContent='It\'s an egg!';$('bp').textContent='Tap, tap, tap to hatch it.'}else{step=9;show()}},calm?100:750)}
     else if(p.egg&&step>1&&step<4&&b.querySelector('.jig')){tone(260+step*90,.1,200,0,'square',.06);const i=b.firstChild;i.className='';void i.offsetWidth;i.className='jig fast'}else if(p.egg&&step===4)show()};
   const show=()=>{step=99;b.innerHTML=img(p.a,'pop1');$('bh').textContent=p.t;$('bp').textContent=p.d;tune([523,659,784,1047,1319],.1);confettiAt(b,40);$('brow').hidden=false;$('bgo').onclick=()=>next();if(p.egg)say2('friend')}}
@@ -1396,39 +1461,65 @@ function shopF(){const f=farm();pane('decor');$('dcoins').innerHTML=coin+f.c;say
   document.querySelectorAll('#goods button').forEach(b=>b.onclick=()=>{const d=DECO.find(d=>d[0]===b.dataset.k);if(f.own.includes(d[0])||f.c<d[2])return;f.c-=d[2];f.own.push(d[0]);farmSave();[660,880,1320].forEach((q,j)=>tone(q,.2,q,j*.09,'sine',.1));confettiAt(b,24);shopF()})}
 function arcadeF(){const f=farm();pane('play4');$('games').innerHTML=Object.entries(FUN).map(([k,v])=>{const ok=has(k);return `<button data-k="${k}" class="${ok?'':'lk'}">${v.a()}<b>${v.n}</b>${ok?`<i>${S.open?'Play':tick+'1'}</i>`:'<i>Locked</i>'}</button>`}).join('');
   document.querySelectorAll('#games button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=FACE.indexOf(k);if(!has(k)){tone(220,.2,150);card(FUN[k].n+' is locked',muddle(),`Win the face-off in the ${['first','second','third','fourth'][i]} tower to unlock it, in any castle.`,'Okay',farmHome);return}
-    if(!S.open&&f.t<1){card('No tickets left',dragon(),'Finish a round of words or numbers in the castle to earn a play ticket.','To the castle',home);return}
-    card(k==='match'?`Harvest match, level ${f.lv||1}`:FUN[k].n,k==='match'?HOWTO:k==='race'?img('duckrace'):k==='ride'?img('un_run1'):dragon(),FUN[k].d,S.open?'Play':'Use 1 ticket',()=>{if(!S.open){f.t--;farmSave()}fun(k)})})}
-$('toMarket').onclick=market;$('toShop').onclick=shopF;$('toPlay').onclick=arcadeF;$('toDress').onclick=()=>dressUp(farmHome);$('mdone').onclick=$('ddone').onclick=$('pdone').onclick=()=>farmHome();$('fback').onclick=()=>home();$('farmb').onclick=farmHome;
+    if(!S.open&&f.t<1){card('No tickets left',star(),'Finish a round of words or numbers in the castle to earn a play ticket.','To the castle',home);return}
+    card(k==='match'?`Harvest match, level ${f.lv||1}`:FUN[k].n,k==='match'?HOWTO:k==='race'?img('duckrace'):k==='ride'?img('un_run1'):star(),FUN[k].d,S.open?'Play':'Use 1 ticket',()=>{if(!S.open){f.t--;farmSave()}fun(k)})})}
+$('toMarket').onclick=market;$('toShop').onclick=shopF;$('toPlay').onclick=arcadeF;$('toDress').onclick=()=>dressUp(farmHome);$('mplay').onclick=arcadeF;$('mdone').onclick=$('ddone').onclick=$('pdone').onclick=()=>farmHome();$('fback').onclick=()=>home();$('farmb').onclick=farmHome;
+
+/* ---------- castle levels: each piece of the castle is won by beating a level, and they get harder ---------- */
+let quest=null;
+const KINDL=['quiz','match','quiz','ride','quiz','catch'], QARC=['tiles','pond','soup','tiles','vault','storm'];
+const levelOf=(r,d)=>ROOMS_IN.indexOf(r)*6+d.f.filter((x,i)=>x>=0||d.w.includes(i)).length+1;
+const lvInfo=(n,ease)=>{const k=KINDL[(n-1)%6];
+  if(k==='quiz'){const q=Math.min(8,3+Math.floor(n/5)),h=(n<9?4:n<19?3:2)+ease;return{k,q,h,art:doll(),t:`${num()?'Solve':abc()?'Answer':'Spell'} ${q} ${num()?'puzzles':abc()?'questions':'words'}. You have ${h} hearts.`}}
+  if(k==='match')return{k,art:POWER.ball,t:'Match treats until you have them all, before your swaps run out.'};
+  const g=k==='ride'?Math.max(10,14+Math.floor(n/2)-ease*3):Math.max(6,8+Math.floor(n/3)-ease*2);return{k,g,art:img(k==='ride'?'un_run1':'lamp'),t:k==='ride'?`Ride the unicorn and collect ${g} stars in ${50+ease*8} seconds.`:`Catch ${g} star lanterns in ${34+ease*6} seconds, and dodge the ink.`}};
+function playLevel(n,ease,done_){const v=lvInfo(n,ease);if(v.k!=='quiz'){fun(v.k==='catch'?'dodge':v.k,{boss:0,room:{n,ease,goal:v.g,done:done_}});return}
+  loadLetters();$('rooms').hidden=true;const t=Math.min(4,Math.floor((n-1)/6)),from=Math.max(0,t-(n%2));
+  quest={h:v.h,done:done_};
+  if(math()){room=from;const g=BOOK()[room];kind='math';mboss=false;results=[];done=0;size=v.q;before=total()+mathTotal();let last='';const ix=mix([...g.keys()]);queue=Array.from({length:v.q},(_,j)=>{const f=ix[j%ix.length];let q,z=0;do q=g[f]();while(q.q+q.pic===last&&z++<8);last=q.q+q.pic;return{f,q}})}
+  else{room=from;kind=QARC[n%6];results=[];done=0;size=v.q;before=total()+mathTotal();const w=mix([...ROOMS[t].w,...ROOMS[from].w]).filter((x,i,a)=>a.indexOf(x)===i);queue=w.slice(0,v.q)}
+  $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className='';$('drag').innerHTML=`<div class="pl">${img(farm().love>=LOVE[1]?'un_wing':'un')}</div><div class="pl star">${doll()}</div>${dragon()}`;scrollTo(0,0);music('castle');level();hearts();if(math())mask();else{voice();word()}}
+const hearts=()=>{const e=$('hearts');e.hidden=!quest;if(quest)e.innerHTML=Array.from({length:Math.max(0,quest.h)},()=>pic('heart')).join('')};
+/* every mistake comes through here; inside a castle level it costs a heart */
+function oopsie(){if(quest){quest.h--;hearts();if(quest.h<=0){const q=quest;quest=null;lock=true;const id=run;setTimeout(()=>{if(id!==run)return;run++;hushAll();$('game').hidden=true;hearts();q.done(false)},1100)}}return misses+1}
+const questWon=()=>{if(!quest)return false;const q=quest;quest=null;run++;hushAll();$('game').hidden=true;hearts();q.done(true);return true};
 
 /* ---------- inside the castle: clean a dusty room, then make it lovely ---------- */
 /* each spot: [x, y, width, height for its width, kind] in percent of the room; y is the bottom, or the top for things that hang */
 const ROOMS_IN=[
- {k:'hall',n:'Great hall',need:0,s:[[50,0,27,1.4,'t'],[25,87,40,.65],[53,81,13,2.67],[47,99,52,.48,'r']]},
- {k:'kitchen',n:'Kitchen',need:1,s:[[18,20,29,.8,'t'],[20,86,28,1.33],[84,85,27,1.61],[53,97,35,.97]]},
- {k:'bedroom',n:'Bedroom',need:2,s:[[27,93,49,1.15],[87,89,25,1.49],[63,90,23,1.3],[80,99,23,.9]]},
- {k:'library',n:'Library',need:3,s:[[19,88,33,1.25],[76,93,30,1.08],[50,91,17,1.41],[93,87,13,1.51]]},
- {k:'throne',n:'Ballroom',need:5,s:[[50,87,25,1.65],[81,95,36,1.22],[50,0,24,1.34,'t'],[14,94,24,1.3]]}];
-const PRICE=[20,30,40], keysWon=()=>Object.keys(S.keys).length+Object.keys(S.mk).length, roomOpen=r=>S.open||keysWon()>=r.need;
-const rmOf=k=>{const f=farm();if(!f.rm||typeof f.rm!=='object')f.rm={};const r=f.rm[k]=f.rm[k]&&typeof f.rm[k]==='object'?f.rm[k]:{};if(!Array.isArray(r.f)||r.f.length!==4)r.f=[-1,-1,-1,-1];if(!Array.isArray(r.o))r.o=[];if(!r.p||typeof r.p!=='object')r.p={};return r};
-const roomFull=r=>rmOf(r.k).f.every(x=>x>=0), roomNew=()=>ROOMS_IN.some(r=>roomOpen(r)&&!rmOf(r.k).c);
+ {k:'hall',n:'Great hall',s:[[50,0,27,1.4,'t'],[25,87,40,.65],[53,81,13,2.67],[47,99,52,.48,'r'],[89,12,16,1.17,'t'],[91,99,14,1.15]]},
+ {k:'kitchen',n:'Kitchen',s:[[18,20,29,.8,'t'],[20,86,28,1.33],[84,85,27,1.61],[53,97,35,.97],[84,16,17,1.17,'t'],[25,99,14,1.15]]},
+ {k:'bedroom',n:'Bedroom',s:[[27,93,49,1.15],[87,89,25,1.49],[63,90,23,1.3],[80,99,23,.9],[87,18,18,1.17,'t'],[58,99,13,1.15]]},
+ {k:'library',n:'Library',s:[[19,88,33,1.25],[76,93,30,1.08],[50,91,17,1.41],[93,87,13,1.51],[18.500,20,18,1.17,'t'],[33,99,14,1.15]]},
+ {k:'throne',n:'Ballroom',s:[[50,87,25,1.65],[81,95,36,1.22],[50,0,24,1.34,'t'],[14,94,24,1.3],[33.500,27,11,1.17,'t'],[31,99,13,1.15]]}];
+/* each castle has its own rooms inside, in its own colours */
+const HUE={a1:0,a2:28,w1:-24,w2:0,'1':-48,'2':48}, PRICE=[40,80,140];
+const homes=()=>{const f=farm();if(!f.rm||typeof f.rm!=='object')f.rm={};if(ROOMS_IN.some(r=>f.rm[r.k])){const o={};for(const r of ROOMS_IN)if(f.rm[r.k]){o[r.k]=f.rm[r.k];delete f.rm[r.k]}f.rm[PLAYERS[player].st]={...o,...(f.rm[PLAYERS[player].st]||{})}}return f.rm};
+const rmOf=k=>{const h=homes(),c=h[cid()]=h[cid()]||{},r=c[k]=c[k]&&typeof c[k]==='object'?c[k]:{};if(!Array.isArray(r.f))r.f=[];while(r.f.length<6)r.f.push(-1);for(const q of['o','w'])if(!Array.isArray(r[q]))r[q]=[];for(const q of['p','z'])if(!r[q]||typeof r[q]!=='object')r[q]={};return r};
+const roomFull=r=>rmOf(r.k).f.every(x=>x>=0), roomOpen=r=>{const i=ROOMS_IN.indexOf(r);return S.open||i===0||roomFull(ROOMS_IN[i-1])};
+/* the front door opens when all 50 windows of this castle are lit */
+const litAll=()=>ROOMS.reduce((a,r,i)=>a+Lit(i),0), insideOpen=()=>S.open||litAll()>=50, roomNew=()=>insideOpen()&&!ROOMS_IN.every(roomFull);
+const furnImg=(r,i,v)=>i<4?`f_${r.k}${i}${v}`:(i===4?'pt':'dc')+(ROOMS_IN.indexOf(r)*3+v)%8;
 let inRoom=0,spot=-1,rid=0;
 function goIn(i){
-  const pick_=ROOMS_IN.findIndex(r=>roomOpen(r)&&!roomFull(r));inRoom=i??(pick_<0?inRoom:pick_);spot=-1;run++;fid++;const id=++rid;hushAll();dressed=false;for(const s of['home','game','fun','dress','farm'])$(s).hidden=true;pane('');$('rooms').hidden=false;music('castle');
+  quest=null;const pick_=ROOMS_IN.findIndex(r=>roomOpen(r)&&!roomFull(r));inRoom=i??(pick_<0?inRoom:pick_);spot=-1;run++;fid++;const id=++rid;hushAll();dressed=false;for(const s of['home','game','fun','dress','farm'])$(s).hidden=true;pane('');$('rooms').hidden=false;music('castle');
   const r=ROOMS_IN[inRoom],d=rmOf(r.k),R=$('rm');$('rname').textContent=r.n;purse2();
-  R.className='';R.innerHTML=`<img class="wall" src="${A_('rm_'+r.k)}" alt="" draggable="false">`;
+  R.className='';R.style.setProperty('--hue',(HUE[cid()]||0)+'deg');R.innerHTML=`<img class="wall" src="${A_('rm_'+r.k)}" alt="" draggable="false">`;
   if(!d.c){dusty(r,d,R,id);return}
   furnish(r,d,R);people(r,d,R);panel(r,d);
 }
 const purse2=()=>{$('rcoins').innerHTML=coin+farm().c};
 const spotAt=(e,s)=>{const[x,y,w,h,t]=s;e.style.cssText+=`left:${x-w/2}%;width:${w}%;${t==='t'?`top:${y}%`:`bottom:${100-y}%`};z-index:${t==='r'?2:t==='t'?4:10+Math.round(y)}`};
+/* the stars show the next level numbers, in order */
+const lvAt=(r,d,i)=>levelOf(r,d)+d.f.map((x,j)=>j).filter(j=>d.f[j]<0&&!d.w.includes(j)).indexOf(i);
 function furnish(r,d,R,fresh_=-1){
   R.querySelectorAll('.furn,.spotb').forEach(e=>e.remove());
-  r.s.forEach((s,i)=>{const v=d.f[i];if(v>=0){const e=document.createElement('button');e.className='furn'+(i===fresh_?' drop':'')+(i===spot?' pickd':'');e.innerHTML=img(`f_${r.k}${i}${v}`);e.setAttribute('aria-label','Change this');spotAt(e,s);R.append(e);e.onclick=()=>choose(r,d,R,i)}
-    else{const e=document.createElement('button');e.className='spotb'+(i===spot?' pickd':'');e.innerHTML=img('star');e.setAttribute('aria-label','Choose something for this spot');const h=s[2]*s[3];e.style.cssText=`left:${s[0]}%;top:${s[4]==='t'?s[1]+h*.5:s[1]-h*.5}%`;R.append(e);e.onclick=()=>choose(r,d,R,i)}});
+  r.s.forEach((s,i)=>{const v=d.f[i];if(v>=0){const e=document.createElement('button');e.className='furn'+(i===fresh_?' drop':'')+(i===spot?' pickd':'');e.innerHTML=img(furnImg(r,i,v));e.setAttribute('aria-label','Change this');spotAt(e,s);R.append(e);e.onclick=()=>choose(r,d,R,i)}
+    else{const e=document.createElement('button');e.className='spotb'+(i===spot?' pickd':'')+(d.w.includes(i)||lvAt(r,d,i)===levelOf(r,d)?' nx':'');e.innerHTML=d.w.includes(i)?img('gift'):img('star')+`<b>${lvAt(r,d,i)}</b>`;e.setAttribute('aria-label','Choose something for this spot');const h=s[2]*s[3];e.style.cssText=`left:${s[0]}%;top:${s[4]==='t'?s[1]+h*.5:s[1]-h*.5}%`;R.append(e);e.onclick=()=>choose(r,d,R,i)}});
 }
 /* who has come to visit: tap for a giggle, drag anywhere */
 function people(r,d,R){
-  R.querySelectorAll('.guest').forEach(e=>e.remove());const f=farm(),L=[['un',18,.83],['crumpet',14.5,1.1],['princess',11,2],...f.pets.slice(-3).map(k=>[k,9.5,1])];
+  R.querySelectorAll('.guest').forEach(e=>e.remove());const f=farm(),L=[['un',18,.83],['crumpet',11.5,1.1],['princess',15,2],...f.pets.slice(-3).map(k=>[k,9.5,1])];
   L.forEach(([k,w,h],i)=>{const e=document.createElement('div'),q=d.p[k]||[[36,99],[52,100],[63,99],[7,100],[94,100],[22,100]][i];e.className='guest';e.innerHTML=`<div>${spr(k)}</div>`;let x=q[0],y=q[1];const at=()=>{e.style.cssText=`width:${w}%;left:${x-w/2}%;bottom:${100-y}%;z-index:${11+Math.round(y)}`};at();R.append(e);
     e.onpointerdown=v=>{v.preventDefault();const b=R.getBoundingClientRect(),sx=v.clientX,sy=v.clientY,ox=x,oy=y;let far=false;try{e.setPointerCapture(v.pointerId)}catch(z){}
       e.onpointermove=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!far&&Math.hypot(dx,dy)<9)return;if(!far){far=true;e.classList.add('up');tone(420,.08,620,0,'sine',.06)}x=Math.max(5,Math.min(95,ox+dx/b.width*100));y=Math.max(48,Math.min(100,oy+dy/b.height*100));at();e.classList.add('up')};
@@ -1436,17 +1527,25 @@ function people(r,d,R){
 }
 const say3=(e,t)=>{const R=$('rm');R.querySelector('.says')?.remove();const p=document.createElement('p');p.className='says';p.textContent=t;R.append(p);const a=e.getBoundingClientRect(),b=R.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(4,Math.min(b.width-w-4,a.left-b.left+a.width/2-w/2))+'px';p.style.top=Math.max(4,a.top-b.top-p.offsetHeight-4)+'px';setTimeout(()=>p.remove(),1600)};
 /* the strip of doors */
-function panel(r,d){
-  const P=$('rpan'),left=d.f.filter(x=>x<0).length;P.className='doors';P.innerHTML=`<p>${left?left===4?'Tap a gold star to decorate!':`${left} gold ${left===1?'star':'stars'} left in this room.`:'All done! Tap anything to change it, or drag your friends around.'}</p><div>${ROOMS_IN.map((q,i)=>{const o=roomOpen(q),e=rmOf(q.k);return `<button data-i="${i}" class="${i===inRoom?'on':''}${o?'':' lk'}${o&&!e.c?' new':''}"><i style="background-image:url(${A_('rm_'+q.k)})">${o?e.c?roomFull(q)?img('star'):'':img('web1'):'<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="#6b4a9a" stroke="#fff3e4" stroke-width="3"/><path d="M19 24v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#ffd166" stroke-width="3.500"/><rect x="15" y="23" width="20" height="14" rx="2" fill="#ffd166"/></svg>'}</i>${q.n}</button>`}).join('')}</div>`;
-  P.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=ROOMS_IN[i],n=q.need-keysWon();if(!roomOpen(q)){tone(220,.2,150);P.querySelector('p').textContent=`Win ${n} more ${n===1?'key':'keys'} to open the ${q.n.toLowerCase()}.`;seq(['r_lock']);return}if(i!==inRoom){tone(520,.1,780);goIn(i)}});
+function panel(r,d,msg){
+  const P=$('rpan'),left=d.f.filter(x=>x<0).length,at=ROOMS_IN.indexOf(r);P.className='doors';P.innerHTML=`<p>${msg||(left?`Tap the glowing star to play level ${levelOf(r,d)}.`:at<4&&!rmOf(ROOMS_IN[at+1].k).c?`This room is finished! The ${ROOMS_IN[at+1].n.toLowerCase()} is open.`:'All done! Tap anything to change it, or drag your friends around.')}</p><div>${ROOMS_IN.map((q,i)=>{const o=roomOpen(q),e=rmOf(q.k);return `<button data-i="${i}" class="${i===inRoom?'on':''}${o?'':' lk'}${o&&!e.c?' new':''}"><i style="background-image:url(${A_('rm_'+q.k)})">${o?e.c?roomFull(q)?img('star'):'':img('web1'):'<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="#6b4a9a" stroke="#fff3e4" stroke-width="3"/><path d="M19 24v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#ffd166" stroke-width="3.500"/><rect x="15" y="23" width="20" height="14" rx="2" fill="#ffd166"/></svg>'}</i>${q.n}</button>`}).join('')}</div>`;
+  P.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=ROOMS_IN[i];if(!roomOpen(q)){tone(220,.2,150);P.querySelector('p').textContent=`Finish the ${ROOMS_IN[i-1].n.toLowerCase()} to open this room.`;return}if(i!==inRoom){tone(520,.1,780);goIn(i)}});
 }
+/* an empty spot is a level to beat; after that she picks one of three for free */
 function choose(r,d,R,i){
-  spot=i;tone(620,.08,820,0,'sine',.08);furnish(r,d,R);const P=$('rpan'),f=farm();P.className='styles';
-  P.innerHTML=`<p>Which one do you like?</p><div>${[0,1,2].map(v=>{const own=d.o.includes(i+''+v),free=own||f.rm.gift===undefined,c=PRICE[v];return `<button data-v="${v}" class="${d.f[i]===v?'on':''}${!free&&f.c<c?' lk':''}">${img(`f_${r.k}${i}${v}`)}<b>${own?'Yours':free?'Free!':coin+c}</b></button>`}).join('')}</div><button class="main" id="rok">Done</button>`;
+  const P=$('rpan'),f=farm(),won_=d.f[i]>=0||d.w.includes(i);
+  if(!won_){const next=d.f.findIndex((x,j)=>x<0&&!d.w.includes(j));if(i!==next){tone(300,.12,260);panel(r,d,`Beat level ${levelOf(r,d)} first. It is the glowing star.`);return}
+    spot=i;furnish(r,d,R);const n=levelOf(r,d),ease=Math.min(4,+d.z[i]||0),v=lvInfo(n,ease);tone(620,.08,820,0,'sine',.08);P.className='level';P.innerHTML=`<div><i>${v.art}</i><p><b>Level ${n}</b>${v.t}</p></div><div class="lbtn"><button class="main" id="lgo">Play</button><button id="lno">Not now</button></div>`;if(!d.z[i])seq(['lv_go']);
+    $('lno').onclick=()=>{spot=-1;hushAll();furnish(r,d,R);panel(r,d)};
+    $('lgo').onclick=()=>{const at=inRoom;playLevel(n,ease,ok=>{if(ok){d.w.push(i);f.c+=10;farmSave();goIn(at);confettiAt($('rm'),40);choose(r,d,$('rm'),i);tune([523,659,784,1047,1319],.09);seq(['lv_win'])}
+      else{d.z[i]=ease+1;farmSave();goIn(at);tone(300,.3,180);choose(r,d,$('rm'),i);$('rpan').querySelector('b').textContent=`So close! Level ${n} again?`}})};return}
+  spot=i;tone(620,.08,820,0,'sine',.08);furnish(r,d,R);P.className='styles';
+  P.innerHTML=`<p>${d.f[i]<0?'You won it! Which one do you like?':'Swap it for another one?'}</p><div>${[0,1,2].map(v=>{const own=d.o.includes(i+''+v),free=own||d.f[i]<0,c=PRICE[v];return `<button data-v="${v}" class="${d.f[i]===v?'on':''}${!free&&f.c<c?' lk':''}">${img(furnImg(r,i,v))}<b>${own?'Yours':free?'Free!':coin+c}</b></button>`}).join('')}</div><button class="main" id="rok">Done</button>`;
   $('rok').onclick=()=>{spot=-1;furnish(r,d,R);panel(r,d)};
-  P.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,id=i+''+v,first=d.f[i]<0;if(!d.o.includes(id)){if(f.rm.gift===undefined)f.rm.gift=1;else{if(f.c<PRICE[v]){tone(220,.2,150);P.querySelector('p').textContent=`You need ${PRICE[v]-f.c} more coins. Finish a round, or sell treats at the market.`;return}f.c-=PRICE[v]}d.o.push(id)}
+  P.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,id=i+''+v,first=d.f[i]<0;if(!d.o.includes(id)){if(!first){if(f.c<PRICE[v]){tone(220,.2,150);P.querySelector('p').textContent=`You need ${PRICE[v]-f.c} more coins for this one.`;return}f.c-=PRICE[v]}d.o.push(id)}
     d.f[i]=v;farmSave();purse2();tune([523,659,784,1047],.07);furnish(r,d,R,i);const e=R.querySelector('.drop');if(e)confettiAt(e,18);
-    if(first&&d.f.every(x=>x>=0)&&!d.done){d.done=1;farmSave();spot=-1;const id=rid;setTimeout(()=>{if(id!==rid||$('rooms').hidden)return;const all=ROOMS_IN.every(roomFull);seq([all?'r_all':'r_done']);furnish(r,d,R);panel(r,d);R.classList.add('party');confettiAt(R,60);R.querySelectorAll('.guest>div').forEach((t,j)=>setTimeout(()=>{t.className='jump'},j*120));setTimeout(()=>{if(id===rid&&!$('rooms').hidden)present(()=>goIn(inRoom))},3400)},900)}else choose(r,d,R,i)});
+    if(first&&d.f.every(x=>x>=0)&&!d.done){d.done=1;farmSave();spot=-1;const id=rid;setTimeout(()=>{if(id!==rid||$('rooms').hidden)return;const all=ROOMS_IN.every(roomFull);seq([all?'r_all':'r_done']);furnish(r,d,R);panel(r,d);confettiAt(R,60);R.querySelectorAll('.guest>div').forEach((t,j)=>setTimeout(()=>{t.className='jump'},j*120));setTimeout(()=>{if(id===rid&&!$('rooms').hidden)present(()=>goIn(inRoom))},3400)},900)}
+    else if(first){spot=-1;setTimeout(()=>{if($('rok')&&!$('rooms').hidden){furnish(r,d,R);panel(r,d)}},900)}else choose(r,d,R,i)});
 }
 /* ---------- rubbing away the dust ---------- */
 function dusty(r,d,R,id){
@@ -1473,21 +1572,30 @@ function dusty(r,d,R,id){
 }
 const puff=(R,x,y)=>{const e=document.createElement('i');e.className='puff';e.style.cssText=`left:${x+rand(8)-4}%;top:${y+rand(8)-4}%`;R.append(e);setTimeout(()=>e.remove(),600)};
 const spider=(R,w)=>{if(calm)return;const e=document.createElement('div');e.className='spid';e.innerHTML=img('p_spider');e.style.cssText=`left:${w.x-3.500}%;top:${w.y}%`;R.append(e);const s=w.x<50?-1:1;e.animate([{transform:'none'},{transform:`translate(${s*60}%,180%) rotate(${s*20}deg)`,offset:.35},{transform:`translate(${s*1500}%,420%) rotate(${s*-20}deg)`}],{duration:1500,easing:'ease-in'}).onfinish=()=>e.remove()};
-$('inb').onclick=()=>goIn();$('rback').onclick=()=>{rid++;home()};
+$('inb').onclick=()=>{if(insideOpen()){goIn();return}const n=50-litAll();tone(220,.2,150);card('The castle door is locked',img('door','',''),`Light every window in this castle to open the door. ${n} more to go!`,'Okay',home);seq(['d_lock'])};$('rback').onclick=()=>{rid++;home()};
 
-/* ---------- the princess: a paper doll with real paper dresses ---------- */
-const GOWNS=[['Rose',0],['Starlight',0],['Snowflake',60],['Daisy',80],['Rainbow',100],['Mermaid',120],['Midnight',150],['Forest',180]];
-/* [name, x, y, width, height, turn] on the doll */
-const HEADS=[['Gold crown',118,-86,176,126,0],['Flower crown',52,-34,306,232,0],['Star tiara',100,-58,210,125,0],['Big bow',214,-52,170,124,14],['Party hat',96,-196,216,223,0],['Kitty ears',66,-84,280,197,0],['Shell crown',84,-66,242,142,0],['Unicorn band',72,-170,266,252,0]];
-const GW=[420,386,396,420,418,374,366,414],GN=[212,196,198,210,210,187,182,206];
-function doll(o={}){const f=farm(),d=o.doll??f.doll,g=o.gown===undefined?f.gown:o.gown,h=o.head===undefined?f.head:o.head,H_=HEADS[h],k=1.060;return `<svg class="doll" viewBox="0 -110 428 880" role="img" aria-label="Princess"><ellipse cx="205" cy="748" rx="130" ry="12" fill="#2a1440" opacity=".18"/>${im('d'+d,0,0,428,760)}${g>=0?im('g'+g,205-GN[g]*k,262,GW[g]*k,476):''}${H_?im('h'+h,H_[1],H_[2],H_[3],H_[4],`transform="rotate(${H_[5]} ${H_[1]+H_[3]/2} ${H_[2]+H_[4]/2})"`):''}</svg>`}
+/* ---------- the princess: a paper doll with real paper dresses. The grandest things cost the most ---------- */
+const GOWNS=[['Rose',0],['Starlight',0],['Snowflake',180],['Daisy',120],['Rainbow',350],['Mermaid',450],['Midnight',600],['Forest',260],['Swan',1200],['Butterfly',800],['Peacock',1600],['Sunshine',950],['Galaxy',1400],['Unicorn',2000]];
+/* [name, x, y, width, height, turn, price] on the doll */
+const HEADS=[['Gold crown',118,-86,176,126,0,0],['Flower crown',52,-34,306,232,0,0],['Star tiara',100,-58,210,125,0,250],['Big bow',214,-52,170,124,14,60],['Party hat',96,-196,216,223,0,120],['Kitty ears',66,-84,280,197,0,90],['Shell crown',84,-66,242,142,0,350],['Unicorn band',72,-170,266,252,0,500]];
+/* [name, kind, x, y, width, height, price]: wings go behind her, the rest in front */
+const EXTRA=[['Butterfly wings','w',-125,150,660,541,600],['Fairy wings','w',-125,145,660,554,400],['Angel wings','w',-130,165,670,489,1000],['Crystal wings','w',-125,140,660,568,1500],['Pink pearls','n',146,246,118,92,80],['Heart locket','n',150,246,110,124,150],['Flower chain','n',142,244,126,106,120],['Blue diamonds','n',137,240,136,118,900],['Star wand','h',350,300,120,150,200],['Rose bouquet','h',312,362,132,138,100],['Lace parasol','h',345,240,206,198,300],['Star lantern','h',338,432,74,138,400]];
+const GW=[420,386,396,420,418,374,366,414,415,420,421,416,425,420],GN=[212,196,198,210,210,187,182,206,206,209,210,208,212,208];
+const extra=(i)=>{const e=EXTRA[i];return e?im('a'+i,e[2],e[3],e[4],e[5]):''};
+function doll(o={}){const f=farm(),d=o.doll??f.doll,g=o.gown===undefined?f.gown:o.gown,h=o.head===undefined?f.head:o.head,c=o.acc||f.acc||{},H_=HEADS[h],k=1.060;return `<svg class="doll" viewBox="0 -110 428 880" role="img" aria-label="Princess"><ellipse cx="205" cy="748" rx="130" ry="12" fill="#2a1440" opacity=".18"/>${extra(c.w)}${im('d'+d,0,0,428,760)}${g>=0&&GW[g]?im('g'+g,205-GN[g]*k,262,GW[g]*k,476):''}${extra(c.n)}${H_?im('h'+h,H_[1],H_[2],H_[3],H_[4],`transform="rotate(${H_[5]} ${H_[1]+H_[3]/2} ${H_[2]+H_[4]/2})"`):''}${extra(c.h)}</svg>`}
 let backTo=null;
 function dressUp(back){backTo=back;dressed=true;hushAll();for(const s of['home','farm','game','fun'])$(s).hidden=true;pane('');$('dress').hidden=false;music('castle');say2('dress');tab('gown')}
-function tab(t){const f=farm();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('dc').innerHTML=coin+f.c;const D=$('dollbox');D.innerHTML=doll();
-  const go_=()=>{f.ds=1;farmSave();tab(t);const s=D.firstChild;s.classList.add('twirl');tune([659,784,988,1319],.08);confettiAt(D,14)};D.onclick=()=>{D.firstChild.classList.remove('twirl');void D.offsetWidth;D.firstChild.classList.add('twirl');tune([784,988,1175,1568],.08);confettiAt(D,16)};
-  const L=t==='doll'?[0,1,2,3].map(i=>({i,a:`<svg viewBox="0 0 428 300">${im('d'+i,0,0,428,760)}</svg>`,n:'',on:f.doll===i,ok:true})):t==='gown'?GOWNS.map(([n,c],i)=>({i,a:pic('g'+i),n,c,on:f.gown===i,ok:f.gowns.includes(i)})):HEADS.map(([n],i)=>({i,a:pic('h'+i),n,on:f.head===i,ok:f.heads.includes(i),gift:true}));
-  $('rack').innerHTML=L.map(x=>`<button data-i="${x.i}" aria-pressed="${x.on}" aria-label="${x.n||'Princess '+(x.i+1)}" class="${x.ok?'':'lk'}">${x.a}${x.n?`<b>${x.n}</b>`:''}${x.ok?'':`<i>${x.gift?pic('gift')+'Present':coin+x.c}</i>`}</button>`).join('');
-  $('rack').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];if(!x.ok){if(x.gift){tone(220,.2,150);$('dsay').textContent='You will find this one in a present.';return}if(f.c<x.c){tone(220,.2,150);$('dsay').textContent=`You need ${x.c-f.c} more coins for this dress.`;return}f.c-=x.c;f.gowns.push(x.i)}$('dsay').textContent='';if(t==='doll')f.doll=x.i;else if(t==='gown')f.gown=x.i;else f.head=f.head===x.i?null:x.i;go_()})}
+/* tap to try something on; it is only bought with the Buy button */
+function tab(t,tried=-1){const f=farm(),D=$('dollbox');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('dc').innerHTML=coin+f.c;
+  const by=(a,p)=>a.map((x,i)=>({i,x})).sort((p_,q)=>p(p_.x)-p(q.x));
+  const L=t==='doll'?[0,1,2,3].map(i=>({i,a:`<svg viewBox="0 0 428 300">${im('d'+i,0,0,428,760)}</svg>`,n:'',on:f.doll===i,ok:true})):t==='gown'?by(GOWNS,x=>x[1]).map(({i,x})=>({i,a:pic('g'+i),n:x[0],c:x[1],on:f.gown===i,ok:f.gowns.includes(i)})):t==='head'?by(HEADS,x=>x[6]).map(({i,x})=>({i,a:pic('h'+i),n:x[0],c:x[6],on:f.head===i,ok:f.heads.includes(i)})):by(EXTRA,x=>x[6]).map(({i,x})=>({i,a:pic('a'+i),n:x[0],c:x[6],on:f.acc[x[1]]===i,ok:f.accs.includes(i)}));
+  const T=L.find(x=>x.i===tried&&!x.ok);D.innerHTML=doll(!T?{}:t==='gown'?{gown:T.i}:t==='head'?{head:T.i}:{acc:{...f.acc,[EXTRA[T.i][1]]:T.i}});
+  const spin=()=>{const s=D.firstChild;s.classList.remove('twirl');void D.offsetWidth;s.classList.add('twirl');tune([784,988,1175,1568],.08);confettiAt(D,16)};D.onclick=spin;
+  const wear=x=>{if(t==='doll')f.doll=x.i;else if(t==='gown')f.gown=x.i;else if(t==='head')f.head=f.head===x.i?null:x.i;else{const k=EXTRA[x.i][1];if(f.acc[k]===x.i)delete f.acc[k];else f.acc[k]=x.i}f.ds=1;farmSave()};
+  const m=$('dsay');m.innerHTML='';if(T){const short=T.c-f.c;m.innerHTML=short>0?`<span>${T.n}: ${short} more coins to go</span>`:`<span>${T.n}</span><button class="main" id="dbuy">Buy for ${coin}${T.c}</button>`;if(short<=0)$('dbuy').onclick=()=>{if(f.c<T.c)return;f.c-=T.c;(t==='gown'?f.gowns:t==='head'?f.heads:f.accs).push(T.i);wear(T);tab(t);spin();confettiAt(D,40)}}
+  const sc=$('rack').scrollLeft,sy=$('rack').scrollTop,same=$('rack').dataset.t===t;$('rack').dataset.t=t;
+  $('rack').innerHTML=L.map(x=>`<button data-i="${x.i}" aria-pressed="${T?T.i===x.i:x.on}" aria-label="${x.n||'Princess '+(x.i+1)}" class="${x.ok?'':'lk'}${x.c>=800?' gem':''}">${x.a}${x.n?`<b>${x.n}</b>`:''}${x.ok?'':`<i>${coin+x.c}</i>`}</button>`).join('');if(same){$('rack').scrollLeft=sc;$('rack').scrollTop=sy}else{const q=$('rack').querySelector('[aria-pressed=true]');$('rack').scrollLeft=q?q.offsetLeft-$('rack').clientWidth/2+q.offsetWidth/2:0;$('rack').scrollTop=0}
+  $('rack').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L.find(x=>x.i===+b.dataset.i);if(!x.ok){tone(560,.08,760,0,'sine',.08);tab(t,x.i);return}wear(x);tab(t);D.firstChild.classList.add('twirl');tune([659,784,988,1319],.08);confettiAt(D,14)})}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));$('dback').onclick=()=>backTo();$('prb').onclick=()=>dressUp(home);
 
 /* ---------- words from school ---------- */
@@ -1495,24 +1603,26 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=11,WHEN='December 26, 2026',APP=true,NEWS=['Go inside the castle: rub away the dust and cobwebs, then decorate five rooms.','The vault has a spinning combination lock.','Coins for every round, and more for every key.','A third castle: Letters.','First letters: hear a letter and find it, big and small pairs, first and last sounds, rhymes, and letter teams like sh and ch.','Word detective: blends, vowel teams, capital letters, end marks, commas and short forms.','Letters she mixes up come back more often, and are listed here for you.'];
+const VER=12,WHEN='December 26, 2026',APP=true,NEWS=['Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
 function grown(){pane('grown');if(Date.now()-gok<3e5){gmenu();return}gshow('gate');const a=ri(6,9),b=ri(6,9);gsum=a*b;$('gq').textContent=`${a} × ${b} =`;$('gn').value='';$('gn').focus({preventScroll:true})}
 const gtry=()=>{if(+$('gn').value===gsum&&$('gn').value){gok=Date.now();$('gn').blur();gmenu()}else{tone(220,.2,150);grown();$('gmsg').textContent='Not quite. Try this one.'}};
-const stash=p=>PLAYERS[p].key+'-before', who1=p=>nameOf(p)||PLAYERS[p].n, lit=p=>{const d=stored(p);return Object.keys(d.stars||{}).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0)};
+const stash=p=>PLAYERS[p].key+'-before', who1=p=>PLAYERS[p].n, lit=p=>{const d=stored(p);return Object.keys(d.stars||{}).length+Object.values(d.m||{}).reduce((a,b)=>a+(+b||0),0)};
 const put1=(p,d)=>{try{localStorage.setItem(PLAYERS[p].key,JSON.stringify(d))}catch(e){}if(p===player){read();if(cloud)save()}};
 const tricky=p=>{const w=stored(p).lw||{},l=Object.keys(w).filter(k=>w[k]>0).sort((a,b)=>w[b]-w[a]).slice(0,6);return l.length?'<br>Letters to practise: '+l.map(x=>esc_(x)).join(', '):''},esc_=x=>/^[a-z]$/.test(x)?x:'';
 function gmenu(note){local();gshow('gmain');$('gnote').textContent=typeof note==='string'?note:'';$('gver').textContent=`Version ${VER}, ${WHEN}`;$('gnews').innerHTML=NEWS.map(()=>'<li></li>').join('');[...$('gnews').children].forEach((e,i)=>e.textContent=NEWS[i]);$('gcheck').hidden=!APP;
-  $('gplay').innerHTML=['big','small'].map(p=>{const u=localStorage.getItem(stash(p));return `<div class="gp"><div><b></b><small>${lit(p)} windows lit${tricky(p)}</small></div>${u?`<button data-u="${p}">Undo</button>`:''}<button data-r="${p}">Start over</button></div>`}).join('');
-  [...$('gplay').children].forEach((e,i)=>e.querySelector('b').textContent=who1(['big','small'][i]));
-  $('gplay').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const p=b.dataset.r;ask(`Start ${who1(p)} over?`,'This clears lit windows, keys, outfits, pets, dresses, treats and coins, in words, numbers and letters. Words you typed in stay. You can undo it here.','Start over',()=>{const d=stored(p);try{localStorage.setItem(stash(p),JSON.stringify(d))}catch(e){}put1(p,{...fresh(),mine:Array.isArray(d.mine)?d.mine:[],mt:+d.mt||0,grade:d.grade===2?2:1,rt:Date.now()});gmenu(`${who1(p)} is back at the beginning.`)})});
+  $('gplay').innerHTML=KIDS.map(k=>{const p=k.id,u=localStorage.getItem(stash(p));return `<div class="gp"><div><b></b><small>${lit(p)} windows lit${tricky(p)}</small></div>${u?`<button data-u="${p}">Undo</button>`:''}<button data-e="${p}">Edit</button><button data-r="${p}">Start over</button><button data-x="${p}" aria-label="Remove">Remove</button></div>`}).join('');
+  [...$('gplay').children].forEach((e,i)=>e.querySelector('b').textContent=who1(KIDS[i].id));
+  $('gplay').insertAdjacentHTML('beforeend','<button id="gadd">Add a child</button>');$('gadd').hidden=KIDS.length>7;$('gadd').onclick=()=>kidForm(null,()=>{pane('grown');gmenu()});$('gplay').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>kidForm(b.dataset.e,()=>{pane('grown');gmenu()}));
+  $('gplay').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const p=b.dataset.x;ask(`Remove ${who1(p)}?`,'This deletes the profile and everything in it from this device. It cannot be undone.','Remove',()=>{KIDS=KIDS.filter(k=>k.id!==p);if(player===p){player=KIDS[0]?.id||'none'}try{localStorage.removeItem(keyOf(p));localStorage.removeItem(keyOf(p)+'-before')}catch(e){}kidsUp();read();gmenu('Profile removed.')})});
+  $('gplay').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const p=b.dataset.r;ask(`Start ${who1(p)} over?`,'This clears lit windows, keys, outfits, pets, dresses, treats and coins, in words, numbers and letters. Words you typed in stay. You can undo it here.','Start over',()=>{const d=stored(p);try{localStorage.setItem(stash(p),JSON.stringify(d))}catch(e){}put1(p,{...fresh(),mine:Array.isArray(d.mine)?d.mine:[],mt:+d.mt||0,rt:Date.now()});gmenu(`${who1(p)} is back at the beginning.`)})});
   $('gplay').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=b.dataset.u;ask(`Undo for ${who1(p)}?`,'This brings back everything from just before the last start over. Anything won since then goes away.','Bring it back',()=>{let d=null;try{d=JSON.parse(localStorage.getItem(stash(p)))}catch(e){}if(d){const n=stored(p),mine=(+n.mt||0)>(+d.mt||0)?{mine:n.mine,mt:n.mt}:{};put1(p,{...fresh(),...d,...mine,rt:Date.now()});localStorage.removeItem(stash(p))}gmenu(`${who1(p)}'s castle is back how it was.`)})});
   $('gopen').textContent=S.open?`Lock towers again for ${who1(player)}`:`Open every tower for ${who1(player)}`}
-$('gopen').onclick=()=>{S.open=!S.open;S.ot=Date.now();save();gmenu(S.open?'Every tower and mini game is open.':'Towers open one at a time.')};
+$('gopen').onclick=()=>{S.open=!S.open;S.ot=Date.now();save();gmenu(S.open?'Every tower, mini game and castle door is open.':'Towers open one at a time.')};
 /* the test player has its own save on this device and never touches the girls' castles */
-const test=lights=>{const stars={},m={};if(lights){BIG.forEach(r=>r.w.forEach(x=>stars[x.w]=1));for(const g of[1,2])for(let i=0;i<5;i++){m[g+'-'+i]=10;m['a'+g+'-'+i]=10}}try{localStorage.setItem(PLAYERS.test.key,JSON.stringify({...fresh(),stars,m,...(lights?{intro:1,mi:1,ai:1}:{})}))}catch(e){}setPlayer('test');gok=0;home()};
+const test=lights_=>{const stars={},m={};if(lights_){[...BIG,...SMALL].forEach(r=>r.w.forEach(x=>stars[x.w]=1));for(const g of[1,2])for(let i=0;i<5;i++){m[g+'-'+i]=10;m['a'+g+'-'+i]=10}}try{localStorage.setItem(PLAYERS.test.key,JSON.stringify({...fresh(),stars,m,...(lights_?{intro:1,mi:1,ai:1}:{})}))}catch(e){}setPlayer('test');gok=0;home()};
 $('gnew').onclick=()=>test(false);$('gface').onclick=()=>test(true);$('gok').onclick=gtry;$('gn').onkeydown=e=>{if(e.key==='Enter')gtry()};$('gback').onclick=$('gdone').onclick=()=>{gok=0;home()};$('gup').onclick=()=>{$('gmsg').textContent='';grown()};
 /* newer copy online? */
 async function newer(){if(!APP)return 0;const t=await(await fetch('index.html?now='+Date.now(),{cache:'no-store'})).text();return +(t.match(/const VER=(\d+)/)||[])[1]||0}
@@ -1524,6 +1634,8 @@ $('shut').onclick=home;
 $('usew').onclick=()=>{const w=clean($('mywords').value);if(!w.length){$('em').textContent='Type at least one word first.';return}S.mine=w;S.mt=Date.now();try{localStorage.removeItem('spell-draft-'+player)}catch(e){}save();start('mine')};
 addEventListener('keydown',e=>{if($('game').hidden||!$('pop').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(kind==='math')return;if(arcade()){if(/^[a-z]$|^arrow(up|down)$/.test(k)&&!lock){G?.key(k);if(k.length>1)e.preventDefault()}return}
   if(k==='backspace'){for(let i=cur.w.length-1;i>=0;i--)if(put[i]){drop(i);break}}else if(/^[a-z]$/.test(k)&&!lock){if(S.mode==='keys')add(k,-1);else{const i=tiles.findIndex(t=>t.l===k&&!t.used);if(i>=0)add(k,i)}}});
-voice();home();who();connect();
+voice();if(KIDS.length)home();who();
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
 }
 </script></body></html>
