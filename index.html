@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8">
-<title>Princess castle</title>
+<title>Spelling castle</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6b4a9a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Castle">
+<meta name="apple-mobile-web-app-title" content="Spelling castle">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -1635,7 +1635,7 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=14,WHEN='December 26, 2026',APP=true,NEWS=['The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
+const VER=15,WHEN='December 26, 2026',APP=true,NEWS=['A new name, Spelling castle, and a new princess icon.','The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};

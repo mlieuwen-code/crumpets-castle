@@ -1,4 +1,4 @@
-# Crumpet's castle
+# Spelling castle
 
 An original spelling and math game for young kids. Help Crumpet the dragon light up a castle, one word or number puzzle at a time.
 
