@@ -59,7 +59,7 @@ main{max-width:640px;margin:auto;padding:16px 16px 28px}
 </style>
 <main id="home"><img id="sky" alt="" draggable="false">
   <svg id="castle" role="group" aria-label="Castle with five towers"></svg>
-  <header><button id="swap"></button><button id="snd"></button><i></i><button id="mine"></button><h1><span id="tn"></span><span id="tk"></span></h1><p id="lit"></p><div class="seg" id="grade"><button data-v="1">Grade 1</button><button data-v="2">Grade 2</button></div></header>
+  <header><button id="swap"></button><button id="snd"></button><i></i><button id="mine"></button><h1><span id="tn"></span><span id="tk"></span></h1><p id="lit"></p><div class="seg" id="grade"><button data-v="0" hidden>First numbers</button><button data-v="1">Grade 1</button><button data-v="2">Grade 2</button></div></header>
   <footer><button id="farmb" class="pal" aria-label="Go to the unicorn meadow"></button><button id="pet" class="pal" aria-label="Dress up Crumpet"></button><button id="prb" class="pal" aria-label="Dress up the princess"></button><button id="inb" class="pal" aria-label="Go inside the castle"></button>
     <div id="post"><button class="main" id="play">Play</button>
       <div class="seg" id="side"><button data-v="abc">Letters</button><button data-v="words">Words</button><button data-v="math">Numbers</button></div></div></footer>
@@ -336,8 +336,15 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 #arena.abc{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:24px 14px 26px;background:center/cover no-repeat var(--bgi);touch-action:manipulation}
 #arena.abc>*{position:relative;z-index:1}
 #arena .st>svg,#arena .pad>svg{overflow:visible}
-/* pond letters: big paper letters laid straight on the leaf */
-#arena .pad b{font-size:1.5em;color:#2c1440;transform:translate(-.03em,-.06em);--e:#fffbea;text-shadow:.055em 0 var(--e),-.055em 0 var(--e),0 .055em var(--e),0 -.055em var(--e),.04em .04em var(--e),-.04em .04em var(--e),.04em -.04em var(--e),-.04em -.04em var(--e),0 .1em .09em #16331a90}
+/* big paper letters laid straight on the leaf, the star or the bubble */
+#arena .pad b,#arena .st b,#arena .bub b{font-size:1.5em;color:#2c1440;transform:translate(-.03em,-.06em);--e:#fffbea;text-shadow:.055em 0 var(--e),-.055em 0 var(--e),0 .055em var(--e),0 -.055em var(--e),.04em .04em var(--e),-.04em .04em var(--e),.04em -.04em var(--e),-.04em -.04em var(--e),0 .1em .09em #16331a90}
+#arena .st b{font-size:1.38em;translate:0 .05em}#arena .bub b{font-size:1.45em}
+#arena .ink b{font-size:1.38em;color:#fffbea;transform:translate(0,-.05em);--e:#2c1440;text-shadow:.05em 0 var(--e),-.05em 0 var(--e),0 .05em var(--e),0 -.05em var(--e),0 .1em .09em #0008}
+#arena .L.two b{letter-spacing:-.06em;scale:.82}
+#arena.kid #ans button{height:80px;min-width:76px;font-size:40px;padding:2px 14px 6px;color:#3d2352}@media(min-width:700px){#arena.kid #ans{gap:20px}#arena.kid #ans button{height:108px;min-width:112px;font-size:58px}}@media(min-width:700px) and (max-height:820px){#arena.kid #ans button{height:84px;font-size:44px}}
+.grp{display:flex;gap:16px;width:100%;justify-content:center;flex:1;align-items:center}.grp button{flex:1;max-width:300px;height:min(100%,42vh);min-width:0;padding:12px;--c:#fff3e4}.grp svg{width:100%;height:100%}.grp button.yes{--c:#b9dcae}.grp button.no{opacity:.35}
+.cnt{cursor:pointer;transition:transform .25s;transform-box:fill-box;transform-origin:center}.cnt.on{transform:scale(1.22)}.cnt text{opacity:0}.cnt.on text{opacity:1}
+#home #grade.three{gap:9px}#home #grade.three button{padding:4px 11px}
 .pcard{--c:#fff8ea;width:min(46%,250px);aspect-ratio:1;padding:14px;flex:0 1 auto;min-height:0}.pcard img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 #arena.abc #ans button{font-size:42px;min-width:84px;height:88px;padding:2px 18px 8px;--c:#fff3e4;color:#3d2352}
 #arena.abc #ans button:nth-child(3n+2){--c:#ffe0ea}#arena.abc #ans button:nth-child(3n){--c:#d9f0e6}
@@ -601,7 +608,7 @@ const WEAR=[['bow','Bow',5],['specs','Glasses',15],['scarf','Scarf',30],['crown'
 const fresh=()=>({stars:{},miss:{},mine:[],mt:0,wear:['none'],wt:0,mode:'tiles',keys:{},open:false,ot:0,intro:0,side:'words',grade:1,m:{},mk:{},mi:0,ai:0,al:0,wl:0,lt:{},lw:{},wo:null,farm:null,ftm:0,rt:0});let S=fresh();
 const stored=p=>{try{const d=JSON.parse(localStorage.getItem(PLAYERS[p].key)||'null');return d&&typeof d==='object'?d:{}}catch(e){return{}}};
 const clean=t=>[...new Set(String(t).toLowerCase().replace(/[’']/g,'').split(/[^a-z]+/).filter(w=>w.length>1&&w.length<15))].slice(0,20);
-function read(){S={...fresh(),...stored(player)};for(const k of['keys','m','mk'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.grade=S.grade===2?2:1;for(const k of['lt','lw'])if(!S[k]||typeof S[k]!=='object')S[k]={};{const p=PLAYERS[player]||PLAYERS.none,had=S.al||S.intro||S.mi||Object.keys(S.stars||{}).length;if(S.al!==1&&S.al!==2)S.al=p.young?1:2;if(S.wl!==1&&S.wl!==2){S.wl=p.young?1:2;if(!had){S.side=p.st==='a1'?'abc':'words';S.al=p.st==='w2'?2:1}else if(p.st==='a1'&&!S.ai&&!Object.keys(S.lt).length)S.side='abc'}}
+function read(){S={...fresh(),...stored(player)};for(const k of['keys','m','mk'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.grade=[0,1,2].includes(S.grade)?S.grade:1;for(const k of['lt','lw'])if(!S[k]||typeof S[k]!=='object')S[k]={};{const p=PLAYERS[player]||PLAYERS.none,had=S.al||S.intro||S.mi||Object.keys(S.stars||{}).length;if(S.al!==1&&S.al!==2)S.al=p.young?1:2;if(S.wl!==1&&S.wl!==2){S.wl=p.young?1:2;if(!had){S.side=p.st==='a1'?'abc':'words';S.al=p.st==='w2'?2:1}else if(p.st==='a1'&&!S.ai&&!Object.keys(S.lt).length)S.side='abc'}if(!S.g0){S.g0=1;if(p.st==='a1'&&!Object.keys(S.m).some(k=>k[0]==='1'))S.grade=0}}
   /* keys for the word castles used to be kept apart */
   for(const i in S.keys)S.mk['w'+S.wl+'-'+i]=1;S.keys={};ROOMS=S.wl===2?BIG:SMALL;if(!Array.isArray(S.mine))S.mine=[];if(!Array.isArray(S.wear))S.wear=[];for(const k of['stars','miss'])if(!S[k]||typeof S[k]!=='object')S[k]={}}
 read();
@@ -609,9 +616,9 @@ let cloud=null,timer=0,busy=false,last='';
 const local=()=>{if(player==='none')return;try{localStorage.setItem(PLAYERS[player].key,JSON.stringify(S))}catch(e){}};
 function save(){local();if(cloud){clearTimeout(timer);timer=setTimeout(push,900)}}
 /* rt is when this player last started over: an older save never brings old progress back */
-function merge(d){const a=+d.rt||0;if(a>S.rt)S={...fresh(),mode:S.mode,side:S.side,grade:S.grade,al:S.al,mine:S.mine,mt:S.mt,rt:a};if((+d.mt||0)>S.mt){S.mine=clean((d.mine||[]).join(' '));S.mt=+d.mt}if(a<S.rt)return;
+function merge(d){const a=+d.rt||0;if(a>S.rt)S={...fresh(),mode:S.mode,side:S.side,grade:S.grade,g0:S.g0,al:S.al,mine:S.mine,mt:S.mt,rt:a};if((+d.mt||0)>S.mt){S.mine=clean((d.mine||[]).join(' '));S.mt=+d.mt}if(a<S.rt)return;
   for(const k in d.stars||{})if(/^[a-z]+$/.test(k))S.stars[k]=1;for(const k in d.miss||{})if(/^[a-z]+$/.test(k))S.miss[k]=Math.max(S.miss[k]||0,+d.miss[k]||0);
-  for(let i=0;i<5;i++)if(d.keys?.[i])S.mk['w'+S.wl+'-'+i]=1;if(d.intro)S.intro=1;if(d.mi)S.mi=1;if(d.ai)S.ai=1;for(const k in d.lt||{})if(/^[a-z]$/.test(k))S.lt[k]=Math.max(S.lt[k]||0,+d.lt[k]||0);for(const k in d.m||{})if(/^[aw]?[12]-[0-4]$/.test(k))S.m[k]=Math.min(10,Math.max(S.m[k]||0,+d.m[k]||0));for(const k in d.mk||{})if(/^[aw]?[12]-[0-4]$/.test(k))S.mk[k]=1;if((+d.ot||0)>S.ot){S.open=!!d.open;S.ot=+d.ot}
+  for(let i=0;i<5;i++)if(d.keys?.[i])S.mk['w'+S.wl+'-'+i]=1;if(d.intro)S.intro=1;if(d.mi)S.mi=1;if(d.ai)S.ai=1;for(const k in d.lt||{})if(/^[a-z]$/.test(k))S.lt[k]=Math.max(S.lt[k]||0,+d.lt[k]||0);for(const k in d.m||{})if(/^(?:[aw]?[12]|0)-[0-4]$/.test(k))S.m[k]=Math.min(10,Math.max(S.m[k]||0,+d.m[k]||0));for(const k in d.mk||{})if(/^(?:[aw]?[12]|0)-[0-4]$/.test(k))S.mk[k]=1;if((+d.ot||0)>S.ot){S.open=!!d.open;S.ot=+d.ot}
   if((+d.ftm||0)>(S.ftm||0)&&d.farm&&typeof d.farm==='object'){S.farm=JSON.parse(JSON.stringify(d.farm));S.ftm=+d.ftm}
   if((+d.wt||0)>S.wt&&Array.isArray(d.wear)){S.wear=d.wear.map(String);S.wt=+d.wt}}
 async function push(){if(busy){save();return}busy=true;const P=player,doc=cloud;
@@ -683,7 +690,7 @@ const flyer=()=>{const on=k=>S.wear.includes(k);return `<svg class="dr" viewBox=
 /* ---------- home: the castle ---------- */
 const NAMES=['Garden','Kitchen','Animal','Royal','Tricky'];
 /* numbers and letters share one engine; words have their own */
-const math=()=>S.side!=='words', abc=()=>S.side==='abc', num=()=>S.side==='math', RM=()=>abc()?LR[S.al-1]:MROOMS, BOOK=()=>abc()?ABC[S.al-1]:MAKE[S.grade-1], cid=()=>abc()?'a'+S.al:num()?''+S.grade:'w'+S.wl, id_=i=>cid()+'-'+i, K=i=>!!S.mk[id_(i)], Lit=i=>math()?S.m[id_(i)]||0:litIn(ROOMS[i]);
+const math=()=>S.side!=='words', abc=()=>S.side==='abc', num=()=>S.side==='math', first=()=>num()&&S.grade===0, kid=()=>abc()||first(), few=()=>first()||abc()&&S.al===1, RM=()=>abc()?LR[S.al-1]:first()?NR:MROOMS, BOOK=()=>abc()?ABC[S.al-1]:first()?NUM:MAKE[S.grade-1], cid=()=>abc()?'a'+S.al:num()?''+S.grade:'w'+S.wl, id_=i=>cid()+'-'+i, K=i=>!!S.mk[id_(i)], Lit=i=>math()?S.m[id_(i)]||0:litIn(ROOMS[i]);
 const mathTotal=()=>Object.values(S.m).reduce((a,b)=>a+b,0);
 const opened=i=>i===0||S.open||K(i-1)||K(i)||Lit(i)>0;
 const here=()=>{const i=ROOMS.findIndex((r,j)=>!K(j)&&opened(j));return i<0?4:i};
@@ -716,7 +723,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!
 const pane=id=>{for(const k of['kid','grown','play4','box','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
 const pen='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-5L16 4.500l3.500 3.500L9 18.500z"/><path d="M13.500 7l3.500 3.500"/></svg>';
 function home(){
-  quest=null;hearts();  dressed=false;for(const k of['game','farm','fun','dress','rooms'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=litAll();ROOMS=S.wl===2?BIG:SMALL;$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].textContent=abc()?'First letters':mt?'Grade 1':'Starter words';gb[1].textContent=abc()?'Word detective':mt?'Grade 2':'Big words';
+  quest=null;hearts();  dressed=false;for(const k of['game','farm','fun','dress','rooms'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=litAll();ROOMS=S.wl===2?BIG:SMALL;$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].hidden=!num();$('grade').classList.toggle('three',num());gb[1].textContent=abc()?'First letters':mt?'Grade 1':'Starter words';gb[2].textContent=abc()?'Word detective':mt?'Grade 2':'Big words';
   $('tn').textContent=pname()+"'s";$('tk').textContent=abc()?'letter castle':mt?'number castle':'spelling castle';$('swap').innerHTML=pic('heart')+'<span>Switch</span>';$('swap').setAttribute('aria-label','Switch player');
   $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=false;$('pet').innerHTML=`<i>${dragon()}</i><b>Crumpet</b>`;$('farmb').innerHTML=`<i>${img(farm().love>=LOVE[1]?'un_wing':'un')}</i><b>Meadow</b>`;$('prb').innerHTML=`<i>${doll()}</i><b>Princess</b>`;$('inb').innerHTML=`<i>${img('door')}</i><b>${insideOpen()?'Inside':litAll()+'/50 lit'}</b>`;$('inb').classList.toggle('lk',!insideOpen());$('inb').classList.toggle('new',roomNew());
   document.querySelectorAll('.seg button').forEach(b=>{const k=b.parentNode.id;const kk=k!=='grade'?k:abc()?'al':mt?k:'wl';b.setAttribute('aria-pressed',String(S[kk])===b.dataset.v);b.onclick=()=>{S[kk]=k==='grade'?+b.dataset.v:b.dataset.v;tone(480,.07,560);local();home()}});
@@ -846,7 +853,7 @@ const each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const sc=(n,pos='50% 50%')=>()=>`<img class="scene" src="${A_('bg_'+n)}" alt="" draggable="false" style="object-position:${pos}">`;
 const SCENE={pond:sc('pond'),soup:sc('kitchen','50% 62%'),parade:sc('parade','50% 78%'),vault:sc('vault','50% 45%'),boss:sc('roof','50% 100%'),storm:sc('sky')};
 const leaf=()=>`<svg viewBox="0 0 68 68">${im('pad',-18,-5,104,80)}</svg>`;
-const disc='<circle cx="34" cy="34" r="22.500" fill="#fff8ea" stroke="#ffffff" stroke-width="2"/>', tile=(n,x=0,y=0,w=68,h=68,d=disc)=>`<svg viewBox="0 0 68 68">${im(n,x,y,w,h)}${d}</svg>`;
+const film='<circle cx="34" cy="34" r="26" fill="#ffe9f3" opacity=".5"/>', tile=(n,x=0,y=0,w=68,h=68,d='')=>`<svg viewBox="0 0 68 68">${im(n,x,y,w,h)}${d}</svg>`;
 const SPLAT=img('splat');
 const PLAY={
  /* Dr. Inkorekt flies about flinging inky letters; the right one feeds Crumpet's fire */
@@ -879,7 +886,7 @@ const PLAY={
  soup(A,id){
   A.innerHTML=SCENE.soup(A)+img('pot','','id="potty"');
   const items=[],pick=picker(items);let W=A.clientWidth,H=A.clientHeight;
-  for(let i=0;i<5;i++){const o={i,l:'',y:H-120-i*((H-60)/5),v:rand(14)+42,p:i*1.7};o.l=pick(o);o.b=make(A,o.l,tile('bubble',0,0,68,68,'<circle cx="34" cy="34" r="25" fill="#fff8ea" opacity=".94"/>'),'bub');items.push(o);press(o.b,()=>pop(o))}
+  for(let i=0;i<5;i++){const o={i,l:'',y:H-120-i*((H-60)/5),v:rand(14)+42,p:i*1.7};o.l=pick(o);o.b=make(A,o.l,tile('bubble',-5,-5,78,78,film),'bub');items.push(o);press(o.b,()=>pop(o))}
   const again=o=>{o.y=H-70*Z;o.v=rand(14)+42;o.l=pick(o);relabel(o.b,o.l)};
   const pop=o=>{const ok=hit(o.l);if(ok){confettiAt(o.b,7);again(o)}else if(ok===false)shake(o.b)};
   loop(id,(dt,t)=>{H=A.clientHeight;W=A.clientWidth;for(const o of items){o.y-=(calm?0:o.v)*dt;if(o.y<40*Z)again(o);go(o.b,W*(o.i+.5)/5+(calm?0:Math.sin(t*1.6+o.p)*7),calm?70+(o.i%2)*90:o.y)}
@@ -914,7 +921,7 @@ const PLAY={
  },
  storm(A,id){
   A.innerHTML=''+SCENE.storm(A)+'';
-  let W=A.clientWidth,H=A.clientHeight,lane=1,x=0,ls=[],rush=false;const d=me(A,flyer()),Y=i=>H*(i+.5)/3,stars=[0,1,2].map(i=>{const b=make(A,'a',tile('star',-9,-9,86,82,'<circle cx="34" cy="37" r="19" fill="#fff8ea"/>'),'st');b.tabIndex=-1;return b});
+  let W=A.clientWidth,H=A.clientHeight,lane=1,x=0,ls=[],rush=false;const d=me(A,flyer()),Y=i=>H*(i+.5)/3,stars=[0,1,2].map(i=>{const b=make(A,'a',tile('star',-15,-16,98,94),'st');b.tabIndex=-1;return b});
   const wave=()=>{const n=need();if(!n)return;const others=mix([...new Set([...cur.w,...decoys(4),'e','a','t','n'])].filter(l=>l!==n)).slice(0,2);ls=mix([n,...others]);rush=false;x=calm?W*.68:W+30*Z;stars.forEach((b,i)=>relabel(b,ls[i]))};
   const move=i=>{if(lock)return;lane=Math.max(0,Math.min(2,i));tone(460,.05,560,0,'sine',.05);go(d,54*Z,Y(lane));if(calm)land();else if(pos<cur.w.length){rush=true;tone(300,.25,700,0,'sine',.04)}};
   const land=()=>{const ok=hit(ls[lane]);if(ok){confettiAt(stars[lane],7)}if(ok!==null&&pos<cur.w.length)wave();else x=W+400};
@@ -923,7 +930,7 @@ const PLAY={
   return{key(k){if(k==='arrowup')move(lane-1);else if(k==='arrowdown')move(lane+1)},end(){A.onpointerdown=null}};
  }
 };
-$('peek').onclick=()=>kind==='math'?mhelp():peek(false);$('hear').onclick=()=>kind==='math'?(abc()?(Q.again||askQ)():speak(Q.s)):read1();$('slow').onclick=()=>{const f=()=>speak(cur.w+'.',.7);recorded(cur.w)?playClip(cur.w+'-slow',f):f()};
+$('peek').onclick=()=>kind==='math'?mhelp():peek(false);$('hear').onclick=()=>kind==='math'?(kid()?(Q.again||askQ)():speak(Q.s)):read1();$('slow').onclick=()=>{const f=()=>speak(cur.w+'.',.7);recorded(cur.w)?playClip(cur.w+'-slow',f):f()};
 $('mode').onclick=()=>{if(lock)return;S.mode=S.mode==='keys'?'tiles':'keys';local();put=[];deal();slots()};
 $('next').onclick=()=>kind==='math'?(queue.length?mask():mfinish()):queue.length?word():finish();$('quit').onclick=()=>{run++;hushAll();if(quest){quest=null;hearts();$('game').hidden=true;goIn(inRoom)}else home()};
 const hushAll=()=>{hushClip();try{tts?.stop();if(synth())speechSynthesis.cancel()}catch(e){}};
@@ -1029,28 +1036,29 @@ const MAKE=[[ // ---- grade 1
 ]];
 /* rounds */
 let Q=null,kindIx=[],mboss=false,mrun=0;
-function mstory(){card('More trouble upstairs!',muddle(),'Dr. Inkorekt has a cousin called Squiggle, who has scrambled every number in the castle!','Not again!',()=>card(pname()+' is on the case',star(),'Solve number puzzles to light the windows and win a key in each tower. You can switch between grade 1 and grade 2 any time.','Let\'s go!',()=>{S.mi=1;save();menter(here())}))}
+function mstory(){if(first()){card('Runaway numbers!',muddle(),'Squiggle has mixed up all the numbers! Can you help Crumpet find them?','Let\'s go!',()=>{S.mi=1;save();menter(here())});return}
+  card('More trouble upstairs!',muddle(),'Dr. Inkorekt has a cousin called Squiggle, who has scrambled every number in the castle!','Not again!',()=>card(pname()+' is on the case',star(),'Solve number puzzles to light the windows and win a key in each tower. You can switch between grade 1 and grade 2 any time.','Let\'s go!',()=>{S.mi=1;save();menter(here())}))}
 function menter(i){
   if(!opened(i)){tone(220,.2,150);card('This tower is locked',muddle(),`Win the key in the ${RM()[i-1].k} tower to open it.`,'Okay',home);return}
   if(Lit(i)===10&&!K(i)){card('Face-off!',star()+muddle(),`Every window is lit, and ${abc()?'Dr. Inkorekt is wobbling mad! Answer 5 puzzles to blast him':'Squiggle is hopping mad. Solve 5 puzzles to blast him down to size'} and win the ${RM()[i].k} key.`,'I\'m ready!',()=>mstart(i,true));if(FACE[i])faceOff(i);return}
-  card(RM()[i].t,star(),RM()[i].d[S.grade-1],'Go!',()=>mstart(i,false));
+  card(RM()[i].t,star(),RM()[i].d[Math.max(0,S.grade-1)],'Go!',()=>mstart(i,false));
 }
-function mstart(i,b){room=i;kind='math';mboss=b;before=total()+mathTotal();results=[];done=0;size=5;const g=BOOK()[i],ix=mix([...g.keys()]);let last='';
-  queue=Array.from({length:5},(_,j)=>{const f=ix[j%ix.length];let q,t=0;do q=g[f]();while(q.q+q.pic===last&&t++<8);last=q.q+q.pic;return{f,q}});
+function mstart(i,b){room=i;kind='math';mboss=b;before=total()+mathTotal();results=[];done=0;size=few()&&!b?3:5;const g=BOOK()[i],ix=mix([...g.keys()]);let last='';
+  queue=Array.from({length:size},(_,j)=>{const f=ix[j%ix.length];let q,t=0;do q=g[f]();while(q.q+q.pic===last&&t++<8);last=q.q+q.pic;return{f,q}});
   $('home').hidden=$('pop').hidden=true;$('game').hidden=false;$('drag').className=b?'boss':'';$('drag').innerHTML=b?star()+muddle():`<div class="pl">${img(farm().love>=LOVE[1]?'un_wing':'un')}</div><div class="pl star">${doll()}</div>${dragon()}`;scrollTo(0,0);music('castle');level();mask()}
 function mask(){
   run++;mrun=run;const it=queue.shift();cur={w:'',f:it.f,again:it.again};Q=it.q;misses=0;peeked=false;lock=false;pos=0;
   $('next').hidden=true;helpers(true);$('slots').hidden=$('tiles').hidden=$('slow').hidden=true;$('mode').style.visibility='hidden';$('hear').hidden=!(Q.v||Q.t==='hunt'||tts||synth());$('peek').lastElementChild.textContent='Help me';
-  $('drag').hidden=!mboss;if(mboss)mood2($('drag'),'');$('arena').hidden=false;$('arena').className=abc()?(Q.t==='hunt'?'abch':'abc'):'math m'+room;if(abc()){talkEnd=0;Q.point=Q.again=null}$('arena').style.setProperty('--bgi',`url(art/bg_${abc()?['meadow_l','pond','parade','sky','roof'][room]:['meadow_l','sky','parade','kitchen','room'][room]}.webp)`);$('arena').onpointerdown=null;say(it.again?'One more like the last tricky one.':'');
+  $('drag').hidden=!mboss;if(mboss)mood2($('drag'),'');$('arena').hidden=false;$('arena').className=Q.t==='hunt'?'abch':abc()?'abc':'math m'+room+(kid()?' kid':'');if(kid()){talkEnd=0;Q.point=Q.again=null}$('arena').style.setProperty('--bgi',`url(art/bg_${abc()?['meadow_l','pond','parade','sky','roof'][room]:['meadow_l','sky','parade','kitchen','room'][room]}.webp)`);$('arena').onpointerdown=null;say(it.again?'One more like the last tricky one.':'');
   $('dots').innerHTML=Array.from({length:size},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('');$('clue').className='big';$('clue').innerHTML=Q.q;$('clue').setAttribute('aria-label',Q.s);
-  SHOW[Q.t]($('arena'));if(abc())(Q.again||askQ)();else{hushClip();speak(Q.s);duck(3500)}
+  SHOW[Q.t]($('arena'));if(kid())(Q.again||askQ)();else{hushClip();speak(Q.s);duck(3500)}
 }
 const mood2=(D,c)=>D.querySelector('.dr')?.setAttribute('class','dr '+c);
 const no=t=>{misses=oopsie();tone(220,.22,140);mood('no');say(misses>1?'Hint: '+Q.h:t)};
-function mhelp(){if(lock)return;peeked=true;say(Q.h);if(abc()){Q.point?.()?.classList.add('glow');(Q.again||askQ)()}}
+function mhelp(){if(lock)return;peeked=true;say(Q.h);if(Q.count&&$('arena').querySelector('.cnt')){countUp();return}if(kid()){Q.point?.()?.classList.add('glow');(Q.again||askQ)()}}
 const SHOW={
  pick(A){A.innerHTML=`<div id="pic" class="${Q.pic?'':'plain'}">${Q.pic||star()}</div><div id="ans"></div>`;for(const o of Q.o){const b=document.createElement('button');if(SH[o]){b.innerHTML=icon(o);b.setAttribute('aria-label',o)}else{b.textContent=o;if(Q.o.some(x=>String(x).length>4))b.style.fontSize=innerWidth>=700?'30px':'21px'}
-   b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;if(o===Q.a){b.classList.add('yes');mwin()}else{b.classList.add('no');no('Not quite. Try another one.')}};$('ans').append(b)}},
+   b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;if(o===Q.a){b.classList.add('yes');if(first()){knew('n'+o,!misses);wins()}else mwin()}else{b.classList.add('no');no('Not quite. Try another one.');if(first())seq(['#'+o,'p_try'])}};$('ans').append(b)}if(first())Q.point=()=>[...$('ans').children].find(b=>b.dataset.o===String(Q.a));if(Q.count)tapCount(A)},
  bal(A){const draw=(x,t)=>$('pic').innerHTML=scale(Q.l,`${Q.f} + ${x}`,t);A.innerHTML='<div id="pic"></div><div id="ans"></div>';draw('?',-1.6);
    for(const o of Q.o){const b=document.createElement('button');b.textContent=o;b.dataset.o=o;b.onclick=()=>{if(lock||b.classList.contains('no'))return;const d=Q.f+o-Q.L;draw(o,Math.sign(d)*1.6);if(!d){b.classList.add('yes');mwin()}else{b.classList.add('no');no(d>0?'Too heavy! The right side dropped.':'Too light! The right side floated up.')}};$('ans').append(b)}},
  line(A){let at=Q.from;const big=Q.hi>20,draw=()=>$('pic').innerHTML=line(Q.lo,Q.hi,at);A.innerHTML='<div id="pic"></div><div id="ans"></div>';draw();
@@ -1064,17 +1072,17 @@ const SHOW={
 async function mwin(){
   lock=true;const id=run,star=misses<=(Q.L?.length>2?1:0)&&!peeked,last=star||cur.again||quest;[523,659,784,1047].forEach((f,i)=>tone(f,.18,f,i*.08));
   const u=$('clue').querySelector('u');if(u&&u.textContent==='?')u.textContent=Q.a;confettiAt($('arena'),26);
-  if(star&&!mboss)S.m[id_(room)]=Math.min(10,Lit(room)+1);if(last){results.push([Q.q.includes('<u>?</u>')?Q.q.replace('<u>?</u>',Q.a):RM()[room].k,star?1:0]);done++}else queue.push({f:cur.f,q:BOOK()[room][cur.f](),again:true});save();
-  say(!last?'You worked it out! Here comes one more like it soon.':mboss?(abc()?['Zap! Dr. Inkorekt shrinks.','Pow! He is getting smaller.','Dr. Inkorekt hiccups the letter z.']:['Zap! Squiggle shrinks.','Pow! It is getting smaller.','Squiggle hiccups a number five.'])[rand(3)]:star?[quest?'Correct!':'A window lights up!','Brilliant thinking!','Crumpet does a happy wiggle!','You cracked it!'][rand(4)]:'You worked it out!');
+  if(star&&!mboss)S.m[id_(room)]=Math.min(10,Lit(room)+(few()?2:1));if(last){results.push([Q.q.includes('<u>?</u>')?Q.q.replace('<u>?</u>',Q.a):RM()[room].k,star?1:0]);done++}else queue.push({f:cur.f,q:BOOK()[room][cur.f](),again:true});save();
+  say(!last?'You worked it out! Here comes one more like it soon.':mboss?(abc()?['Zap! Dr. Inkorekt shrinks.','Pow! He is getting smaller.','Dr. Inkorekt hiccups the letter z.']:['Zap! Squiggle shrinks.','Pow! It is getting smaller.','Squiggle hiccups a number five.'])[rand(3)]:star?[quest?'Correct!':few()?'Two windows light up!':'A window lights up!','Brilliant thinking!','Crumpet does a happy wiggle!','You cracked it!'][rand(4)]:'You worked it out!');
   if(mboss){const D=$('drag'),m=D.querySelector('.mu');mood2(D,'eat');fire(D.querySelector('.dr'),m,true);tone(150,.7,620,.1,'sawtooth',.06);setTimeout(()=>{if(id===run){confettiAt(m,22);if(last)m.style.transform=`scale(${1-.15*done}) rotate(${done%2?14:-12}deg)`}},620);await wait(2100);if(id!==run)return;queue.length?mask():mfinish();return}
-  await wait(calm?500:1100);if(id!==run)return;if(abc()){while(performance.now()<talkEnd&&id===run)await wait(80);if(id!==run)return;await wait(150);if(id===run)queue.length?mask():mfinish();return}$('arena').hidden=true;helpers(false);$('drag').hidden=false;mood('yum');$('next').hidden=false;$('next').textContent=queue.length?'Next puzzle':'Finish';$('next').focus({preventScroll:true});
+  await wait(calm?500:1100);if(id!==run)return;if(kid()){while(performance.now()<talkEnd&&id===run)await wait(80);if(id!==run)return;await wait(150);if(id===run)queue.length?mask():mfinish();return}$('arena').hidden=true;helpers(false);$('drag').hidden=false;mood('yum');$('next').hidden=false;$('next').textContent=queue.length?'Next puzzle':'Finish';$('next').focus({preventScroll:true});
 }
 function mfinish(){if(questWon())return;
   run++;const n=total()+mathTotal(),got=WEAR.filter(w=>!worn().includes(w[0])&&w[2]>before&&w[2]<=n),first=results.filter(r=>r[1]).length;if(got.length){S.wear=[...new Set([...S.wear,...got.map(g=>g[0])])];S.wt=Date.now()}if(mboss)S.mk[id_(room)]=1;else farm().t++;farmSave();
   pane('end');$('list').textContent='';for(const[w,x]of results)if(/[=≠]/.test(w)){const e=document.createElement('span');e.textContent=w;if(x)e.className='star';$('list').append(e)}
   const nx=room+1,full=Lit(room)===10&&!K(room);$('got').innerHTML=star()+(mboss&&won()?muddle(true):'');
   if(mboss&&won()&&abc()){$('eh').textContent=S.al===1?'You know your letters!':'Super word detective!';$('ep').textContent='Dr. Inkorekt only knocked the letters over because he was trying to write to you. His note says: I like you!';$('more').textContent='Hooray!';const up=S.al===1;after=()=>{if(up){S.al=2;save()}home()}}
-  else if(mboss&&won()){$('eh').textContent=`Grade ${S.grade} castle saved!`;$('ep').textContent='Squiggle only scrambled the numbers because it could not count high enough for hide-and-seek. Now you can teach it!';$('more').textContent='Hooray!';after=home}
+  else if(mboss&&won()){$('eh').textContent=first()?'You know your numbers!':`Grade ${S.grade} castle saved!`;$('ep').textContent='Squiggle only scrambled the numbers because it could not count high enough for hide-and-seek. Now you can teach it!';$('more').textContent='Hooray!';const up=first();after=()=>{if(up){S.grade=1;save()}home()}}
   else if(mboss){$('eh').textContent=`You won the ${RM()[room].k} key!`;$('ep').textContent=(abc()?['Dr. Inkorekt slipped on a lily pad. Splat!','Dr. Inkorekt ran off with one big sock and one small sock.','Dr. Inkorekt hid under a hat. Everyone can see him.','Dr. Inkorekt floated away on a balloon.','']:['Squiggle rolled away inside a pumpkin.','Squiggle hopped off, counting its toes.','Squiggle paid for a cookie with a button and ran.','Squiggle slid off the scale with a splat.','Squiggle folded itself into a triangle.'])[room];const go2=room<4&&!K(nx);$('more').textContent=go2?`Open the ${RM()[nx].k} tower`:'Back to the castle';after=go2?()=>menter(nx):home}
   else{$('eh').textContent=got.length?`New: ${got.map(g=>g[1].toLowerCase()).join(' and ')}!`:first===size?'Every one right!':'Good thinking!';$('ep').textContent=K(room)?`${first} of ${size} solved with no help.`:full?`The whole tower is glowing, and ${foeName()} has noticed!`:`${Lit(room)} of 10 windows lit in this tower.`;$('more').textContent=full?`Face ${foeName()}`:'Keep going';after=()=>menter(room)}
   say2(mboss?(won()&&!abc()?'saved2':'key'):full?'tower':'round');gifted();
@@ -1097,21 +1105,26 @@ const FACE=['match','race','dodge','ride'];
 const PW={grapes:'grape',egg:'egg1',crown:'w_crown',cape:'w_cape',wand:'w_wand'};for(const w of'bunny kitten puppy fox frog owl hedgehog pumpkin corn carrot star gift fence cloud heart rocket plane balloon mushroom swing'.split(' '))PW[w]=w;
 for(const w of'sun moon hat cat dog pig bus bed cup net map jam kite lion van queen apple igloo octopus umbrella nest tent zebra yoyo ring king fish ship shell sheep sock duck chair cheese chick whale wheel thumb tooth clock brush train rain boat tree bee snail leaf cake bike bone goat rose snake book spoon bug hen log nut drum flag spider crab'.split(' '))PW[w]='p_'+w;
 const pw=w=>img(PW[w]), words=t=>t.split(' ');
-/* recorded words, questions and sentences: voice-abc.json. '@b' is the name of the letter b */
+/* recorded words, questions and sentences: voice-abc.json. '@b' is the name of the letter b, '~b' is its sound, '#5' is a number */
 let ABCV=null,talkEnd=0;const heardP=()=>ABCV=ABCV||fetch('voice-abc.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{ABCV=null;return{}}), bufs={};
 async function seq(list,backup){
   hushAll();const n=asked;talkEnd=performance.now()+600;
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const d=await heardP();if(!LET)await loadLetters();
-    const b=(await Promise.all(list.map(async k=>{if(k[0]==='@')return LET?.[k[1].toLowerCase()];const id=d[k]?k:'='+norm(k);if(!d[id])return null;return bufs[id]=bufs[id]||await ac.decodeAudioData(Uint8Array.from(atob(d[id]),c=>c.charCodeAt(0)).buffer)}))).filter(Boolean);
+    const b=(await Promise.all(list.map(async k=>{if(k[0]==='@')return LET?.[k[1].toLowerCase()];if(k[0]==='~')k='s_'+k[1].toLowerCase();if(k[0]==='#')k='n'+k.slice(1);const id=d[k]?k:'='+norm(k);if(!d[id])return null;return bufs[id]=bufs[id]||await ac.decodeAudioData(Uint8Array.from(atob(d[id]),c=>c.charCodeAt(0)).buffer)}))).filter(Boolean);
     if(n!==asked)return;if(!b.length){if(backup)speak(backup);return}
     let t=ac.currentTime+.05;const src=b.map(x=>{const s=ac.createBufferSource();s.buffer=x;s.connect(ac.destination);s.start(t);t+=x.duration+.16;return s});playing={stop(){src.forEach(s=>{try{s.stop()}catch(e){}})}};const ms=(t-ac.currentTime)*1000;talkEnd=performance.now()+ms;duck(ms)}catch(e){}}
 const AZ=[...'abcdefghijklmnopqrstuvwxyz'], LOOK={a:'oed',b:'dpqh',c:'oea',d:'bpqa',e:'aco',f:'tlj',g:'qpy',h:'nbk',i:'ljt',j:'ily',k:'xhy',l:'ith',m:'nwu',n:'muh',o:'ace',p:'qbd',q:'pgd',r:'nvc',s:'zce',t:'flk',u:'nvw',v:'wuy',w:'vmu',x:'kzy',y:'vgx',z:'sxv'};
 /* letters she has met least, or got wrong lately, come first */
-const letters=n=>{const w=l=>(S.lt[l]||0)-3*(S.lw[l]||0)+Math.random()*1.5;return[...AZ].sort((a,b)=>w(a)-w(b)).slice(0,n)};
+const LOOKU={a:'vhr',b:'pdr',c:'goq',d:'obp',e:'fbl',f:'ept',g:'cqo',h:'nma',i:'ltj',j:'uil',k:'xrh',l:'ite',m:'nwh',n:'mhz',o:'qcg',p:'brf',q:'ogc',r:'pbk',s:'zgc',t:'ilf',u:'vjo',v:'uwy',w:'mvn',x:'kyz',y:'vxt',z:'nsx'};
+const letters=(n,up)=>{const w=q=>{const l=up?q.toUpperCase():q;return(S.lt[l]||0)-3*(S.lw[l]||0)+Math.random()*1.5};return[...AZ].sort((a,b)=>w(a)-w(b)).slice(0,n)};
 const knew=(l,ok)=>{if(ok){S.lt[l]=(S.lt[l]||0)+1;if(S.lw[l])S.lw[l]--}else S.lw[l]=Math.min(5,(S.lw[l]||0)+1)};
 const size6=()=>{const n=Lit(room);return n<3?0:n<7?1:2};
-const others=(a,n,no='')=>{const z=size6(),near_=z?mix([...LOOK[a]]).slice(0,z):[],o=new Set(near_.filter(l=>!no.includes(l)));for(const l of mix(AZ))if(o.size<n&&l!==a&&!no.includes(l))o.add(l);return[...o]};
+const others=(a,n,no='',up)=>{const z=size6(),near_=z?mix([...(up?LOOKU:LOOK)[a]]).slice(0,z):[],o=new Set(near_.filter(l=>!no.includes(l)));for(const l of mix(AZ))if(o.size<n&&l!==a&&!no.includes(l))o.add(l);return[...o]};
 const hunt=(skin,L,o={})=>({t:'hunt',skin,L,a:L[L.length-1],pic:'',s:'Listen, then find the letter.',q:(o.up?'Find the big letters':'Listen and find')+': '+L.map(()=>'<u>?</u>').join(' '),...o});
+/* how many to find on one screen: two, or just one in a face-off */
+const some=()=>mboss||quest?1:2;
+/* bubbles: pop every copy of one letter or number, a quick one */
+const popAll=(l,o={})=>hunt('bubble',[l,l,l],{all:1,q:(o.num?'Pop every <b>number</b> you hear: ':o.up?'Pop every big letter you hear: ':'Pop every letter you hear: ')+'<u>?</u>',s:'Listen, then pop all three.',...o});
 const lettr=(a,opts,o)=>({t:'let',a,o:opts,pic:'',...o});
 const START={a:'apple',b:'bed bus bug bunny balloon bee boat bike book bone',c:'cat cup cake carrot corn',d:'dog duck',e:'egg',f:'fox fish fence',g:'goat gift',h:'hat hen heart hedgehog',i:'igloo',j:'jam',k:'kite king kitten',l:'lion leaf log',m:'moon map mushroom',n:'net nest nut',o:'octopus',p:'pig pumpkin puppy',q:'queen',r:'ring rocket rain rose',s:'sun sock',t:'tent',u:'umbrella',v:'van',w:'wand',y:'yoyo',z:'zebra'};
 const SAME={c:'kq',k:'cq',q:'kc',g:'j',j:'g',s:'cz',z:'s',f:'v',v:'f',e:'i',i:'e',u:'o',o:'u',a:'e',w:'y',y:'w'};
@@ -1123,6 +1136,8 @@ const VOW={ai:['r_n:rain','tr_n:train','sn_l:snail'],ee:['tr_:tree','b_:bee','sh
 const MAGIC=[['cake','cak'],['bike','bik'],['bone','bon'],['kite','kit'],['cape','cap'],['plane','plan'],['rose','ros'],['snake','snak'],['whale','whal']];
 const MUD={sh:['ch'],ch:['sh'],th:['wh'],gr:['cr'],cr:['gr','br'],br:['cr'],dr:['tr'],tr:['dr','br'],ng:['ck']};
 const gapQ=(B,p,keys,h)=>{const a=one(keys),[t,w]=one(B[a]).split(':');return lettr(a,mix([a,...mix(Object.keys(B).filter(k=>k!==a&&!(MUD[a]||[]).includes(k))).slice(0,2+(size6()>1))]),{q:t.replace('_','<u>?</u>'),s:`Which letters are missing in ${w}?`,v:[p,w],w,pic:pw(w),av:[w],h:h||`Say ${w} slowly and listen for the sound.`})};
+/* hear a sound, find its letter. x and q are left out because they are really two sounds */
+const soundQ=skin=>{const a=one(letters(9).filter(l=>!'xq'.includes(l)));return hunt(skin,[a],{snd:1,q:'Which letter makes this sound? <u>?</u>',s:'Which letter makes this sound?'})};
 /* sentences, written the right way */
 const CAPS=['My dragon is called Crumpet.','I gave Maple a carrot.','Puddle and Pebble are friends.','We swim on Monday.','My party is in June.','I live in Canada.','Mom and I made soup.','Is Bramble asleep?'];
 const TELL=['The duck swims in the pond.','My tooth is loose.','The bus is yellow.','I put on my boots.','We read a book at bedtime.'],ASK=['Where is my hat?','Can we play outside?','How old are you?','Who ate my cookie?','When is lunch?'],SHOUT=['Watch out!','Hooray, we won!','Happy birthday!','What a big cake!','Stop that dragon!'];
@@ -1133,15 +1148,15 @@ const markQ=t=>{const a=t.slice(-1);return{t:'marks',a,x:t,o:a==='.'?['.','?',',
 const why=w=>w==='I'?'The word I is always a capital.':/^(Mon|Fri|Sun)day$/.test(w)?'Days of the week start with a capital.':/^(June|May)$/.test(w)?'Months start with a capital.':w==='Canada'?'Places start with a capital.':'Names start with a capital.';
 const capQ=(t,fix)=>({t:'caps',a:'',x:t,fix,q:fix?'Fix the sentence!':'Tap the words that need a <u>capital</u>.',s:t,v:['p_caps',t],av:[t],pic:'',h:'Look at the first word. Then look for names, days, months, places and the word I.'});
 const ABC=[[ // ---- first letters
- [()=>hunt('pad',letters(3)),()=>hunt('star',letters(3)),()=>hunt('bubble',letters(3))],
+ [()=>hunt('pad',letters(some())),()=>hunt('star',letters(some(),1),{up:1}),()=>{const up=rand(2);return popAll(one(letters(5,up)),{up})}],
  [()=>{const l=one(letters(8));return hunt('pad',[l],{show:l.toUpperCase(),v:['p_small'],q:`<b>${l.toUpperCase()}</b> goes with <u>?</u>`})},
   ()=>{const l=one(letters(8));return hunt('star',[l],{up:1,show:l,v:['p_big'],q:`<b>${l}</b> goes with <u>?</u>`})},
-  ()=>hunt('bubble',letters(2),{up:1}),
-  ()=>({t:'pairs',L:letters(8).slice(0,innerWidth>=700?5:4),a:'',q:'Match the big and small letters',v:['p_small'],s:'Match the big and small letters.',pic:'',h:'Tap a big letter, then tap the small letter with the same name.'})],
- [()=>{const a=one(Object.keys(START)),w=one(words(START[a]));return lettr(a,mix([a,...others(a,2+size6(),SAME[a]||'')]),{q:`<u>?</u> ${w==='yoyo'?'o-yo':w.slice(1)}`.replace('</u> ','</u>'),s:`What letter does ${w} start with?`,v:['p_start',w],w,pic:pw(w),av:['@'+a,w],h:`Say ${w==='yoyo'?'yo-yo':w}. Listen to the very first sound.`,az:1})},
-  ()=>{const a=one(Object.keys(START)),w=one(words(START[a])),bad=mix(Object.keys(START).filter(k=>k!==a&&!(SAME[a]||'').includes(k))).slice(0,2+(size6()>0));return lettr(w,mix([w,...bad.map(k=>one(words(START[k])))]),{q:`Which one starts with <b>${a}</b>?`,s:`Which picture starts with ${a}?`,v:['p_pic','@'+a],pics:1,av:['@'+a,w],h:'Tap a picture to hear its name.'})}],
- [()=>{const a=one(Object.keys(ENDS)),w=one(words(ENDS[a]));return lettr(a,mix([a,...others(a,2+size6(),(SAME[a]||'')+({t:'d',d:'t',p:'b',b:'p',g:'k',k:'gc',m:'n',n:'m',s:'z'}[a]||''))]),{q:w.slice(0,-1)+'<u>?</u>',s:`What letter is at the end of ${w}?`,v:['p_end',w],w,pic:pw(w),av:['@'+a,w],h:`Say ${w} slowly. Listen to the last sound.`,az:1})},
-  ()=>{const a=one(Object.keys(MIDS)),w=one(words(MIDS[a]));return lettr(a,size6()?['a','e','i','o','u']:mix([a,...mix([...'aeiou'].filter(v=>v!==a&&!(SAME[a]||'').includes(v))).slice(0,2)]).sort(),{q:w[0]+'<u>?</u>'+w[2],s:`What letter goes in the middle of ${w}?`,v:['p_mid',w],w,pic:pw(w),av:['@'+a,w],h:`Stretch it out: ${w[0]}... ${a}${a}${a}... ${w[2]}.`,az:1})},
+  ()=>popAll(one(letters(5,1)),{up:1}),
+  ()=>({t:'pairs',L:letters(8).slice(0,4),a:'',q:'Match the big and small letters',v:['p_small'],s:'Match the big and small letters.',pic:'',h:'Tap a big letter, then tap the small letter with the same name.'})],
+ [()=>soundQ('pad'),()=>soundQ('star'),()=>{const a=one(Object.keys(START)),w=one(words(START[a]));return lettr(a,mix([a,...others(a,2+size6(),SAME[a]||'')]),{q:`<u>?</u> ${w==='yoyo'?'o-yo':w.slice(1)}`.replace('</u> ','</u>'),s:`What letter does ${w} start with?`,v:['p_start',w],w,pic:pw(w),av:['@'+a,'~'+a,w],h:`Say ${w==='yoyo'?'yo-yo':w}. Listen to the very first sound.`,az:1})},
+  ()=>{const a=one(Object.keys(START)),w=one(words(START[a])),bad=mix(Object.keys(START).filter(k=>k!==a&&!(SAME[a]||'').includes(k))).slice(0,2+(size6()>0));return lettr(w,mix([w,...bad.map(k=>one(words(START[k])))]),{q:`Which one starts with <b>${a}</b>?`,s:`Which picture starts with ${a}?`,v:['p_pic','@'+a,'~'+a],pics:1,av:['~'+a,w],h:'Tap a picture to hear its name.'})}],
+ [()=>{const a=one(Object.keys(ENDS)),w=one(words(ENDS[a]));return lettr(a,mix([a,...others(a,2+size6(),(SAME[a]||'')+({t:'d',d:'t',p:'b',b:'p',g:'k',k:'gc',m:'n',n:'m',s:'z'}[a]||''))]),{q:w.slice(0,-1)+'<u>?</u>',s:`What letter is at the end of ${w}?`,v:['p_end',w],w,pic:pw(w),av:['@'+a,'~'+a,w],h:`Say ${w} slowly. Listen to the last sound.`,az:1})},
+  ()=>{const a=one(Object.keys(MIDS)),w=one(words(MIDS[a]));return lettr(a,size6()?['a','e','i','o','u']:mix([a,...mix([...'aeiou'].filter(v=>v!==a&&!(SAME[a]||'').includes(v))).slice(0,2)]).sort(),{q:w[0]+'<u>?</u>'+w[2],s:`What letter goes in the middle of ${w}?`,v:['p_mid',w],w,pic:pw(w),av:['@'+a,'~'+a,w],h:`Stretch it out: ${w[0]}... ${a}${a}${a}... ${w[2]}.`,az:1})},
   ()=>{const p=mix(one(RHY)),bad=mix(Object.keys(PW).filter(w=>w!=='yoyo'&&w.length<7&&!RHY.some(r=>r.includes(w)))).slice(0,2);return lettr(p[1],mix([p[1],...bad]),{q:`Which one rhymes with <b>${p[0]}</b>?`,s:`Which one rhymes with ${p[0]}?`,v:['p_rhyme',p[0]],w:p[0],pic:pw(p[0]),pics:1,av:[p[0],p[1]],h:`Rhyming words sound the same at the end. Tap each picture to hear it.`})}],
  [()=>gapQ(TEAM,'p_two',['sh','ch','th','wh']),()=>gapQ(TEAM,'p_two',['ck','ng','sh']),
   ()=>{const a=one(['sh','ch']),w=one(TEAM[a].filter(x=>x[0]==='_')).split(':')[1],bad=mix(['sun','cat','moon','pig','tree','van','leaf','bed','hat']).slice(0,2);return lettr(w,mix([w,...bad]),{q:`Which one starts with <b>${a}</b>, like ${a==='sh'?'she':'cheer'}?`,s:`Which picture starts with ${a}?`,v:['p_pic','@'+a[0],'@h'],pics:1,av:[w],h:'Tap a picture to hear its name.'})}]
@@ -1152,6 +1167,31 @@ const ABC=[[ // ---- first letters
  [()=>markQ(one(TELL)),()=>markQ(one(ASK)),()=>markQ(one(SHOUT)),()=>{const x=one(COMMA);return{t:'comma',a:',',x,q:'Where does the comma go?',s:x,v:['p_comma',x],av:[],pic:'',h:'Commas go between the things in a list.'}}],
  [()=>capQ(one(FIX),1),()=>capQ(one([...FIX,...CAPS]),1),()=>{const[w,a,...b]=one(SHORT);return lettr(a,mix([a,...b]),{q:`${w} = <u>?</u>`,s:`How do we write ${w} the short way?`,v:['p_short'],pic:'',av:['p_yes'],h:'The apostrophe sits where the missing letters used to be.'})}]
 ]];
+/* ---------- first numbers: find them, count, what is missing, more or fewer, and up to twenty ---------- */
+const NR=[['Find','Lily pad numbers','Listen for the number, then hop Crumpet onto it.'],['Count','How many?','Count the pictures, then find the number.'],['Missing','The missing number','The numbers are in a row. Find the one that is missing.'],['More','More or fewer','Look at both sides. Which one has more?'],['Big','Up to twenty','Now for the big numbers, all the way up to twenty!']].map(([n,t,d],i)=>({n,k:NAMES[i],t,d:[d,d]}));
+const LOOKN={6:[9,8],9:[6,4],2:[5,3],5:[2,3],1:[7,4],7:[1,2],3:[8,5],8:[3,6],4:[9,7],0:[6,8],12:[20,2,11],13:[3,15,12],15:[5,13],14:[4,15],16:[6,19],17:[7,11],18:[8,16],19:[9,16],20:[12,10],11:[1,17],10:[1,12]};
+/* numbers from a range, the ones she knows least first */
+const nums=(n,[lo,hi])=>{const w=x=>(S.lt['n'+x]||0)-3*(S.lw['n'+x]||0)+Math.random()*1.5;return Array.from({length:hi-lo+1},(_,i)=>lo+i).sort((a,b)=>w(a)-w(b)).slice(0,n)};
+const nearN=(a,n,[lo,hi])=>{a=+a;const all=Array.from({length:hi-lo+1},(_,i)=>lo+i).filter(x=>x!==a),l=size6()?(LOOKN[a]||[]).filter(x=>all.includes(x)).slice(0,size6()):[];return[...new Set([...l,...mix(all)])].slice(0,n).map(String)};
+const huntN=(skin,L,R)=>hunt(skin,L.map(String),{num:R,q:'Find the '+(L.length>1?'numbers':'number')+': '+L.map(()=>'<u>?</u>').join(' '),s:'Listen, then find the number.'});
+const near3=(a,lo,hi)=>{const o=new Set([a]);for(const x of mix([a-1,a+1,a+2,a-2]))if(o.size<3+(size6()>1)&&x>=lo&&x<=hi)o.add(x);return[...o].sort((x,y)=>x-y)};
+const THINGS=['star','heart','pumpkin','berry','carrot','balloon','bunny','duckling','frog','kitten','egg0','teacup'];
+/* n pictures in tidy rows of five. Each can be tapped to count it */
+const herd=(n,k,tap)=>{const c=!tap?3:n<=3?n:5,rows=Math.ceil(n/c),W=c*60,H=(tap?rows:4)*62;return svg(W,H,Array.from({length:n},(_,i)=>{const r=Math.floor(i/c),m=Math.min(c,n-r*c),x=(i%c)*60+(c-m)*30,y=r*62+(tap?0:(4-rows)*31);return`<g class="cnt">${im(k,x+4,y+4,52,52)}<g><text x="${x+30}" y="${y+42}" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="30" fill="#fffbea" stroke="#2c1440" stroke-width="6" paint-order="stroke">${i+1}</text></g></g>`}).join(''))};
+function tapCount(A){let n=0;A.querySelectorAll('.cnt').forEach(g=>g.onclick=()=>{if(lock||g.classList.contains('on'))return;g.classList.add('on');g.querySelector('text').textContent=++n;tone(440+n*40,.08,520+n*40);seq(['#'+n])})}
+function countUp(){const id=run,G=[...$('arena').querySelectorAll('.cnt')];G.forEach(g=>g.classList.remove('on'));G.forEach((g,i)=>setTimeout(()=>{if(id!==run||lock)return;g.querySelector('text').textContent=i+1;g.classList.add('on');seq(['#'+(i+1)])},300+i*850))}
+const howMany=n=>{const k=one(THINGS);return{...pick('How many can you count?','How many can you count?',n,near3(n,1,20),n>10?frames(10,n-10):herd(n,k,1),n>10?`One full ten, and ${n-10} more.`:'Tap each picture to count it.'),v:['p_count'],av:['#'+n],count:n<=10}};
+const inRow=(lo,hi,end)=>{const st=ri(lo,hi-3),j=end?3:ri(1,2),f=[0,1,2,3].map(i=>st+i),a=f[j];return{...pick(end?'What number comes next?':'Which number is missing?',end?'What number comes next?':'Which number is missing?',a,near3(a,0,20),svg(4*56-4,52,f.map((k,i)=>`<g transform="translate(${i*56} 0)">${i===j?'<rect x="2" y="2" width="48" height="48" rx="12" fill="none" stroke="#fbeed3" stroke-width="3" stroke-dasharray="6 5"/><text x="26" y="36" text-anchor="middle" font-family="Andika,sans-serif" font-weight="600" font-size="27" fill="#fbeed3">?</text>':`<rect x="1" y="1" width="50" height="50" rx="12" fill="#fbeed3"/><text x="26" y="36" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="27" fill="#2a1a2e">${k}</text>`}</g>`).join('')),'Say the numbers out loud, in order.'),v:[end?'p_next':'p_miss'],av:f.map(x=>'#'+x)}};
+const sides=few=>{const m=[5,8,10][size6()],gap=[2,2,1][size6()],a=ri(1,m-gap),b=ri(a+gap,m),k=one(THINGS),o=mix([a,b]),w=few?a:b;return{t:'grp',a:w,o,k,pic:''+a+b,q:few?'Which side has <u>fewer</u>?':'Which side has <u>more</u>?',s:few?'Which side has fewer?':'Which side has more?',v:[few?'p_fewer':'p_more'],av:['#'+w],h:'Count both sides. Match them up one by one.'}};
+const thisMany=()=>{const m=[4,7,10][size6()],a=ri(1,m),k=one(THINGS),o=mix([a,...mix([a-1,a+1,a+2,a-2].filter(x=>x>0&&x<=10)).slice(0,1+(size6()>0))]);return{t:'grp',a,o,k,pic:'m'+a,q:`Find <b>${a}</b>`,s:`Find the picture with ${a}.`,v:['p_many','#'+a],av:['#'+a],h:'Count each picture.'}};
+const RNG=()=>[[1,5],[0,9],[0,10]][size6()], RB=()=>[[10,15],[10,20],[10,20]][size6()];
+const NUM=[
+ [()=>huntN('pad',nums(some(),RNG()),RNG()),()=>huntN('star',nums(some(),RNG()),RNG()),()=>popAll(String(one(nums(4,RNG()))),{num:RNG()})],
+ [()=>howMany(ri(1,[5,8,10][size6()])),()=>howMany(ri(2,[5,8,10][size6()])),thisMany],
+ [()=>inRow(0,[6,10,10][size6()]),()=>inRow(1,[6,10,10][size6()],1),()=>inRow(1,[7,10,12][size6()])],
+ [()=>sides(0),()=>sides(1),()=>sides(0),()=>{const n=ri(1,[5,9,10][size6()]);return{...pick(`One more than <b>${n}</b> is <u>?</u>`,`What is one more than ${n}?`,n+1,near3(n+1,1,12),herd(n,one(THINGS),1),`Count to ${n}, then say the next number.`),v:['p_onemore','#'+n],av:['#'+n,'#'+(n+1)],count:n<=10}}],
+ [()=>huntN('pad',nums(some(),RB()),RB()),()=>huntN('star',nums(some(),RB()),RB()),()=>popAll(String(one(nums(4,RB()))),{num:RB()}),()=>howMany(ri(11,20)),()=>inRow(9,20,rand(2))]
+];
 const LR=[[['Letters','Lily pad letters','Listen for the letter, then hop Crumpet onto it.'],['Pairs','Big and small','Every letter comes in big and small. Find the pairs!'],['Starts','First sounds','Say the picture\'s name. What letter does it start with?'],['Sounds','Ends, middles and rhymes','Listen for ends, middles and rhymes.'],['Teams','Letter teams','Some letters work as a team, like s and h in ship. Find the missing team!']],
  [['Blends','Letter slides','Letters can slide together, like s and t in star. Find the pair!'],['Vowels','Vowel teams','Vowels team up too, like o and a in boat. Find the team!'],['Capitals','Capital letters','Names, days, months and the start of a sentence all need a big letter.'],['Marks','Tell, ask or shout','Does it tell, ask or shout? Pick the mark that goes at the end.'],['Fix it','Sentence repair shop','Dr. Inkorekt splattered these sentences. Fix them all!']]].map(a=>a.map(([n,t,d],i)=>({n,k:NAMES[i],t,d:[d,d]})));
 function lstory(){card('Runaway letters!',muddle(),'Dr. Inkorekt has knocked over the alphabet, and the letters have tumbled all over the castle!','Oh no!',()=>card(pname()+' and Crumpet can help!',star(),'Help Crumpet catch the letters and put them back. Every tower has a new trick to learn!','Let\'s go!',()=>{S.ai=1;save();menter(here())}))}
@@ -1160,22 +1200,24 @@ const yes=()=>one(['p_yes','p_found','p_great']);
 const askQ=()=>seq(Q.v,Q.s);
 const wins=()=>{seq([...(rand(2)?[yes()]:[]),...(Q.av||[])]);mwin()};
 const sent=x=>{const m=x.slice(-1);return{w:x.slice(0,-1).split(' '),m}};
-const SKIN={pad:['pond','pad',()=>leaf()],star:['sky','st',()=>tile('star',-6,-7,80,80)],bubble:['kitchen','bub',()=>tile('bubble',0,0,68,68,'<circle cx="34" cy="34" r="25" fill="#fff8ea" opacity=".94"/>')]};
+const SKIN={pad:['pond','pad',()=>leaf()],star:['sky','st',()=>tile('star',-15,-16,98,96)],bubble:['kitchen','bub',()=>tile('bubble',-5,-5,78,78,film)]};
 Object.assign(SHOW,{
+ /* two or three groups of things, tap the right one */
+ grp(A){A.innerHTML='<div class="grp"></div>';const B=A.firstChild;for(const n of Q.o){const b=document.createElement('button');b.innerHTML=herd(n,Q.k);b.dataset.n=n;b.setAttribute('aria-label',n+' things');B.append(b);b.onclick=()=>{if(lock||b.classList.contains('no'))return;if(n===Q.a){b.classList.add('yes');wins()}else{b.classList.add('no');no('Count them again.');seq(['#'+n,'p_try'])}}}Q.point=()=>[...B.children].find(b=>+b.dataset.n===Q.a)},
  /* listen, then hop to the letter */
  hunt(A){
-  const[bg,cls,T]=SKIN[Q.skin],id=run,W=A.clientWidth,H=A.clientHeight,up=l=>Q.up?l.toUpperCase():l;A.innerHTML=sc(bg)();size1();
-  const n=Math.max(Q.L.length+2,4+size6()),set=new Set(Q.L);for(const l of others(Q.L[0],n))if(set.size<n)set.add(l);
-  const ls=mix([...set]),cols=W>H*1.3?Math.min(n,4):n===4?2:3,rows=Math.ceil(n/cols),h=H*.76/rows;let at=0,slip=0;
-  const all=ls.map((l,i)=>{const r=Math.floor(i/cols),c=Math.min(cols,n-r*cols),b=make(A,up(l),T(),cls),o={b,l,x:W*(i%cols+.5+(cols-c)/2)/cols+(r%2?8:-8),y:H*.05+h*(r+.5),p:i*1.7,gone:false};press(b,()=>tap(o));return o}),d=me(A);go(d,W/2,H*.9);
-  const ask=()=>seq(at||!Q.v?[Q.up?'p_fbig':'p_letter','@'+Q.L[at]]:Q.show?[...Q.v]:Q.v,`Find the letter ${Q.L[at]}`);Q.again=ask;Q.point=()=>all.find(o=>o.l===Q.L[at])?.b;Q.h=Q.show?'Look for the letter with the same name.':'Tap Hear it to listen again.';
-  const tap=o=>{if(lock||o.gone)return;if(o.l===Q.L[at]){o.gone=true;knew(o.l,!slip);slip=0;o.b.classList.add('gone');o.b.lastElementChild.textContent='';go(d,o.x,o.y-10);confettiAt(o.b,10);tone(560,.12,880);const u=$('clue').querySelectorAll('u')[at];if(u)u.textContent=up(o.l);at++;all.forEach(q=>q.b.classList.remove('glow'));
-     if(at===Q.L.length){Q.av=['@'+o.l];wins()}else setTimeout(()=>{if(id===run)ask()},420)}
-    else{slip++;knew(Q.L[at],false);shake(o.b);misses=oopsie();tone(220,.18,150);say(`That is ${up(o.l)}. ${misses>1?'Tap Help me for a clue.':'Listen again.'}`);seq(['@'+o.l,...(Q.show?['p_try']:[Q.up?'p_fbig':'p_letter','@'+Q.L[at]])])}};
+  const[bg,cls,T]=SKIN[Q.skin],id=run,W=A.clientWidth,H=A.clientHeight,up=l=>Q.up?l.toUpperCase():l,nm=l=>Q.num?['#'+l]:['@'+l],kw=l=>Q.num?'n'+l:up(l);A.innerHTML=sc(bg)();size1();
+  const n=Q.all?3+size6():Math.max(Q.L.length+2,4+size6()),set=new Set(Q.L);for(const l of Q.num?nearN(Q.L[0],n,Q.num):others(Q.L[0],n,Q.snd?SAME[Q.L[0]]||'':'',Q.up))if(set.size<n)set.add(l);
+  const ls=mix(Q.all?[...Q.L.slice(1),...set]:[...set]),m=ls.length,cols=W>H*1.3?Math.min(m,4):m===4?2:3,rows=Math.ceil(m/cols),h=H*.76/rows;let at=0,slip=0,said='';
+  const all=ls.map((l,i)=>{const r=Math.floor(i/cols),c=Math.min(cols,m-r*cols),b=make(A,up(l),T(),cls+(l.length>1?' two':'')),o={b,l,x:W*(i%cols+.5+(cols-c)/2)/cols+(r%2?8:-8),y:H*.05+h*(r+.5),p:i*1.7,gone:false};press(b,()=>tap(o));return o}),d=me(A);go(d,W/2,H*.9);
+  const ask=()=>seq([...(said?['~'+said]:[]),...(Q.snd?['p_says','~'+Q.L[at]]:Q.num?['p_num','#'+Q.L[at]]:at||!Q.v?[Q.up?'p_fbig':'p_letter','@'+Q.L[at]]:Q.v)],Q.num?`Find the number ${Q.L[at]}`:Q.snd?`Which letter does ${START[Q.L[at]]?.split(' ')[0]||''} start with?`:`Find the letter ${Q.L[at]}`);Q.again=ask;Q.point=()=>all.find(o=>o.l===Q.L[at]&&!o.gone)?.b;Q.h=Q.show?'Look for the letter with the same name.':Q.snd?`${START[Q.L[0]]?`It is the first sound in ${START[Q.L[0]].split(' ')[0]}.`:'Listen to the sound again.'}`:'Tap Hear it to listen again.';
+  const tap=o=>{if(lock||o.gone)return;if(o.l===Q.L[at]){o.gone=true;if(!Q.all||!at)knew(kw(o.l),!slip);said=Q.num||Q.show?'':o.l;slip=0;o.b.classList.add('gone');o.b.lastElementChild.textContent='';go(d,o.x,o.y-10);confettiAt(o.b,10);tone(560,.12,880);const u=$('clue').querySelectorAll('u')[Q.all?0:at];if(u)u.textContent=up(o.l);at++;all.forEach(q=>q.b.classList.remove('glow'));
+     if(at===Q.L.length){Q.av=Q.num?nm(o.l):Q.snd&&START[o.l]?['@'+o.l,'~'+o.l,START[o.l].split(' ')[0]]:['@'+o.l,'~'+o.l];wins()}else if(Q.all)seq([Q.num?'#'+o.l:'~'+o.l]);else setTimeout(()=>{if(id===run){ask();said=''}},420)}
+    else{slip++;knew(kw(Q.L[at]),false);shake(o.b);misses=oopsie();tone(220,.18,150);say(`That is ${up(o.l)}. ${misses>1?'Tap Help me for a clue.':'Listen again.'}`);seq(Q.num?['#'+o.l,'p_num','#'+Q.L[at]]:Q.snd?['@'+o.l,'~'+o.l,'p_says','~'+Q.L[at]]:['@'+o.l,...(Q.show?['p_try']:[Q.up?'p_fbig':'p_letter','@'+Q.L[at]])])}};
   const k=Q.skin==='pad'?3:9;loop(id,(dt,t)=>{for(const o of all)if(!calm)go(o.b,o.x+(Q.skin==='bubble'?Math.sin(t*.9+o.p)*7:0),o.y+Math.sin(t*1.5+o.p)*k)});if(calm)all.forEach(o=>go(o.b,o.x,o.y))},
  /* tap a big letter and its small partner */
  pairs(A){
-  A.innerHTML='<div class="cards"></div>';const B=A.firstChild;let sel=null,left=Q.L.length;Q.point=()=>[...B.children].find(b=>!b.classList.contains('gone')&&(!sel||b.dataset.l===sel.dataset.l&&b!==sel));
+  A.innerHTML='<div class="cards"></div>';const B=A.firstChild;if(Q.L.length===4)B.style.gridTemplateColumns='repeat(4,1fr)';let sel=null,left=Q.L.length;Q.point=()=>[...B.children].find(b=>!b.classList.contains('gone')&&(!sel||b.dataset.l===sel.dataset.l&&b!==sel));
   for(const[l,c]of mix(Q.L.flatMap(l=>[[l,l.toUpperCase()],[l,l]]))){const b=document.createElement('button');b.textContent=c;b.dataset.l=l;B.append(b);
    b.onclick=()=>{if(lock||b.classList.contains('gone'))return;[...B.children].forEach(x=>x.classList.remove('glow'));if(sel===b){sel=null;b.classList.remove('sel');return}
     if(!sel){sel=b;b.classList.add('sel');tone(480,.08,560);seq(['@'+l]);return}
@@ -1570,7 +1612,7 @@ const ROOMS_IN=[
  {k:'library',n:'Library',s:[[19,88,33,1.25],[76,93,30,1.08],[50,91,17,1.41],[93,87,13,1.51],[18.500,20,18,1.17,'t'],[33,99,14,1.15]]},
  {k:'throne',n:'Ballroom',s:[[50,87,25,1.65],[81,95,36,1.22],[50,0,24,1.34,'t'],[14,94,24,1.3],[33.500,27,11,1.17,'t'],[31,99,13,1.15]]}];
 /* each castle has its own rooms inside, in its own colours */
-const HUE={a1:0,a2:28,w1:-24,w2:0,'1':-48,'2':48}, PRICE=[40,80,140];
+const HUE={'0':80,a1:0,a2:28,w1:-24,w2:0,'1':-48,'2':48}, PRICE=[40,80,140];
 const homes=()=>{const f=farm();if(!f.rm||typeof f.rm!=='object')f.rm={};if(ROOMS_IN.some(r=>f.rm[r.k])){const o={};for(const r of ROOMS_IN)if(f.rm[r.k]){o[r.k]=f.rm[r.k];delete f.rm[r.k]}f.rm[PLAYERS[player].st]={...o,...(f.rm[PLAYERS[player].st]||{})}}return f.rm};
 const rmOf=k=>{const h=homes(),c=h[cid()]=h[cid()]||{},r=c[k]=c[k]&&typeof c[k]==='object'?c[k]:{};if(!Array.isArray(r.f))r.f=[];while(r.f.length<6)r.f.push(-1);for(const q of['o','w'])if(!Array.isArray(r[q]))r[q]=[];for(const q of['p','z'])if(!r[q]||typeof r[q]!=='object')r[q]={};return r};
 const roomFull=r=>rmOf(r.k).f.every(x=>x>=0), roomOpen=r=>{const i=ROOMS_IN.indexOf(r);return S.open||i===0||roomFull(ROOMS_IN[i-1])};
@@ -1696,7 +1738,7 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=16,WHEN='December 26, 2026',APP=true,NEWS=['In the meadow, drop one friend on another to see what they do together. They can hug, dance, race, fly, make towers and more.','Crowns, bows and headbands now sit properly on her head.','A new name, Spelling castle, and a new princess icon.','The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
+const VER=17,WHEN='December 26, 2026',APP=true,NEWS=['First letters rounds are shorter: three quick games, and every right answer lights two windows.','First numbers: find numbers, count and compare, all the way to 20. It is in the Numbers castle.','Letters now make their sounds, and capital letters are in the first letter tower.','In the meadow, drop one friend on another to see what they do together. They can hug, dance, race, fly, make towers and more.','Crowns, bows and headbands now sit properly on her head.','A new name, Spelling castle, and a new princess icon.','The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
@@ -1715,7 +1757,7 @@ function gmenu(note){local();gshow('gmain');$('gnote').textContent=typeof note==
   $('gopen').textContent=S.open?`Lock towers again for ${who1(player)}`:`Open every tower for ${who1(player)}`}
 $('gopen').onclick=()=>{S.open=!S.open;S.ot=Date.now();save();gmenu(S.open?'Every tower, mini game and castle door is open.':'Towers open one at a time.')};
 /* the test player has its own save on this device and never touches the girls' castles */
-const test=lights_=>{const stars={},m={};if(lights_){[...BIG,...SMALL].forEach(r=>r.w.forEach(x=>stars[x.w]=1));for(const g of[1,2])for(let i=0;i<5;i++){m[g+'-'+i]=10;m['a'+g+'-'+i]=10}}try{localStorage.setItem(PLAYERS.test.key,JSON.stringify({...fresh(),stars,m,...(lights_?{intro:1,mi:1,ai:1}:{})}))}catch(e){}setPlayer('test');gok=0;home()};
+const test=lights_=>{const stars={},m={};if(lights_){[...BIG,...SMALL].forEach(r=>r.w.forEach(x=>stars[x.w]=1));for(let i=0;i<5;i++)m['0-'+i]=10;for(const g of[1,2])for(let i=0;i<5;i++){m[g+'-'+i]=10;m['a'+g+'-'+i]=10}}try{localStorage.setItem(PLAYERS.test.key,JSON.stringify({...fresh(),stars,m,...(lights_?{intro:1,mi:1,ai:1}:{})}))}catch(e){}setPlayer('test');gok=0;home()};
 $('gnew').onclick=()=>test(false);$('gface').onclick=()=>test(true);$('gok').onclick=gtry;$('gn').onkeydown=e=>{if(e.key==='Enter')gtry()};$('gback').onclick=$('gdone').onclick=()=>{gok=0;home()};$('gup').onclick=()=>{$('gmsg').textContent='';grown()};
 /* newer copy online? */
 async function newer(){if(!APP)return 0;const t=await(await fetch('index.html?now='+Date.now(),{cache:'no-store'})).text();return +(t.match(/const VER=(\d+)/)||[])[1]||0}
