@@ -720,9 +720,9 @@ function castle(){
   V.innerHTML=h;ROOMS.forEach((r,i)=>{const g=$('room'+i);g.onclick=()=>enter(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter(i)}}});
 }
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('home').hidden)castle()},120)});
-const pane=id=>{for(const k of['kid','grown','play4','box','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
+const pane=id=>{if(id)dropAll();for(const k of['kid','grown','play4','box','end','edit','card','who','ward','market','decor'])$(k).hidden=k!==id;$('pop').hidden=!id};
 const pen='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-5L16 4.500l3.500 3.500L9 18.500z"/><path d="M13.500 7l3.500 3.500"/></svg>';
-function home(){
+function home(){dropAll();
   quest=null;hearts();  dressed=false;for(const k of['game','farm','fun','dress','rooms'])$(k).hidden=true;$('home').hidden=false;pane('');const mt=math(),n=litAll();ROOMS=S.wl===2?BIG:SMALL;$('home').className=abc()?'math abc':mt?'math':'';const gb=$('grade').children;gb[0].hidden=!num();$('grade').classList.toggle('three',num());gb[1].textContent=abc()?'First letters':mt?'Grade 1':'Starter words';gb[2].textContent=abc()?'Word detective':mt?'Grade 2':'Big words';
   $('tn').textContent=pname()+"'s";$('tk').textContent=abc()?'letter castle':mt?'number castle':'spelling castle';$('swap').innerHTML=pic('heart')+'<span>Switch</span>';$('swap').setAttribute('aria-label','Switch player');
   $('mine').innerHTML=mt?'Grown-ups':pen+'My words';$('grade').hidden=false;$('pet').innerHTML=`<i>${dragon()}</i><b>Crumpet</b>`;$('farmb').innerHTML=`<i>${img(farm().love>=LOVE[1]?'un_wing':'un')}</i><b>Meadow</b>`;$('prb').innerHTML=`<i>${doll()}</i><b>Princess</b>`;$('inb').innerHTML=`<i>${img('door')}</i><b>${insideOpen()?'Inside':litAll()+'/50 lit'}</b>`;$('inb').classList.toggle('lk',!insideOpen());$('inb').classList.toggle('new',roomNew());
@@ -1433,7 +1433,7 @@ const newOrder=()=>{const used=farm().ord.map(o=>o.w),free=WHO.map((_,i)=>i).fil
 const has=k=>!!(k==='match'||S.open||farm().un[k]||FACE.some((g,i)=>g===k&&Object.keys(S.mk).some(x=>x.endsWith('-'+i))));/* towers won before the meadow existed count too */
 const spr=k=>k==='un'?img(farm().love>=LOVE[1]?'un_wing':'un'):k==='crumpet'?dragon():k==='princess'?doll():img(k);
 let night=false,wanderT=0;
-function farmHome(){
+function farmHome(){dropAll();
   fid++;run++;hushAll();dressed=false;for(const s of['home','game','fun','dress'])$(s).hidden=true;pane('');$('farm').hidden=false;music('castle');const f=farm();farmSave();
   $('purse').innerHTML=`<span>${coin}${f.c}</span>${S.open?'':`<span>${tick}${f.t}</span>`}`;
   const P=$('plot'),W=P.clientWidth,H=P.clientHeight,wide=W>H,base=Math.min(W,H*(wide?1.25:.95));P.className=night?'night':'';P.innerHTML=`<img class="scene" src="${A_(wide?'bg_meadow_l':'bg_meadow_p')}" alt="" draggable="false">`;
@@ -1550,12 +1550,25 @@ function buried(o,P,x=o.x,y=o.y){const W=P.clientWidth,H=P.clientHeight,k=.72+.4
 function unhide(o,P){if(o.on||buried(o,P)<.5)return;const x0=o.x,y0=o.y,C=[];for(let y=.56;y<1;y+=.07)for(let x=.07;x<.95;x+=.072)C.push([x,y,Math.hypot(x-x0,(y-y0)*1.4)]);C.sort((a,b)=>a[2]-b[2]);
   for(const[lim,gap]of[[.2,.98],[.4,.98],[.4,.7]])for(const[x,y]of C){o.x=x;o.y=y;if(ground(o,P)||buried(o,P)>lim)continue;const a=foot(o,P);if(things.some(t=>{if(t===o||t.on)return false;const b=foot(t,P);return b[0]&&Math.hypot((o.x-t.x)/(a[0]+b[0]),(o.y-t.y)/(a[1]+b[1]))<gap}))continue;place(o,P);return}
   o.x=x0;o.y=y0}
-/* drag a treat to anyone, or tap it to send it to the unicorn */
-function basket(){const f=farm();$('basket').innerHTML=CK.map(k=>`<button data-k="${k}" ${f.crops[k]?'':'disabled'} aria-label="${CROP[k][0]}">${crop(k)}${f.crops[k]||0}</button>`).join('');
-  $('basket').querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.onclick=e=>{if(e.detail===0)feed(k,things.find(t=>t.k==='un'))};b.onpointerdown=e=>{e.preventDefault();if(!farm().crops[k])return;const g=document.createElement('div');g.className='ghost';g.innerHTML=img(k);document.body.append(g);const at=(x,y)=>{g.style.left=x+'px';g.style.top=y+'px'};at(e.clientX,e.clientY);const sx=e.clientX,sy=e.clientY;let far=false;try{b.setPointerCapture(e.pointerId)}catch(x){}
-    b.onpointermove=m=>{at(m.clientX,m.clientY);if(Math.hypot(m.clientX-sx,m.clientY-sy)>14)far=true};
-    b.onpointerup=b.onpointercancel=u=>{b.onpointermove=b.onpointerup=b.onpointercancel=null;let t=null;if(far)t=[...things].filter(t=>!t.e.classList.contains('dec')).sort((a,c)=>c.y-a.y).find(t=>{const r=t.e.getBoundingClientRect();return u.clientX>r.left-12&&u.clientX<r.right+12&&u.clientY>r.top-12&&u.clientY<r.bottom+12});else t=things.find(t=>t.k==='un');
-      if(!t){g.remove();return}const r=t.e.getBoundingClientRect();g.animate([{left:g.style.left,top:g.style.top,transform:'translate(-50%,-50%) scale(1)'},{left:r.left+r.width*.6+'px',top:r.top+r.height*.4+'px',transform:'translate(-50%,-50%) scale(.4)'}],{duration:far?140:420,easing:'ease-in'}).onfinish=()=>{g.remove();feed(k,t)}}}})}
+/* drag a treat to anyone, or tap it to send it to the unicorn. The buttons stay put when the counts change, and each finger is followed on the whole
+   window, so a treat can never be left behind on the screen */
+const treats=new Map(), dropAll=()=>{for(const d of[...treats.values()])d.end();document.querySelectorAll('.ghost').forEach(g=>g.remove())};
+addEventListener('blur',dropAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)dropAll()});
+function basket(){const f=farm(),B=$('basket');
+  if(B.children.length!==CK.length){B.innerHTML=CK.map(k=>`<button data-k="${k}" aria-label="${CROP[k][0]}">${crop(k)}<span></span></button>`).join('');
+    B.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.onclick=e=>{if(e.detail===0)feed(k,things.find(t=>t.k==='un'))};b.onpointerdown=e=>{e.preventDefault();carry(k,e)}})}
+  B.querySelectorAll('button').forEach(b=>{const n=f.crops[b.dataset.k]||0;b.disabled=!n;b.lastChild.textContent=n})}
+function carry(k,e){const id=e.pointerId;treats.get(id)?.end();if((farm().crops[k]||0)<=[...treats.values()].filter(d=>d.k===k).length)return;
+  const g=document.createElement('div');g.className='ghost';g.innerHTML=img(k);document.body.append(g);
+  const at=m=>{g.style.left=m.clientX+'px';g.style.top=m.clientY+'px'},sx=e.clientX,sy=e.clientY;at(e);let far=false;
+  const mv=m=>{if(m.pointerId!==id)return;at(m);if(Math.hypot(m.clientX-sx,m.clientY-sy)>14)far=true};
+  const off=()=>{removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',no,true);treats.delete(id)};
+  const end=()=>{off();g.remove()},no=u=>{if(u.pointerId===id)end()};
+  const up=u=>{if(u.pointerId!==id)return;off();const t=$('farm').hidden||!$('pop').hidden?null:far?[...things].filter(t=>!isDec(t)).sort((a,c)=>c.y-a.y).find(t=>{const r=t.e.getBoundingClientRect();return u.clientX>r.left-12&&u.clientX<r.right+12&&u.clientY>r.top-12&&u.clientY<r.bottom+12}):things.find(t=>t.k==='un');
+    if(!t){g.remove();return}
+    const r=t.e.getBoundingClientRect(),ms=far?140:420;g.animate([{left:g.style.left,top:g.style.top,transform:'translate(-50%,-50%) scale(1)'},{left:r.left+r.width*.6+'px',top:r.top+r.height*.4+'px',transform:'translate(-50%,-50%) scale(.4)'}],{duration:ms,easing:'ease-in',fill:'forwards'});
+    setTimeout(()=>{g.remove();if(!$('farm').hidden)feed(k,things.includes(t)?t:things.find(q=>q.k===t.k))},ms)};
+  treats.set(id,{k,end});addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',no,true)}
 function feed(k,o){const f=farm();if(!f.crops[k]||!o)return;f.crops[k]--;const was=f.love;f.love++;farmSave();basket();loveBar();
   if(o.k==='un'){o.e.firstChild.innerHTML=img('un_eat');clearTimeout(o.t);o.t=setTimeout(()=>{o.e.firstChild.innerHTML=spr('un')},1300)}else bounce(o,'jump');
   for(let i=0;i<3;i++)tone(180,.06,120,i*.13,'square',.05);tone(700,.2,1100,.4,'sine',.08);spray(o,5,['heart']);bubble(o,one(['Yum!','Munch munch!','Delicious!','More, please!','Thank you!']));
@@ -1738,7 +1751,7 @@ $('mine').onclick=()=>{if(math()){grown();return}pane('edit');let d=null;try{d=l
 $('mywords').oninput=()=>{try{localStorage.setItem('spell-draft-'+player,$('mywords').value)}catch(e){}};
 
 /* ---------- grown-ups ---------- */
-const VER=17,WHEN='December 26, 2026',APP=true,NEWS=['First letters rounds are shorter: three quick games, and every right answer lights two windows.','First numbers: find numbers, count and compare, all the way to 20. It is in the Numbers castle.','Letters now make their sounds, and capital letters are in the first letter tower.','In the meadow, drop one friend on another to see what they do together. They can hug, dance, race, fly, make towers and more.','Crowns, bows and headbands now sit properly on her head.','A new name, Spelling castle, and a new princess icon.','The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
+const VER=18,WHEN='December 26, 2026',APP=true,NEWS=['Fixed: treats no longer get stuck on the screen in the meadow.','First letters rounds are shorter: three quick games, and every right answer lights two windows.','First numbers: find numbers, count and compare, all the way to 20. It is in the Numbers castle.','Letters now make their sounds, and capital letters are in the first letter tower.','In the meadow, drop one friend on another to see what they do together. They can hug, dance, race, fly, make towers and more.','Crowns, bows and headbands now sit properly on her head.','A new name, Spelling castle, and a new princess icon.','The princess really wears her dresses now, and the lily pads have big, clear letters.','Every word now has wrong letters mixed in.','Make your own princess: choose her hairstyle, hair colour, eyes and skin.','Your girl is now the star: her own princess, with Crumpet as her pet dragon.','Profiles: each child has a name, a princess and her own letter, word and number castles.','The castle door opens when all 50 lights are on. Inside, every piece is won by beating a level, and the levels get harder.','Six grand new dresses, wings, necklaces and more for the princess. The finest ones take real saving up.','Presents come every third round and with every key.','In the meadow, animals stand beside trees and each other, not on top.'];
 let gok=0,gsum=0;
 const gshow=v=>{for(const k of['gate','gmain','gask'])$(k).hidden=k!==v};
 const ask=(h,t,yes,f,no='Keep it',back=gmenu)=>{gshow('gask');$('gah').textContent=h;$('gat').textContent=t;$('gyes').textContent=yes;$('gno').textContent=no;$('gyes').onclick=f;$('gno').onclick=back};
